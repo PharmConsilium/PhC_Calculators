@@ -1,9 +1,9 @@
 /**
- * Расчёт ХС-ЛПНП (ммоль/л) по формулам NOA / Martin-Hopkins, Sampson, Friedewald.
+ * Расчёт ХС-ЛНП (ммоль/л) по формулам NOA / Martin-Hopkins, Sampson, Friedewald.
  * @see https://noatero.ru/ru/doctors/calculators/
  */
 
-/** Пороги не-ЛПВП (мг/дл) — индекс столбца матрицы K */
+/** Пороги не-ЛВП (мг/дл) — индекс столбца матрицы K */
 const M_ROW = [0, 100, 130, 160, 190, 220];
 
 /** Пороги триглицеридов (мг/дл) — индекс строки матрицы K */
@@ -78,7 +78,7 @@ function lookupMartinIndices(tgMgDl) {
 }
 
 /**
- * Мартин-Хопкинс (NOA): ХС ЛПНП = неЛПВП − ТГ / (K × 0,43658), ммоль/л
+ * Мартин-Хопкинс (NOA): ХС ЛНП = неЛВП − ТГ / (K × 0,43658), ммоль/л
  */
 export function martinLdlMmol(tcMmol, hdlMmol, tgMmol) {
   const nonHdlMmol = tcMmol - hdlMmol;
@@ -100,12 +100,12 @@ export function sampsonLdlMmol(tcMmol, hdlMmol, tgMmol) {
   );
 }
 
-/** Фридвальд: ХС ЛПНП = ОХ − ЛПВП − ТГ / 2,2 (ммоль/л) */
+/** Фридвальд: ХС ЛНП = ОХ − ЛВП − ТГ / 2,2 (ммоль/л) */
 export function friedewaldLdlMmol(tcMmol, hdlMmol, tgMmol) {
   return tcMmol - hdlMmol - tgMmol / 2.2;
 }
 
-/** AIP = log₁₀(ТГ / ЛПВП), ммоль/л */
+/** AIP = log₁₀(ТГ / ЛВП), ммоль/л */
 export function aipIndex(tgMmol, hdlMmol) {
   return Math.log10(tgMmol / hdlMmol);
 }

@@ -1,6 +1,6 @@
 <!--
   Публикация: скопировать ВЕСЬ файл в админку FarmConsilium → «HTML-код (виджет, калькулятор)».
-  Название: Расчёт ХС ЛПНП
+  Название: Расчёт ХС ЛНП (Холестерин липопротеиды низкой плотности)
   Сборка: 2026-06-09m
 -->
 <div class="fc-calc" data-calculator="martin-ldl" data-build="2026-06-09m">
@@ -862,7 +862,7 @@
   <div class="fc-calc__card">
     <div class="fc-calc__layout">
       <header class="fc-calc__head">
-        <h2 class="fc-calc__title">Расчёт ХС ЛПНП</h2>
+        <h2 class="fc-calc__title">Расчёт ХС ЛНП (Холестерин липопротеиды низкой плотности)</h2>
         <p class="fc-calc__hint">Формулы Мартина-Хопкинса, Сэмпсона, Фридвальда и атерогенный индекс плазмы (AIP)</p>
       </header>
 
@@ -877,7 +877,7 @@
                 <span class="fc-calc__error" id="fc-calc-martin-ldl-total-error" role="alert"></span>
               </div>
               <div class="fc-calc__noa-field">
-                <label class="fc-calc__noa-field-label" for="fc-calc-martin-ldl-hdl">ХС ЛПВП</label>
+                <label class="fc-calc__noa-field-label" for="fc-calc-martin-ldl-hdl">ХС ЛВП</label>
                 <input type="number" class="fc-calc__noa-field-input" id="fc-calc-martin-ldl-hdl" name="hdl" inputmode="decimal" min="0" step="any" placeholder="ммоль/л" required />
                 <span class="fc-calc__error" id="fc-calc-martin-ldl-hdl-error" role="alert"></span>
               </div>
@@ -893,7 +893,7 @@
             <div class="fc-calc__panel fc-calc__noa-panel">
               <h3 class="fc-calc__panel-heading">Результат:</h3>
           <div class="fc-calc__noa-ldl">
-            <p class="fc-calc__noa-ldl-title">ХС ЛПНП (1)</p>
+            <p class="fc-calc__noa-ldl-title">ХС ЛНП (1)</p>
             <div class="fc-calc__noa-ldl-value-row">
               <span class="fc-calc__noa-ldl-value" id="fc-calc-martin-ldl-martin">—</span>
               <span class="fc-calc__noa-ldl-unit">ммоль/л</span>
@@ -901,7 +901,7 @@
             <p class="fc-calc__noa-ldl-formula">Формула Мартина-Хопкинса</p>
           </div>
           <div class="fc-calc__noa-ldl">
-            <p class="fc-calc__noa-ldl-title">ХС ЛПНП (2)</p>
+            <p class="fc-calc__noa-ldl-title">ХС ЛНП (2)</p>
             <div class="fc-calc__noa-ldl-value-row">
               <span class="fc-calc__noa-ldl-value" id="fc-calc-martin-ldl-sampson">—</span>
               <span class="fc-calc__noa-ldl-unit">ммоль/л</span>
@@ -909,7 +909,7 @@
             <p class="fc-calc__noa-ldl-formula">Формула Сэмпсона</p>
           </div>
           <div class="fc-calc__noa-ldl">
-            <p class="fc-calc__noa-ldl-title">ХС ЛПНП (3)</p>
+            <p class="fc-calc__noa-ldl-title">ХС ЛНП (3)</p>
             <div class="fc-calc__noa-ldl-value-row">
               <span class="fc-calc__noa-ldl-value" id="fc-calc-martin-ldl-friedewald">—</span>
               <span class="fc-calc__noa-ldl-unit">ммоль/л</span>
@@ -943,13 +943,13 @@
       </summary>
       <div class="fc-calc__notes-body">
         <p>Все значения вводятся и рассчитываются в ммоль/л.</p>
-        <p><strong>Формула Мартина-Хопкинса (NOA):</strong> ХС ЛПНП = неЛПВП − ТГ / (K × 0,43658), неЛПВП = ОХ − ЛПВП. K — из таблицы по триглицеридам (мг/дл).</p>
-        <p>Формула Мартина-Хопкинса повышает точность определения уровня ХС ЛПНП при его низкой концентрации, но не может быть применима при концентрации триглицеридов ≥4,5 ммоль/л.</p>
-        <p><strong>Формула Сэмпсона (NOA):</strong> ХС ЛПНП = ОХ / 0,948 − ЛПВП / 0,971 − (ТГ / 3,74 + ТГ × неЛПВП / 24,16 − ТГ² / 79,36) − 0,244 (ммоль/л).</p>
-        <p>Формула Сэмпсона может быть использована для расчёта ХС ЛПНП как при нормальном, так и при повышенном уровне триглицеридов.</p>
-        <p><strong>Формула Фридвальда:</strong> ХС ЛПНП = ОХС − ЛПВП − ТГ / 2,2.</p>
-        <p>Формула Фридвальда позволяет получить значения ХС ЛПНП, сопоставимые с прямым измерением, при уровне триглицеридов до 4,5 ммоль/л.</p>
-        <p><strong>Атерогенный индекс плазмы (AIP):</strong> AIP = log<sub>10</sub>(ТГ / ЛПВП), где ТГ и ЛПВП в ммоль/л. Отражает баланс между триглицеридами и ХС ЛПВП.</p>
+        <p><strong>Формула Мартина-Хопкинса (NOA):</strong> ХС ЛНП = неЛВП − ТГ / (K × 0,43658), неЛВП = ОХ − ЛВП. K — из таблицы по триглицеридам (мг/дл).</p>
+        <p>Формула Мартина-Хопкинса повышает точность определения уровня ХС ЛНП при его низкой концентрации, но не может быть применима при концентрации триглицеридов ≥4,5 ммоль/л.</p>
+        <p><strong>Формула Сэмпсона (NOA):</strong> ХС ЛНП = ОХ / 0,948 − ЛВП / 0,971 − (ТГ / 3,74 + ТГ × неЛВП / 24,16 − ТГ² / 79,36) − 0,244 (ммоль/л).</p>
+        <p>Формула Сэмпсона может быть использована для расчёта ХС ЛНП как при нормальном, так и при повышенном уровне триглицеридов.</p>
+        <p><strong>Формула Фридвальда:</strong> ХС ЛНП = ОХС − ЛВП − ТГ / 2,2.</p>
+        <p>Формула Фридвальда позволяет получить значения ХС ЛНП, сопоставимые с прямым измерением, при уровне триглицеридов до 4,5 ммоль/л.</p>
+        <p><strong>Атерогенный индекс плазмы (AIP):</strong> AIP = log<sub>10</sub>(ТГ / ЛВП), где ТГ и ЛВП в ммоль/л. Отражает баланс между триглицеридами и ХС ЛВП.</p>
         <p>Интерпретация риска: низкий — AIP от −0,3 до 0,1; средний — от 0,1 до 0,24; высокий — выше 0,24.</p>
         <p>Результаты выводятся с точностью до 2 знаков после запятой (без округления в большую сторону).</p>
         <p><strong>Источники:</strong></p>
@@ -1184,7 +1184,7 @@
             totalError.textContent = 'Укажите холестерин';
           }
           if (!parsePositive(hdlInput.value)) {
-            hdlError.textContent = 'Укажите ХС ЛПВП';
+            hdlError.textContent = 'Укажите ХС ЛВП';
           }
           if (!parsePositive(tgInput.value)) {
             tgError.textContent = 'Укажите триглицериды';

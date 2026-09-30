@@ -1,0 +1,1804 @@
+<!-- Публикация: весь файл → админка «HTML-код (виджет, калькулятор)». Стили сайта в блоке style. -->
+<div class="fc-calc" data-calculator="vitamin-d">
+  <style>
+/* FC-CALC-STYLES — from shared/fc-calc.css; sync: node scripts/sync-calculator-styles.mjs vitamin-d */
+/* Единый вид всех калькуляторов. Только внутри .fc-calc */
+
+.fc-calc {
+  --fc-font-sans: 'SF Pro', ui-sans-serif, system-ui, sans-serif;
+  --fc-font-semibold: 'SF Pro Semibold', 'SF Pro', ui-sans-serif, system-ui, sans-serif;
+  --fc-font-bold: 'SF Pro Bold', 'SF Pro', ui-sans-serif, system-ui, sans-serif;
+  --fc-title-size: 36px;
+  --fc-text: #10384f;
+  --fc-muted: #10384f;
+  --fc-border: #d1d5db;
+  --fc-border-table: #d1d5db;
+  --fc-bg-page: #eff0f2;
+  --fc-bg-surface: #ffffff;
+  --fc-bg-card: #eff0f2;
+  --fc-bg-input: #f8f8f9;
+  --fc-muted-text: #b4b5c0;
+  --fc-blue: #005eec;
+  --fc-blue-hover: #0047c4;
+  --fc-error: #dc2626;
+  --fc-radius: 10px;
+  --fc-radius-card: 10px;
+  --fc-shadow: 0 5px 15px 0 rgba(47, 78, 155, 0.15);
+
+  font-family: var(--fc-font-sans);
+  color: var(--fc-text);
+  font-size: 16px;
+  line-height: 1.5;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 0 1rem 1rem;
+  background: transparent;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+
+@supports (font: -apple-system-body) {
+  .fc-calc {
+    font-family: var(--fc-font-sans), inherit;
+  }
+}
+
+.fc-calc *,
+.fc-calc *::before,
+.fc-calc *::after {
+  box-sizing: border-box;
+}
+
+.fc-calc .fc-calc__card {
+  background: var(--fc-bg-surface);
+  border-radius: var(--fc-radius-card);
+  padding: 1.5rem;
+  box-shadow: var(--fc-shadow);
+}
+
+@media (min-width: 768px) {
+  .fc-calc .fc-calc__card {
+    padding: 2rem;
+  }
+}
+
+.fc-calc .fc-calc__layout {
+  display: flex;
+  flex-direction: column;
+}
+
+.fc-calc .fc-calc__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.fc-calc .fc-calc__tab {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 10px 14px;
+  font-family: var(--fc-font-sans);
+  font-size: 16px;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--fc-text);
+  background: var(--fc-bg-card);
+  border: 1px solid var(--fc-border);
+  border-radius: var(--fc-radius);
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  .fc-calc .fc-calc__tab {
+    font-size: 16px;
+  }
+}
+
+.fc-calc .fc-calc__tab:hover:not(.fc-calc__tab--active) {
+  border-color: var(--fc-border);
+  opacity: 0.85;
+}
+
+.fc-calc .fc-calc__tab--active {
+  color: #fff;
+  background: var(--fc-blue);
+  border-color: var(--fc-blue);
+}
+
+.fc-calc .fc-calc__tab-panel {
+  display: none;
+}
+
+.fc-calc .fc-calc__tab-panel--active {
+  display: block;
+}
+
+.fc-calc .fc-calc__head {
+  flex: 0 0 auto;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.fc-calc .fc-calc__title {
+  font-family: var(--fc-font-sans);
+  font-weight: 400;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  margin: 0 0 8px;
+  color: oklch(0.278 0.033 256.848);
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .fc-calc .fc-calc__title {
+    font-size: var(--fc-title-size);
+  }
+}
+
+.fc-calc .fc-calc__notes-body strong,
+.fc-calc .fc-calc__formula strong {
+  font-family: var(--fc-font-bold);
+  font-weight: 700;
+}
+
+.fc-calc .fc-calc__head .fc-calc__hint {
+  font-size: 16px;
+  line-height: 1.45;
+  color: #263048;
+  opacity: 1;
+  margin: 0 auto;
+  max-width: 34rem;
+  text-align: center;
+}
+
+.fc-calc .fc-calc__hint {
+  font-size: 16px;
+  line-height: 1.4;
+  color: #263048;
+  opacity: 1;
+}
+
+.fc-calc .fc-calc__formula {
+  margin: 12px 0 0;
+  padding: 10px;
+  font-size: 16px;
+  color: var(--fc-text);
+  text-align: center;
+  background: var(--fc-bg-input);
+  border: 1px solid var(--fc-border);
+  border-radius: var(--fc-radius);
+}
+
+.fc-calc .fc-calc__body {
+  flex: 1 1 auto;
+}
+
+.fc-calc .fc-calc__actions {
+  flex: 0 0 auto;
+  margin-top: 8px;
+}
+
+.fc-calc .fc-calc__result-wrap {
+  flex: 0 0 auto;
+  min-height: 88px;
+  margin-top: 16px;
+  padding: 16px;
+  background: var(--fc-bg-page);
+  border-radius: var(--fc-radius);
+  border: 1px solid var(--fc-border);
+  text-align: center;
+}
+
+.fc-calc .fc-calc__result-wrap.fc-calc__result-wrap--hidden {
+  display: none;
+}
+
+.fc-calc .fc-calc__result-label {
+  font-family: var(--fc-font-semibold);
+  font-weight: 600;
+  font-size: 1.125rem;
+  color: var(--fc-text);
+  margin: 0 0 8px;
+}
+
+.fc-calc .fc-calc__result-sublabel {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--fc-text);
+  opacity: 0.7;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.fc-calc .fc-calc__result-number {
+  font-family: var(--fc-font-semibold);
+  font-weight: 600;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  color: var(--fc-blue);
+  margin: 0;
+}
+
+.fc-calc .fc-calc__result-desc {
+  font-size: 16px;
+  color: var(--fc-text);
+  opacity: 0.7;
+  margin: 8px 0 0;
+  line-height: 1.35;
+}
+
+.fc-calc .fc-calc__result--empty .fc-calc__result-number {
+  color: var(--fc-blue);
+}
+
+.fc-calc .fc-calc__result-placeholder {
+  margin: 0 0 8px;
+  font-size: 16px;
+  color: var(--fc-text);
+  opacity: 0.7;
+  line-height: 1.4;
+}
+
+.fc-calc .fc-calc__result:not(.fc-calc__result--empty) .fc-calc__result-placeholder {
+  display: none;
+}
+
+.fc-calc .fc-calc__result-value {
+  display: block;
+}
+
+.fc-calc .fc-calc__notes {
+  margin-top: 16px;
+  background: var(--fc-bg-page);
+  border: 1px solid var(--fc-border);
+  border-radius: var(--fc-radius);
+  padding: 0 1rem;
+}
+
+.fc-calc .fc-calc__notes-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.fc-calc .fc-calc__notes-title {
+  font-family: var(--fc-font-sans);
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--fc-text);
+  line-height: 1.25;
+}
+
+.fc-calc .fc-calc__notes-summary::-webkit-details-marker {
+  display: none;
+}
+
+.fc-calc .fc-calc__notes-chevron {
+  width: 8px;
+  height: 8px;
+  margin-right: 2px;
+  border-right: 2px solid var(--fc-text);
+  border-bottom: 2px solid var(--fc-text);
+  opacity: 0.5;
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.fc-calc .fc-calc__notes[open] .fc-calc__notes-chevron {
+  transform: rotate(-135deg);
+  margin-top: 4px;
+}
+
+.fc-calc .fc-calc__notes-body {
+  padding: 0 0 1rem;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--fc-text);
+}
+
+.fc-calc .fc-calc__notes-body > :first-child {
+  margin-top: 0;
+}
+
+.fc-calc .fc-calc__notes-body p {
+  margin: 8px 0 0;
+}
+
+.fc-calc .fc-calc__foot {
+  margin-top: 1rem;
+  padding: 0 0.25rem;
+  text-align: center;
+}
+
+.fc-calc .fc-calc__disclaimer {
+  margin: 0;
+  font-size: 16px;
+  color: var(--fc-muted-text);
+  line-height: 1.45;
+}
+
+.fc-calc .fc-calc__segmented {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.fc-calc .fc-calc__segment {
+  flex: 1;
+  padding: 12px 10px;
+  font-family: var(--fc-font-sans);
+  font-size: 16px;
+  text-align: center;
+  color: var(--fc-text);
+  background: var(--fc-bg-page);
+  border: none;
+  border-radius: var(--fc-radius);
+  cursor: pointer;
+}
+
+.fc-calc .fc-calc__segment--active {
+  color: #fff;
+  background: var(--fc-blue);
+}
+
+.fc-calc .fc-calc__section {
+  margin: 16px 0 8px;
+  font-family: var(--fc-font-sans);
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.25;
+  color: var(--fc-text);
+}
+
+.fc-calc .fc-calc__field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 1rem;
+}
+
+.fc-calc .fc-calc__field label {
+  font-family: var(--fc-font-sans), inherit;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--fc-text);
+}
+
+.fc-calc .fc-calc__field input,
+.fc-calc .fc-calc__field select,
+.fc-calc .fc-calc__field textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.25;
+  background: var(--fc-bg-input);
+  border: 1px solid var(--fc-border);
+  border-radius: var(--fc-radius);
+  padding: 0.75rem 1rem;
+  color: var(--fc-text);
+  caret-color: var(--fc-text);
+}
+
+.fc-calc .fc-calc__field input::placeholder {
+  color: var(--fc-text);
+  opacity: 0.55;
+}
+
+.fc-calc .fc-calc__field input::-webkit-outer-spin-button,
+.fc-calc .fc-calc__field input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.fc-calc .fc-calc__field input:focus,
+.fc-calc .fc-calc__field select:focus,
+.fc-calc .fc-calc__field textarea:focus {
+  outline: none;
+  border-color: var(--fc-blue);
+  box-shadow: none;
+}
+
+.fc-calc .fc-calc__field-row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.fc-calc .fc-calc__field-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.fc-calc .fc-calc__units {
+  display: flex;
+  flex-shrink: 0;
+  border-radius: var(--fc-radius);
+  overflow: hidden;
+  border: 1px solid var(--fc-border);
+}
+
+.fc-calc .fc-calc__unit {
+  padding: 12px 10px;
+  font-size: 16px;
+  background: var(--fc-bg-card);
+  border: none;
+  color: var(--fc-text);
+  cursor: pointer;
+}
+
+.fc-calc .fc-calc__unit--active {
+  color: var(--fc-blue);
+  box-shadow: inset 0 0 0 2px var(--fc-blue);
+  background: var(--fc-bg-card);
+}
+
+.fc-calc .fc-calc__choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 16px;
+  color: var(--fc-text);
+}
+
+.fc-calc .fc-calc__choice input {
+  margin-top: 3px;
+  accent-color: var(--fc-blue);
+}
+
+.fc-calc .fc-calc__error {
+  font-size: 16px;
+  color: var(--fc-error);
+  min-height: 1.25em;
+}
+
+.fc-calc .fc-calc__btn {
+  display: block;
+  width: 100%;
+  padding: 14px 40px;
+  font-family: var(--fc-font-semibold);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #fff;
+  background: var(--fc-blue);
+  border: none;
+  border-radius: var(--fc-radius);
+  cursor: pointer;
+  text-align: center;
+}
+
+.fc-calc .fc-calc__btn:hover:not(:disabled) {
+  background: var(--fc-blue-hover);
+}
+
+.fc-calc .fc-calc__btn:disabled,
+.fc-calc .fc-calc__btn.fc-calc__btn--inactive {
+  opacity: 0.55;
+  background: var(--fc-bg-page);
+  color: var(--fc-text);
+  border: 1px solid var(--fc-border);
+  cursor: not-allowed;
+}
+
+.fc-calc .fc-calc__btn.fc-calc__btn--inactive:hover {
+  background: var(--fc-bg-input);
+  transform: none;
+}
+
+/* Вторичная (светлая) кнопка, например "Очистить" */
+.fc-calc .fc-calc__btn.fc-calc__btn--secondary {
+  font-family: var(--fc-font-sans);
+  font-weight: 400;
+  background: var(--fc-bg-page);
+  color: var(--fc-text);
+  border: 1px solid var(--fc-border);
+}
+
+.fc-calc .fc-calc__btn.fc-calc__btn--secondary:hover:not(:disabled) {
+  background: var(--fc-bg-input);
+}
+
+.fc-calc .fc-calc__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+  margin-top: 8px;
+}
+
+.fc-calc .fc-calc__table th,
+.fc-calc .fc-calc__table td {
+  border: 1px solid var(--fc-border-table);
+  padding: 8px;
+  text-align: left;
+}
+
+/* Календарь (для date-diff и других календарных калькуляторов) */
+.fc-calc .fc-calc__calendar {
+  margin-top: 12px;
+  background: var(--fc-bg-input);
+  border: 1px solid var(--fc-border);
+  border-radius: var(--fc-radius);
+  padding: 10px;
+}
+
+.fc-calc .fc-calc__calendar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.fc-calc .fc-calc__calendar-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--fc-border);
+  border-radius: var(--fc-radius);
+  background: #fff;
+  color: var(--fc-text);
+  cursor: pointer;
+  user-select: none;
+}
+
+.fc-calc .fc-calc__calendar-nav:hover {
+  border-color: var(--fc-blue);
+}
+
+.fc-calc .fc-calc__calendar-month {
+  font-family: var(--fc-font-semibold);
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--fc-text);
+  text-align: center;
+  flex: 1;
+}
+
+.fc-calc .fc-calc__calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.fc-calc .fc-calc__calendar-dow {
+  font-family: var(--fc-font-semibold);
+  font-weight: 600;
+  font-size: 16px;
+  color: #263048;
+  text-align: center;
+  padding: 6px 0;
+}
+
+.fc-calc .fc-calc__calendar-day {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: var(--fc-radius);
+  background: #fff;
+  color: var(--fc-text);
+  font-family: var(--fc-font-sans);
+  font-size: 16px;
+  line-height: 1;
+  height: 36px;
+  cursor: pointer;
+}
+
+.fc-calc .fc-calc__calendar-day:hover {
+  border-color: var(--fc-blue);
+}
+
+.fc-calc .fc-calc__calendar-day[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.fc-calc .fc-calc__calendar-day[aria-disabled="true"]:hover {
+  border-color: transparent;
+}
+
+.fc-calc .fc-calc__calendar-day--today {
+  box-shadow: inset 0 0 0 2px var(--fc-blue);
+}
+
+.fc-calc .fc-calc__calendar-day--in-range {
+  background: rgba(0, 94, 236, 0.12);
+}
+
+.fc-calc .fc-calc__calendar-day--selected {
+  background: var(--fc-blue);
+  color: #fff;
+}
+
+.fc-calc .fc-calc__date-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  border: 1px solid var(--fc-border);
+  border-radius: var(--fc-radius);
+  padding: 0 12px;
+  background: var(--fc-bg-input);
+  color: var(--fc-text);
+  font-size: 16px;
+  width: 100%;
+  user-select: none;
+  cursor: pointer;
+}
+
+.fc-calc .fc-calc__date-pill--active {
+  border-color: var(--fc-blue);
+  box-shadow: inset 0 0 0 2px var(--fc-blue);
+}
+
+/* Секции-панели формы (эталон: hydro-balance, pregnancy-dating) */
+.fc-calc .fc-calc__panel-section {
+  margin-bottom: 14px;
+}
+
+.fc-calc .fc-calc__panel {
+  background: var(--fc-bg-input);
+  border: 1px solid var(--fc-border);
+  border-radius: var(--fc-radius);
+  padding: 16px;
+}
+
+.fc-calc .fc-calc__panel-heading {
+  margin: 0 0 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--fc-border);
+  font-family: var(--fc-font-semibold);
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.3;
+  color: var(--fc-text);
+  text-align: left;
+}
+
+.fc-calc .fc-calc__panel .fc-calc__field {
+  margin-bottom: 14px;
+}
+
+.fc-calc .fc-calc__panel .fc-calc__field:last-child {
+  margin-bottom: 0;
+}
+
+.fc-calc .fc-calc__panel .fc-calc__field label {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+}
+
+.fc-calc .fc-calc__panel .fc-calc__field input,
+.fc-calc .fc-calc__panel .fc-calc__field select,
+.fc-calc .fc-calc__panel .fc-calc__field textarea {
+  height: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  background: var(--fc-bg-surface);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.fc-calc .fc-calc__panel .fc-calc__field textarea {
+  height: auto;
+  min-height: 88px;
+  padding: 10px 12px;
+}
+
+.fc-calc .fc-calc__panel .fc-calc__field input:focus,
+.fc-calc .fc-calc__panel .fc-calc__field select:focus,
+.fc-calc .fc-calc__panel .fc-calc__field textarea:focus {
+  box-shadow: 0 0 0 3px rgba(0, 94, 236, 0.12);
+}
+
+.fc-calc .fc-calc__panel .fc-calc__field-row select {
+  flex: 0 0 5.5rem;
+  width: 5.5rem;
+  font-size: 14px;
+}
+
+@media (max-width: 479px) {
+  .fc-calc .fc-calc__panel {
+    padding: 14px;
+  }
+}
+
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__result-wrap {
+  text-align: left;
+  padding: 0;
+  overflow: hidden;
+}
+
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__result {
+  padding: 0;
+}
+
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__result-placeholder {
+  margin: 0;
+  padding: 20px 16px;
+  text-align: center;
+  color: #000;
+  opacity: 1;
+  white-space: pre-line;
+}
+
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__result-placeholder--error {
+  color: #dc2626;
+  text-align: left;
+}
+
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__result:not(.fc-calc__result--empty) .fc-calc__result-placeholder,
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__result--empty .fc-calc__vd-out {
+  display: none;
+}
+
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__vd-out {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 14px;
+}
+
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__vd-hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px;
+  border: 1.5px solid #d1d5db;
+  border-radius: 12px;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__vd-hero-liquid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0%;
+  background: linear-gradient(
+    to top,
+    rgba(220, 38, 38, 0.55) 0%,
+    rgba(220, 38, 38, 0.28) 55%,
+    rgba(220, 38, 38, 0.08) 100%
+  );
+  pointer-events: none;
+  z-index: 0;
+  transition: height 0.2s ease;
+}
+
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__vd-hero-text {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__vd-stick {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  width: 56px;
+  height: 96px;
+}
+
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__vd-stick svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__result--tone-ok .fc-calc__vd-hero {
+  border-color: #86efac;
+  background: #f0fdf4;
+}
+
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__result--tone-warn .fc-calc__vd-hero {
+  border-color: #fcd34d;
+  background: #fffbeb;
+}
+
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__result--tone-caution .fc-calc__vd-hero {
+  border-color: #fdba74;
+  background: #fff7ed;
+}
+
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__result--tone-danger .fc-calc__vd-hero,
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__result--tone-critical .fc-calc__vd-hero {
+  border-color: #fca5a5;
+  background: #fef2f2;
+}
+
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__vd-kicker {
+  margin: 0;
+  font-size: 12px;
+  font-family: var(--fc-font-semibold);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__vd-status {
+  margin: 0;
+  font-family: var(--fc-font-semibold);
+  font-weight: 600;
+  font-size: clamp(1.15rem, 3.5vw, 1.45rem);
+  line-height: 1.3;
+  color: #10384f;
+}
+
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__result--tone-ok .fc-calc__vd-status {
+  color: #15803d;
+}
+
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__result--tone-warn .fc-calc__vd-status {
+  color: #b45309;
+}
+
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__result--tone-caution .fc-calc__vd-status {
+  color: #c2410c;
+}
+
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__result--tone-danger .fc-calc__vd-status,
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__result--tone-critical .fc-calc__vd-status {
+  color: #dc2626;
+}
+
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__vd-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 0 0;
+}
+
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__vd-rec {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e8ecf1;
+  font-size: 15px;
+  line-height: 1.45;
+  color: #000;
+}
+
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__vd-rec-label {
+  display: block;
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-family: var(--fc-font-semibold);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__vd-target {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(0, 94, 236, 0.06);
+  border: 1px solid rgba(0, 94, 236, 0.14);
+  font-size: 14px;
+  line-height: 1.35;
+  color: #10384f;
+}
+
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__vd-target strong {
+  font-family: var(--fc-font-semibold);
+  font-weight: 600;
+  color: var(--fc-blue);
+  white-space: nowrap;
+}
+
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__vd-age {
+  margin: 0;
+  padding: 14px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+}
+
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__vd-age-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 0 10px;
+}
+
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__vd-age-title {
+  margin: 0;
+  font-size: 12px;
+  font-family: var(--fc-font-semibold);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__vd-age-band {
+  margin: 0;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__vd-dose {
+  margin: 12px 0 6px;
+  font-family: var(--fc-font-semibold);
+  font-weight: 600;
+  font-size: 1.35rem;
+  line-height: 1.2;
+  color: var(--fc-blue);
+}
+
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__vd-dose-note {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #374151;
+}
+
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__vd-phys {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 420px) {
+  .fc-calc[data-calculator="vitamin-d"] .fc-calc__vd-phys {
+    grid-template-columns: 1fr;
+  }
+}
+
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__vd-phys li {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #eef0f3;
+}
+
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__vd-phys span {
+  display: block;
+  font-size: 11px;
+  font-family: var(--fc-font-semibold);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #6b7280;
+  margin-bottom: 2px;
+}
+
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__vd-phys strong {
+  font-family: var(--fc-font-semibold);
+  font-weight: 600;
+  font-size: 14px;
+  color: #10384f;
+}
+
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__vd-hint {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #f3f4f6;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #4b5563;
+}
+
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__vd-sources {
+  margin: 16px 0 0;
+}
+
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__vd-sources > strong {
+  display: block;
+  margin: 0 0 8px;
+}
+
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__vd-sources ol {
+  margin: 0 0 12px;
+  padding-left: 1.25rem;
+}
+
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__vd-sources li {
+  margin: 0 0 6px;
+}
+
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__vd-figure {
+  margin: 0 0 14px;
+}
+
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__vd-figure figcaption {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-family: var(--fc-font-semibold);
+  font-weight: 600;
+  color: #374151;
+}
+
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__vd-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--fc-border);
+  border-radius: 8px;
+  background: #fff;
+  cursor: zoom-in;
+}
+
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__vd-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  margin: 0;
+  border: 0;
+  background: rgba(16, 56, 79, 0.72);
+  cursor: zoom-out;
+}
+
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__vd-lightbox[hidden] {
+  display: none;
+}
+
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__vd-lightbox-img {
+  display: block;
+  max-width: min(96vw, 1100px);
+  max-height: 92vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  cursor: default;
+}
+
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__vd-lightbox-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: #10384f;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__vd-lightbox-close:hover,
+.fc-calc[data-calculator="vitamin-d"] .fc-calc__vd-lightbox-close:focus-visible {
+  background: #f3f6fb;
+  outline: none;
+}
+  </style>
+
+  <div class="fc-calc__card">
+    <div class="fc-calc__layout">
+      <header class="fc-calc__head">
+        <h2 class="fc-calc__title">Витамин D, назначение по: уровню 25(OH)D и возрасту</h2>
+        <p class="fc-calc__hint">
+          На основании клинического протокола «Диагностика и лечение несовершенного остеогенеза (детское население)» Постановление МЗ РБ 26.07.2022 № 75
+        </p>
+      </header>
+
+      <div class="fc-calc__body">
+        <form class="fc-calc__form" id="fc-calc-vitamin-d-form" novalidate>
+          <div class="fc-calc__panel-section">
+            <div class="fc-calc__panel">
+              <h3 class="fc-calc__panel-heading">Ввод данных</h3>
+              <div class="fc-calc__field">
+                <label for="fc-calc-vitamin-d-ohd">Концентрация 25(OH)D, нг/мл</label>
+                <input
+                  type="number"
+                  id="fc-calc-vitamin-d-ohd"
+                  name="ohdNgMl"
+                  inputmode="decimal"
+                  min="0"
+                  max="500"
+                  step="any"
+                  placeholder="например 28"
+                />
+                <span class="fc-calc__error" id="fc-calc-vitamin-d-ohd-error" role="alert"></span>
+              </div>
+              <div class="fc-calc__field">
+                <label for="fc-calc-vitamin-d-age">Возраст (0-18)</label>
+                <div class="fc-calc__field-row">
+                  <input
+                    type="number"
+                    id="fc-calc-vitamin-d-age"
+                    name="ageValue"
+                    inputmode="decimal"
+                    min="0"
+                    max="18"
+                    step="any"
+                    placeholder="например 5"
+                  />
+                  <select id="fc-calc-vitamin-d-age-unit" name="ageUnit" aria-label="Единица возраста">
+                    <option value="years" selected>лет</option>
+                    <option value="months">мес.</option>
+                  </select>
+                </div>
+                <span class="fc-calc__error" id="fc-calc-vitamin-d-age-error" role="alert"></span>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="fc-calc__actions">
+        <button type="submit" class="fc-calc__btn" form="fc-calc-vitamin-d-form">Рассчитать</button>
+      </div>
+
+      <div class="fc-calc__result-wrap" aria-live="polite">
+        <div class="fc-calc__result fc-calc__result--empty" id="fc-calc-vitamin-d-result">
+          <p class="fc-calc__result-placeholder" id="fc-calc-vitamin-d-placeholder">Введите 25(OH)D и/или возраст и нажмите «Рассчитать»</p>
+          <div class="fc-calc__vd-out" id="fc-calc-vitamin-d-out">
+            <div class="fc-calc__vd-hero" id="fc-calc-vitamin-d-status-block" hidden>
+              <div class="fc-calc__vd-hero-liquid" id="fc-calc-vitamin-d-hero-liquid" aria-hidden="true"></div>
+              <div class="fc-calc__vd-hero-text">
+                <p class="fc-calc__vd-kicker">Клиническая интерпретация</p>
+                <p class="fc-calc__vd-status" id="fc-calc-vitamin-d-status">—</p>
+              </div>
+              <div class="fc-calc__vd-stick" id="fc-calc-vitamin-d-stick" aria-hidden="true">
+                <svg viewBox="0 0 301 512" xmlns="http://www.w3.org/2000/svg" focusable="false">
+                  <defs>
+                    <linearGradient id="fc-calc-vitamin-d-stick-grad" x1="0" y1="1" x2="0" y2="0">
+                      <stop class="fc-calc__vd-stick-fill" offset="0%" stop-color="#e5e7eb" />
+                      <stop class="fc-calc__vd-stick-fill" offset="0%" stop-color="#e5e7eb" />
+                      <stop class="fc-calc__vd-stick-empty" offset="0%" stop-color="#e5e7eb" />
+                      <stop class="fc-calc__vd-stick-empty" offset="100%" stop-color="#e5e7eb" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    id="fc-calc-vitamin-d-stick-path"
+                    fill="url(#fc-calc-vitamin-d-stick-grad)"
+                    stroke="none"
+                    stroke-width="0"
+                    d="M254.454 304.393C260.283 306.924 266.75 307.763 273.065 306.808C279.38 305.854 285.27 303.146 290.015 299.016C294.76 294.886 298.155 289.512 299.784 283.552C301.414 277.592 301.208 271.304 299.191 265.455C295.651 255.292 289.916 240.794 283.81 225.434C276.659 207.411 269.251 188.74 264.048 173.687C258.991 159.032 249.601 146.123 237.032 136.548C224.464 126.974 209.266 121.152 193.31 119.799C199.333 114.244 204.128 107.57 207.405 100.18C210.683 92.7902 212.376 84.8372 212.381 76.8V59.7333C212.381 43.8911 205.854 28.6977 194.237 17.4955C182.619 6.29331 166.861 0 150.431 0C134.001 0 118.244 6.29331 106.626 17.4955C95.0081 28.6977 88.4813 43.8911 88.4813 59.7333V76.8C88.4807 84.8374 90.1697 92.7915 93.4461 100.182C96.7225 107.572 101.518 114.246 107.544 119.799C91.591 121.155 76.3968 126.978 63.8317 136.553C51.2666 146.127 41.8789 159.035 36.8238 173.687C31.62 188.766 24.2126 207.411 17.0618 225.434C10.9553 240.794 5.20276 255.3 1.68046 265.455C-0.336262 271.304 -0.542443 277.592 1.08711 283.552C2.71666 289.512 6.11138 294.886 10.8565 299.016C15.6016 303.146 21.4915 305.854 27.8067 306.808C34.1219 307.763 40.5888 306.924 46.4172 304.393C50.4257 302.674 54.0316 300.19 57.0174 297.092C60.0032 293.993 62.307 290.343 63.7898 286.362L88.5698 224.734V260.352C88.5883 268.195 87.7309 276.017 86.0121 283.682L45.1163 470.767C43.1485 479.577 44.8904 488.781 49.9589 496.353C55.0273 503.925 63.0074 509.247 72.1442 511.147C74.6551 511.721 77.2276 512.008 79.8083 512C87.8631 511.971 95.668 509.301 101.94 504.428C108.213 499.556 112.58 492.771 114.323 485.188L150.564 342.912L186.725 484.941C188.438 492.585 192.808 499.435 199.111 504.356C205.414 509.277 213.271 511.974 221.382 512C223.871 512.018 226.354 511.754 228.78 511.215C233.331 510.304 237.65 508.534 241.488 506.008C245.327 503.481 248.609 500.247 251.147 496.493C253.684 492.738 255.427 488.537 256.274 484.131C257.121 479.724 257.056 475.2 256.083 470.818L215.673 286.199C213.624 276.88 212.592 267.379 212.594 257.852L212.505 225.195L236.993 286.148C238.469 290.172 240.779 293.863 243.78 297C246.782 300.136 250.413 302.651 254.454 304.393ZM106.181 76.8V59.7333C106.181 48.4174 110.843 37.565 119.142 29.5634C127.44 21.5619 138.695 17.0667 150.431 17.0667C162.167 17.0667 173.422 21.5619 181.721 29.5634C190.019 37.565 194.681 48.4174 194.681 59.7333V76.8C194.681 88.1159 190.019 98.9683 181.721 106.97C173.422 114.971 162.167 119.467 150.431 119.467C138.695 119.467 127.44 114.971 119.142 106.97C110.843 98.9683 106.181 88.1159 106.181 76.8ZM194.894 257.877C194.881 268.592 196.044 279.279 198.363 289.758L238.772 474.377C239.268 476.55 239.309 478.797 238.892 480.987C238.476 483.176 237.611 485.263 236.347 487.125C235.052 489.043 233.37 490.69 231.401 491.969C229.432 493.247 227.216 494.13 224.886 494.566C223.726 494.823 222.537 494.947 221.346 494.933C217.248 494.901 213.286 493.511 210.123 490.998C206.96 488.484 204.789 484.999 203.974 481.126L167.043 336.06C166.097 332.539 163.964 329.42 160.981 327.194C157.998 324.967 154.332 323.76 150.56 323.76C146.787 323.76 143.121 324.967 140.138 327.194C137.155 329.42 135.023 332.539 134.076 336.06L97.0835 481.374C96.3374 484.679 94.5952 487.697 92.0757 490.05C89.5561 492.403 86.3716 493.986 82.9222 494.6C79.4727 495.213 75.9121 494.83 72.6876 493.499C69.4632 492.168 66.7186 489.947 64.7987 487.117C63.5311 485.246 62.665 483.15 62.2515 480.952C61.8381 478.753 61.8857 476.497 62.3915 474.317L103.296 287.258C105.28 278.409 106.271 269.38 106.252 260.326L106.181 179.2C106.179 177.211 105.457 175.284 104.138 173.754C102.819 172.224 100.988 171.186 98.9597 170.82C96.9298 170.47 94.8367 170.807 93.0351 171.774C91.2334 172.741 89.8341 174.28 89.0742 176.128L47.2049 280.397C45.8239 283.986 43.0421 286.911 39.4538 288.549C35.8654 290.186 31.7552 290.405 28.0015 289.159C24.2478 287.913 21.1483 285.301 19.3654 281.881C17.5825 278.461 17.2576 274.505 18.4601 270.857C21.8585 261.043 27.549 246.707 33.5759 231.543C40.8063 213.333 48.2846 194.56 53.6211 179.081C57.8909 166.681 66.1066 155.895 77.0998 148.256C88.093 140.618 101.304 136.516 114.854 136.533H186.008C199.558 136.516 212.77 140.618 223.763 148.256C234.756 155.895 242.972 166.681 247.241 179.081C252.551 194.517 260.056 213.342 267.287 231.543C273.314 246.707 279.004 261.043 282.402 270.857C283.639 274.53 283.323 278.526 281.522 281.976C279.72 285.426 276.58 288.051 272.782 289.281C268.985 290.511 264.838 290.246 261.242 288.544C257.646 286.842 254.892 283.841 253.578 280.192L211.771 176.085C211.018 174.234 209.619 172.695 207.814 171.733C206.01 170.771 203.914 170.446 201.888 170.815C199.861 171.185 198.033 172.224 196.717 173.755C195.401 175.286 194.681 177.212 194.681 179.2L194.894 257.877Z"
+                  />
+                </svg>
+              </div>
+            </div>
+            <div class="fc-calc__vd-body">
+              <div class="fc-calc__vd-rec" id="fc-calc-vitamin-d-rec-block" hidden>
+                <span class="fc-calc__vd-rec-label">Рекомендации</span>
+                <span id="fc-calc-vitamin-d-rec"></span>
+              </div>
+              <div class="fc-calc__vd-target">
+                <span>Целевой диапазон 25(OH)D</span>
+                <strong id="fc-calc-vitamin-d-target">30–50 нг/мл</strong>
+              </div>
+              <div class="fc-calc__vd-age" id="fc-calc-vitamin-d-age-block" hidden>
+                <div class="fc-calc__vd-age-head">
+                  <p class="fc-calc__vd-age-title">Профилактическая доза</p>
+                  <p class="fc-calc__vd-age-band" id="fc-calc-vitamin-d-age-band"></p>
+                </div>
+                <ul class="fc-calc__vd-phys">
+                  <li>
+                    <span>Витамин D (физиол.)</span>
+                    <strong id="fc-calc-vitamin-d-phys-d"></strong>
+                  </li>
+                  <li>
+                    <span>Кальций (физиол.)</span>
+                    <strong id="fc-calc-vitamin-d-phys-ca"></strong>
+                  </li>
+                </ul>
+                <p class="fc-calc__vd-dose" id="fc-calc-vitamin-d-dose"></p>
+                <p class="fc-calc__vd-dose-note" id="fc-calc-vitamin-d-dose-note"></p>
+              </div>
+              <p class="fc-calc__vd-hint" id="fc-calc-vitamin-d-hint" hidden></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <details class="fc-calc__notes">
+      <summary class="fc-calc__notes-summary">
+        <span class="fc-calc__notes-title">Примечание</span>
+        <span class="fc-calc__notes-chevron" aria-hidden="true"></span>
+      </summary>
+      <div class="fc-calc__notes-body" id="fc-calc-vitamin-d-notes">
+        <p>
+          Калькулятор основан на приложениях 1, 5 и 6 клинического протокола: критерии статуса по 25(OH)D,
+          нормы физиологической потребности в кальции и витамине D, рекомендуемый приём витамина D в общей популяции и группах риска.
+        </p>
+        <p><strong>Целевой уровень 25(OH)D:</strong> 30–50 нг/мл.</p>
+        <p>
+          Пересчёт единиц: 1 нг/мл ≈ 2,5 нмоль/л (значение в нмоль/л разделите на 2,5).
+        </p>
+        <p>
+          У недоношенных (400–800 МЕ/сут до корригированного срока 40 недель) и при ожирении (ИМТ &gt; 90-го перцентиля — 1200–2000 МЕ/сут)
+          дозы иные — см. приложение 6.
+        </p>
+        <div class="fc-calc__vd-sources">
+          <strong>Источники:</strong>
+          <ol>
+            <li>
+              На основании клинического протокола «Диагностика и лечение несовершенного остеогенеза (детское население)» Постановление МЗ РБ 26.07.2022 № 75
+            </li>
+          </ol>
+          <figure class="fc-calc__vd-figure">
+            <figcaption>Приложение 1 — критерии статуса по 25(OH)D</figcaption>
+            <img src="media/appendix-1.jpg" alt="Приложение 1: диагностические критерии статуса обеспеченности витамином D по 25(OH)D" loading="lazy" data-vd-zoom />
+          </figure>
+          <figure class="fc-calc__vd-figure">
+            <figcaption>Приложение 5 — физиологическая потребность в кальции и витамине D</figcaption>
+            <img src="media/appendix-5.jpg" alt="Приложение 5: нормы физиологической потребности в кальции и витамине D" loading="lazy" data-vd-zoom />
+          </figure>
+          <figure class="fc-calc__vd-figure">
+            <figcaption>Приложение 6 — рекомендуемый приём витамина D</figcaption>
+            <img src="media/appendix-6.jpg" alt="Приложение 6: рекомендуемый приём витамина D в общей популяции и группах риска" loading="lazy" data-vd-zoom />
+          </figure>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <div class="fc-calc__vd-lightbox" id="fc-calc-vitamin-d-lightbox" hidden role="dialog" aria-modal="true" aria-label="Просмотр изображения">
+    <button type="button" class="fc-calc__vd-lightbox-close" id="fc-calc-vitamin-d-lightbox-close" aria-label="Закрыть">×</button>
+    <img class="fc-calc__vd-lightbox-img" id="fc-calc-vitamin-d-lightbox-img" alt="" />
+  </div>
+
+  <footer class="fc-calc__foot">
+    <p class="fc-calc__disclaimer">
+      Справочно-информационный характер. Не заменяет консультацию врача и не служит основанием для самостоятельного назначения лечения.
+    </p>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.querySelector('.fc-calc[data-calculator="vitamin-d"]');
+      if (!root) return;
+
+      var form = root.querySelector('#fc-calc-vitamin-d-form');
+      var resultBox = root.querySelector('#fc-calc-vitamin-d-result');
+      var statusBlock = root.querySelector('#fc-calc-vitamin-d-status-block');
+      var statusEl = root.querySelector('#fc-calc-vitamin-d-status');
+      var stickFillStops = root.querySelectorAll('#fc-calc-vitamin-d-stick-grad .fc-calc__vd-stick-fill');
+      var stickEmptyStops = root.querySelectorAll('#fc-calc-vitamin-d-stick-grad .fc-calc__vd-stick-empty');
+      var stickPath = root.querySelector('#fc-calc-vitamin-d-stick-path');
+      var heroLiquid = root.querySelector('#fc-calc-vitamin-d-hero-liquid');
+      var EMPTY_STICK = '#e5e7eb';
+      var STICK_YELLOW = '#eab308';
+      var STICK_GREEN = '#16a34a';
+      var STICK_HIGH = '#c2410c';
+      var STICK_RED = '#dc2626';
+      var recBlock = root.querySelector('#fc-calc-vitamin-d-rec-block');
+      var recEl = root.querySelector('#fc-calc-vitamin-d-rec');
+      var targetEl = root.querySelector('#fc-calc-vitamin-d-target');
+      var ageBlock = root.querySelector('#fc-calc-vitamin-d-age-block');
+      var ageBandEl = root.querySelector('#fc-calc-vitamin-d-age-band');
+      var doseEl = root.querySelector('#fc-calc-vitamin-d-dose');
+      var doseNoteEl = root.querySelector('#fc-calc-vitamin-d-dose-note');
+      var physDEl = root.querySelector('#fc-calc-vitamin-d-phys-d');
+      var physCaEl = root.querySelector('#fc-calc-vitamin-d-phys-ca');
+      var hintEl = root.querySelector('#fc-calc-vitamin-d-hint');
+      var ohdInput = root.querySelector('#fc-calc-vitamin-d-ohd');
+      var ageInput = root.querySelector('#fc-calc-vitamin-d-age');
+      var ageUnitSelect = root.querySelector('#fc-calc-vitamin-d-age-unit');
+      var ohdError = root.querySelector('#fc-calc-vitamin-d-ohd-error');
+      var ageError = root.querySelector('#fc-calc-vitamin-d-age-error');
+      var placeholderEl = root.querySelector('#fc-calc-vitamin-d-placeholder');
+      var DEFAULT_PLACEHOLDER = 'Введите 25(OH)D и/или возраст и нажмите «Рассчитать»';
+      var OHD_MIN = 0;
+      var OHD_MAX = 500;
+      var AGE_YEARS_MAX = 18;
+      var AGE_MONTHS_MAX = 216;
+      var lightbox = root.querySelector('#fc-calc-vitamin-d-lightbox');
+      var lightboxImg = root.querySelector('#fc-calc-vitamin-d-lightbox-img');
+      var lightboxClose = root.querySelector('#fc-calc-vitamin-d-lightbox-close');
+
+      function openLightbox(src, alt) {
+        if (!lightbox || !lightboxImg) return;
+        lightboxImg.src = src;
+        lightboxImg.alt = alt || '';
+        lightbox.hidden = false;
+        document.body.style.overflow = 'hidden';
+        if (lightboxClose) lightboxClose.focus();
+      }
+
+      function closeLightbox() {
+        if (!lightbox || !lightboxImg) return;
+        lightbox.hidden = true;
+        lightboxImg.removeAttribute('src');
+        lightboxImg.alt = '';
+        document.body.style.overflow = '';
+      }
+
+      root.querySelectorAll('[data-vd-zoom]').forEach(function (img) {
+        img.addEventListener('click', function () {
+          openLightbox(img.currentSrc || img.src, img.alt);
+        });
+        img.setAttribute('tabindex', '0');
+        img.setAttribute('role', 'button');
+        img.setAttribute('aria-label', 'Открыть изображение');
+        img.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openLightbox(img.currentSrc || img.src, img.alt);
+          }
+        });
+      });
+
+      if (lightboxClose) {
+        lightboxClose.addEventListener('click', function (e) {
+          e.stopPropagation();
+          closeLightbox();
+        });
+      }
+
+      if (lightbox) {
+        lightbox.addEventListener('click', function (e) {
+          if (e.target === lightbox) closeLightbox();
+        });
+        if (lightboxImg) {
+          lightboxImg.addEventListener('click', function (e) {
+            e.stopPropagation();
+          });
+        }
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && lightbox && !lightbox.hidden) {
+          closeLightbox();
+        }
+      });
+
+      var TONE_CLASSES = [
+        'fc-calc__result--tone-ok',
+        'fc-calc__result--tone-warn',
+        'fc-calc__result--tone-caution',
+        'fc-calc__result--tone-danger',
+        'fc-calc__result--tone-critical',
+      ];
+
+      var STATUS_BY_ID = {
+        deficiency: {
+          id: 'deficiency',
+          label: 'Дефицит витамина D',
+          interpretation: 'Дефицит витамина D',
+          recommendation: 'Требует медикаментозного лечения',
+          range: '< 20 нг/мл',
+          tone: 'danger',
+        },
+        suboptimal: {
+          id: 'suboptimal',
+          label: 'Субоптимальный статус обеспеченности',
+          interpretation: 'Субоптимальный статус обеспеченности',
+          recommendation: 'Требует умеренного повышения суточной дозы витамина D',
+          range: '20 – 30 нг/мл',
+          tone: 'warn',
+        },
+        adequate: {
+          id: 'adequate',
+          label: 'Адекватный статус обеспеченности',
+          interpretation: 'Адекватный статус обеспеченности',
+          recommendation: 'Требует поддержания применяемой схемы и дозы витамина D',
+          range: '30 – 50 нг/мл',
+          tone: 'ok',
+        },
+        high: {
+          id: 'high',
+          label: 'Высокий уровень поступления витамина D',
+          interpretation: 'Высокий уровень поступления витамина D',
+          recommendation:
+            'Требует поддержания принимаемой дозы витамина D (при более низких концентрациях) или умеренного снижения дозы (при более высоких концентрациях)',
+          range: '50 – 100 нг/мл',
+          tone: 'caution',
+        },
+        threatening: {
+          id: 'threatening',
+          label: 'Угрожающий для общих показателей здоровья уровень',
+          interpretation: 'Угрожающий для общих показателей здоровья уровень',
+          recommendation:
+            'Требует снижения/прекращения приема витамина D до момента достижения целевых концентраций 25(OH)D',
+          range: '> 100 нг/мл',
+          tone: 'critical',
+        },
+        toxic: {
+          id: 'toxic',
+          label: 'Токсичная концентрация',
+          interpretation: 'Токсичная концентрация',
+          recommendation:
+            'Требует прекращения приема витамина D до момента достижения целевых концентраций 25(OH)D; могут потребоваться специальные медицинские вмешательства для лечения токсических эффектов',
+          range: '> 200 нг/мл',
+          tone: 'critical',
+        },
+      };
+
+      function statusFromOhd(ohdNgMl) {
+        if (ohdNgMl < 20) return STATUS_BY_ID.deficiency;
+        if (ohdNgMl < 30) return STATUS_BY_ID.suboptimal;
+        if (ohdNgMl <= 50) return STATUS_BY_ID.adequate;
+        if (ohdNgMl <= 100) return STATUS_BY_ID.high;
+        if (ohdNgMl <= 200) return STATUS_BY_ID.threatening;
+        return STATUS_BY_ID.toxic;
+      }
+
+      function doseByAge(ageYears) {
+        if (!Number.isFinite(ageYears) || ageYears < 0 || ageYears > 18) return null;
+        var months = ageYears * 12;
+        var physiologicVitD = '10 мкг (400 МЕ)/сут';
+        var doseNote1to18 =
+          'Рекомендуемая доза 600–1000 МЕ/сут в зависимости от массы тела; с сентября по апрель или круглогодично, если достаточный кожный синтез витамина D летом не достигается.';
+
+        if (months < 3) {
+          return {
+            ageBand: '0–3 месяца',
+            doseIu: '400 МЕ/сут',
+            doseNote:
+              'Витамин D следует назначать с первых дней жизни независимо от вида вскармливания (грудное или искусственное). До 6 месяцев — 400 МЕ/сут.',
+            calciumMg: 400,
+            physiologicVitD: physiologicVitD,
+          };
+        }
+        if (months < 6) {
+          return {
+            ageBand: '4–6 месяцев',
+            doseIu: '400 МЕ/сут',
+            doseNote:
+              'Витамин D следует назначать с первых дней жизни независимо от вида вскармливания (грудное или искусственное). До 6 месяцев — 400 МЕ/сут.',
+            calciumMg: 500,
+            physiologicVitD: physiologicVitD,
+          };
+        }
+        if (months < 12) {
+          return {
+            ageBand: '6–12 месяцев',
+            doseIu: '400–600 МЕ/сут',
+            doseNote:
+              'С 6 до 12 месяцев — 400–600 МЕ/сут в зависимости от суточного поступления витамина D с пищей. Назначают с первых дней жизни независимо от вида вскармливания.',
+            calciumMg: 600,
+            physiologicVitD: physiologicVitD,
+          };
+        }
+        if (ageYears < 4) {
+          return {
+            ageBand: '1–3 года',
+            doseIu: '600–1000 МЕ/сут',
+            doseNote: doseNote1to18,
+            calciumMg: 800,
+            physiologicVitD: physiologicVitD,
+          };
+        }
+        if (ageYears < 7) {
+          return {
+            ageBand: '4–6 лет',
+            doseIu: '600–1000 МЕ/сут',
+            doseNote: doseNote1to18,
+            calciumMg: 900,
+            physiologicVitD: physiologicVitD,
+          };
+        }
+        if (ageYears < 11) {
+          return {
+            ageBand: '7–10 лет',
+            doseIu: '600–1000 МЕ/сут',
+            doseNote: doseNote1to18,
+            calciumMg: 1100,
+            physiologicVitD: physiologicVitD,
+          };
+        }
+        return {
+          ageBand: ageYears < 14 ? '11–13 лет' : '14–17 лет',
+          doseIu: '600–1000 МЕ/сут',
+          doseNote: doseNote1to18,
+          calciumMg: 1200,
+          physiologicVitD: physiologicVitD,
+        };
+      }
+
+      function calculate(input) {
+        var ohdNgMl = input.ohdNgMl != null ? input.ohdNgMl : null;
+        var ageYears = input.ageYears != null ? input.ageYears : null;
+        var status = ohdNgMl != null ? statusFromOhd(ohdNgMl) : null;
+        var ageDose = ageYears != null ? doseByAge(ageYears) : null;
+        return {
+          value: status ? status.label : ageDose ? ageDose.doseIu : '—',
+          ohdNgMl: ohdNgMl,
+          ageYears: ageYears,
+          statusId: status ? status.id : null,
+          label: status ? status.label : null,
+          interpretation: status ? status.interpretation : null,
+          recommendation: status ? status.recommendation : null,
+          range: status ? status.range : null,
+          tone: status ? status.tone : 'ok',
+          targetRange: '30–50 нг/мл',
+          ageDose: ageDose,
+          ageOutOfProtocol: false,
+        };
+      }
+
+      function parseNonNeg(value) {
+        if (value == null || String(value).trim() === '') return null;
+        var n = parseFloat(String(value).replace(',', '.'));
+        return Number.isFinite(n) && n >= 0 ? n : NaN;
+      }
+
+      function setError(el, message) {
+        el.textContent = message || '';
+      }
+
+      function clearTone() {
+        TONE_CLASSES.forEach(function (c) {
+          resultBox.classList.remove(c);
+        });
+      }
+
+      function stickmanStyle(ohdNgMl) {
+        var ohd = Number(ohdNgMl);
+        // <20 жёлтый; 20–50 зелёный;
+        // 50–100 оранжевый (#c2410c) снизу вверх поверх зелёного;
+        // 101–200 красный снизу вверх поверх оранжевого + заливка фона hero.
+        if (ohd < 20) {
+          return {
+            fillPct: Math.round((ohd / 50) * 1000) / 10,
+            color: STICK_YELLOW,
+            topColor: EMPTY_STICK,
+            heroFillPct: 0,
+          };
+        }
+        if (ohd <= 50) {
+          return {
+            fillPct: Math.round((ohd / 50) * 1000) / 10,
+            color: STICK_GREEN,
+            topColor: EMPTY_STICK,
+            heroFillPct: 0,
+          };
+        }
+        if (ohd <= 100) {
+          return {
+            fillPct: Math.round(((ohd - 50) / 50) * 1000) / 10,
+            color: STICK_HIGH,
+            topColor: STICK_GREEN,
+            heroFillPct: 0,
+          };
+        }
+        return {
+          fillPct: Math.min(100, Math.round(((ohd - 100) / 100) * 1000) / 10),
+          color: STICK_RED,
+          topColor: STICK_HIGH,
+          heroFillPct: Math.min(100, Math.round(((ohd - 100) / 100) * 1000) / 10),
+        };
+      }
+
+      function updateStickman(ohdNgMl) {
+        var style =
+          ohdNgMl == null
+            ? { fillPct: 0, color: EMPTY_STICK, topColor: EMPTY_STICK, heroFillPct: 0 }
+            : stickmanStyle(ohdNgMl);
+        var pct = style.fillPct + '%';
+        stickFillStops.forEach(function (stop, i) {
+          stop.setAttribute('stop-color', style.color);
+          stop.removeAttribute('stop-opacity');
+          stop.setAttribute('offset', i === 0 ? '0%' : pct);
+        });
+        stickEmptyStops.forEach(function (stop, i) {
+          stop.setAttribute('stop-color', style.topColor);
+          stop.removeAttribute('stop-opacity');
+          stop.setAttribute('offset', i === 0 ? pct : '100%');
+        });
+        if (stickPath) {
+          stickPath.setAttribute('fill', 'url(#fc-calc-vitamin-d-stick-grad)');
+          stickPath.setAttribute('stroke', 'none');
+          stickPath.setAttribute('stroke-width', '0');
+        }
+        if (heroLiquid) {
+          heroLiquid.style.height = (style.heroFillPct || 0) + '%';
+        }
+      }
+
+      function showResult(out) {
+        clearTone();
+        targetEl.textContent = out.targetRange;
+        resultBox.classList.add('fc-calc__result--tone-' + out.tone);
+        resultBox.classList.remove('fc-calc__result--empty');
+
+        if (out.interpretation) {
+          statusBlock.hidden = false;
+          recBlock.hidden = false;
+          statusEl.textContent = out.interpretation;
+          recEl.textContent = out.recommendation;
+          updateStickman(out.ohdNgMl);
+        } else {
+          statusBlock.hidden = true;
+          recBlock.hidden = true;
+          statusEl.textContent = '—';
+          recEl.textContent = '';
+          updateStickman(null);
+        }
+
+        if (out.ageDose) {
+          ageBlock.hidden = false;
+          hintEl.hidden = true;
+          hintEl.textContent = '';
+          ageBandEl.textContent = out.ageDose.ageBand;
+          doseEl.textContent = out.ageDose.doseIu;
+          doseNoteEl.textContent = out.ageDose.doseNote;
+          physDEl.textContent = out.ageDose.physiologicVitD;
+          physCaEl.textContent = out.ageDose.calciumMg + ' мг/сут';
+        } else {
+          ageBlock.hidden = true;
+          ageBandEl.textContent = '';
+          doseEl.textContent = '';
+          doseNoteEl.textContent = '';
+          physDEl.textContent = '';
+          physCaEl.textContent = '';
+          if (out.ageYears == null && out.ohdNgMl != null) {
+            hintEl.hidden = false;
+            hintEl.textContent =
+              'Укажите возраст (0–18 лет), чтобы увидеть ориентиры профилактической дозы.';
+          } else {
+            hintEl.hidden = true;
+            hintEl.textContent = '';
+          }
+        }
+      }
+
+      function clearResult() {
+        clearTone();
+        statusBlock.hidden = true;
+        recBlock.hidden = true;
+        statusEl.textContent = '—';
+        recEl.textContent = '';
+        targetEl.textContent = '30–50 нг/мл';
+        ageBlock.hidden = true;
+        hintEl.hidden = true;
+        hintEl.textContent = '';
+        updateStickman(null);
+        if (placeholderEl) {
+          placeholderEl.textContent = DEFAULT_PLACEHOLDER;
+          placeholderEl.classList.remove('fc-calc__result-placeholder--error');
+        }
+        resultBox.classList.add('fc-calc__result--empty');
+      }
+
+      function showValidationSummary(issues) {
+        clearResult();
+        if (!placeholderEl) return;
+        placeholderEl.classList.add('fc-calc__result-placeholder--error');
+        placeholderEl.textContent =
+          'Некорректные параметры — расчёт недоступен:\n' +
+          issues.map(function (item) {
+            return '• ' + item;
+          }).join('\n');
+      }
+
+      function toAgeYears(value, unit) {
+        if (unit === 'months') return value / 12;
+        return value;
+      }
+
+      function syncAgePlaceholder() {
+        if (!ageInput || !ageUnitSelect) return;
+        if (ageUnitSelect.value === 'months') {
+          ageInput.placeholder = 'например 8';
+          ageInput.setAttribute('max', String(AGE_MONTHS_MAX));
+        } else {
+          ageInput.placeholder = 'например 5';
+          ageInput.setAttribute('max', String(AGE_YEARS_MAX));
+        }
+      }
+
+      if (ageUnitSelect) {
+        ageUnitSelect.addEventListener('change', syncAgePlaceholder);
+        syncAgePlaceholder();
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        setError(ohdError, '');
+        setError(ageError, '');
+        clearResult();
+
+        var ohdRaw = String(ohdInput.value || '').trim();
+        var ageRaw = String(ageInput.value || '').trim();
+        var ohdNgMl = null;
+        var ageYears = null;
+        var issues = [];
+
+        if (ohdRaw === '' && ageRaw === '') {
+          setError(ohdError, 'Введите 25(OH)D и/или возраст');
+          setError(ageError, 'Введите 25(OH)D и/или возраст');
+          showValidationSummary(['Не заполнен ни один параметр: укажите 25(OH)D и/или возраст']);
+          return;
+        }
+
+        if (ohdRaw !== '') {
+          ohdNgMl = parseNonNeg(ohdInput.value);
+          if (ohdNgMl === null || Number.isNaN(ohdNgMl)) {
+            setError(ohdError, 'Некорректное значение');
+            issues.push('25(OH)D: введите число от ' + OHD_MIN + ' до ' + OHD_MAX + ' нг/мл');
+          } else if (ohdNgMl < OHD_MIN || ohdNgMl > OHD_MAX) {
+            setError(ohdError, 'Допустимо ' + OHD_MIN + '–' + OHD_MAX + ' нг/мл');
+            issues.push(
+              '25(OH)D: значение вне диапазона (допустимо ' + OHD_MIN + '–' + OHD_MAX + ' нг/мл)'
+            );
+            ohdNgMl = null;
+          }
+        }
+
+        if (ageRaw !== '') {
+          var ageValue = parseNonNeg(ageInput.value);
+          var unit = ageUnitSelect ? ageUnitSelect.value : 'years';
+          if (ageValue === null || Number.isNaN(ageValue)) {
+            setError(ageError, 'Некорректное значение');
+            issues.push(
+              unit === 'months'
+                ? 'Возраст: введите число от 0 до ' + AGE_MONTHS_MAX + ' мес.'
+                : 'Возраст: введите число от 0 до ' + AGE_YEARS_MAX + ' лет'
+            );
+          } else if (unit === 'months') {
+            if (ageValue > AGE_MONTHS_MAX) {
+              setError(ageError, 'Допустимо 0–' + AGE_MONTHS_MAX + ' мес. (0–18 лет)');
+              issues.push(
+                'Возраст: значение вне диапазона (допустимо 0–' + AGE_MONTHS_MAX + ' мес. / 0–18 лет)'
+              );
+            } else {
+              ageYears = toAgeYears(ageValue, unit);
+            }
+          } else if (ageValue > AGE_YEARS_MAX) {
+            setError(ageError, 'Допустимо 0–' + AGE_YEARS_MAX + ' лет');
+            issues.push(
+              'Возраст: значение вне диапазона (допустимо 0–' + AGE_YEARS_MAX + ' лет)'
+            );
+          } else {
+            ageYears = toAgeYears(ageValue, unit);
+          }
+        }
+
+        if (issues.length) {
+          showValidationSummary(issues);
+          return;
+        }
+
+        showResult(
+          calculate({
+            ohdNgMl: ohdNgMl,
+            ageYears: ageYears,
+          })
+        );
+      });
+    })();
+  </script>
+</div>

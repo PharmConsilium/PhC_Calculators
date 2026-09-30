@@ -1,4 +1,49 @@
 /* score2 */
+.fc-calc[data-calculator="score2"] .fc-calc__tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.fc-calc[data-calculator="score2"] .fc-calc__tab {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 8px;
+  font-family: var(--fc-font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  color: var(--fc-text);
+  background: var(--fc-bg-card);
+  border: 1px solid var(--fc-border);
+  border-radius: var(--fc-radius);
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+.fc-calc[data-calculator="score2"] .fc-calc__tab:hover:not(.fc-calc__tab--active) {
+  border-color: var(--fc-blue);
+  color: var(--fc-blue);
+  opacity: 1;
+}
+
+.fc-calc[data-calculator="score2"] .fc-calc__tab--active {
+  color: #fff;
+  background: var(--fc-blue);
+  border-color: var(--fc-blue);
+}
+
+@media (min-width: 640px) {
+  .fc-calc[data-calculator="score2"] .fc-calc__tab {
+    font-size: 15px;
+  }
+}
+
 .fc-calc[data-calculator="score2"] .fc-calc__score2-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -377,7 +422,7 @@
   list-style: none;
 }
 
-  @media (max-width: 560px) {
+@media (max-width: 560px) {
   .fc-calc[data-calculator="score2"] .fc-calc__score2-grid,
   .fc-calc[data-calculator="score2"] .fc-calc__score2-nonhdl-calc {
     grid-template-columns: 1fr;

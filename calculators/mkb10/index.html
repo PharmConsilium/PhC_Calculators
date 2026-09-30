@@ -718,7 +718,21 @@
 }
 /* mkb10 */
 .fc-calc[data-calculator="mkb10"] {
-  max-width: 52rem;
+  width: 100%;
+  max-width: min(52rem, 100%);
+  min-width: 0;
+  overflow-x: clip;
+}
+
+.fc-calc[data-calculator="mkb10"] .fc-calc__card,
+.fc-calc[data-calculator="mkb10"] .fc-calc__layout,
+.fc-calc[data-calculator="mkb10"] .fc-calc__body,
+.fc-calc[data-calculator="mkb10"] .fc-calc__panel-section,
+.fc-calc[data-calculator="mkb10"] .fc-calc__panel,
+.fc-calc[data-calculator="mkb10"] .fc-calc__mkb-layout,
+.fc-calc[data-calculator="mkb10"] .fc-calc__mkb-detail {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .fc-calc[data-calculator="mkb10"] .fc-calc__mkb-search-row {
@@ -801,7 +815,9 @@
   margin: 0;
   padding: 0;
   max-height: min(32rem, 70vh);
-  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   border: 1px solid var(--fc-border);
   border-radius: var(--fc-radius);
   background: #fff;
@@ -809,6 +825,8 @@
 
 .fc-calc[data-calculator="mkb10"] .fc-calc__mkb-item {
   margin: 0;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .fc-calc[data-calculator="mkb10"] .fc-calc__mkb-row {
@@ -816,6 +834,8 @@
   align-items: stretch;
   gap: 8px;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   margin: 0;
   padding: 0 14px 0 0;
   border: 0;
@@ -826,6 +846,7 @@
   color: var(--fc-text);
   cursor: pointer;
   min-height: 3.5rem;
+  box-sizing: border-box;
 }
 
 .fc-calc[data-calculator="mkb10"] .fc-calc__mkb-item:last-child > .fc-calc__mkb-row {
@@ -882,8 +903,22 @@
   display: block;
   width: 56px;
   height: 56px;
+  max-width: 100%;
   object-fit: contain;
   pointer-events: none;
+}
+
+@media (max-width: 480px) {
+  .fc-calc[data-calculator="mkb10"] .fc-calc__mkb-toggle--icon {
+    width: 2.75rem;
+  }
+  .fc-calc[data-calculator="mkb10"] .fc-calc__mkb-toggle-icon {
+    width: 40px;
+    height: 40px;
+  }
+  .fc-calc[data-calculator="mkb10"] .fc-calc__card {
+    padding: 1rem;
+  }
 }
 
 .fc-calc[data-calculator="mkb10"] .fc-calc__mkb-toggle-spacer {
@@ -916,6 +951,8 @@
   font-size: 18px;
   line-height: 1.25;
   color: var(--fc-blue);
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .fc-calc[data-calculator="mkb10"] .fc-calc__mkb-name {
@@ -924,6 +961,8 @@
   font-size: 15px;
   line-height: 1.4;
   color: var(--fc-text);
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .fc-calc[data-calculator="mkb10"] .fc-calc__mkb-children {
@@ -942,13 +981,15 @@
   text-align: center;
 }
 
-.fc-calc[data-calculator="mkb10"] .fc-calc__mkb-card-panel {
-  min-height: 12rem;
+.fc-calc[data-calculator="mkb10"] .fc-calc__mkb-detail {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--fc-border, #e5e7eb);
 }
 
 .fc-calc[data-calculator="mkb10"] .fc-calc__mkb-placeholder {
   margin: 0;
-  padding: 8px 0 4px;
+  padding: 4px 0;
   font-size: 15px;
   line-height: 1.5;
   color: #6b7280;
@@ -984,10 +1025,12 @@
   margin: 0 0 6px;
   font-family: var(--fc-font-bold);
   font-weight: 700;
-  font-size: 30px;
+  font-size: clamp(22px, 6vw, 30px);
   line-height: 1.15;
   color: var(--fc-blue);
   letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .fc-calc[data-calculator="mkb10"] .fc-calc__mkb-card-name {
@@ -1004,6 +1047,8 @@
   font-size: 17px;
   line-height: 1.4;
   color: var(--fc-text, #10384f);
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .fc-calc[data-calculator="mkb10"] .fc-calc__mkb-section-label {
@@ -1096,12 +1141,16 @@
   background: #f8fafc;
   border: 1px solid var(--fc-border);
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
   font-family: inherit;
   font-size: 14px;
   line-height: 1.5;
   color: var(--fc-text);
   max-height: 14rem;
-  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .fc-calc[data-calculator="mkb10"] .fc-calc__mkb-info[hidden] {
@@ -1187,7 +1236,9 @@
   margin: 0;
   padding: 0;
   max-height: 16rem;
-  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .fc-calc[data-calculator="mkb10"] .fc-calc__mkb-sublist li {
@@ -1265,35 +1316,32 @@
               <div id="fc-calc-mkb10-search-results" class="fc-calc__mkb-search-panel" hidden>
                 <div id="fc-calc-mkb10-search-list"></div>
               </div>
-            </div>
-          </div>
 
-          <div class="fc-calc__panel-section">
-            <div class="fc-calc__panel fc-calc__mkb-card-panel">
-              <h3 class="fc-calc__panel-heading">Карточка</h3>
-              <div id="fc-calc-mkb10-placeholder" class="fc-calc__mkb-placeholder">
-                <strong>Выберите код</strong> в списке или найдите его через поиск — здесь появятся название, путь в классификации и пояснения.
-              </div>
-              <div id="fc-calc-mkb10-card-body" class="fc-calc__mkb-card-body" hidden>
-                <span class="fc-calc__mkb-level" id="fc-calc-mkb10-card-level"></span>
-                <p class="fc-calc__mkb-card-code" id="fc-calc-mkb10-card-code"></p>
-                <p class="fc-calc__mkb-card-name" id="fc-calc-mkb10-card-name"></p>
-                <p class="fc-calc__mkb-section-label">Путь в классификации</p>
-                <ul class="fc-calc__mkb-crumbs" id="fc-calc-mkb10-crumbs"></ul>
-                <div class="fc-calc__mkb-actions">
-                  <button type="button" class="fc-calc__mkb-action" id="fc-calc-mkb10-show-tree" hidden>
-                    Показать в дереве
-                  </button>
+              <div class="fc-calc__mkb-detail" id="fc-calc-mkb10-detail">
+                <div id="fc-calc-mkb10-placeholder" class="fc-calc__mkb-placeholder">
+                  <strong>Выберите код</strong> в списке или найдите его через поиск — здесь появятся название, путь в классификации и пояснения.
                 </div>
-                <p class="fc-calc__mkb-section-label" id="fc-calc-mkb10-info-label" hidden>Пояснения</p>
-                <pre class="fc-calc__mkb-info" id="fc-calc-mkb10-info" hidden></pre>
-                <div id="fc-calc-mkb10-vn" class="fc-calc__mkb-vn" hidden>
-                  <p class="fc-calc__mkb-section-label">Ориентировочные сроки временной нетрудоспособности в днях. Приказ МЗ РБ № 1657 от 17.12.2024 г.</p>
-                  <ul class="fc-calc__mkb-vn-list" id="fc-calc-mkb10-vn-list"></ul>
-                </div>
-                <div id="fc-calc-mkb10-kids-wrap" hidden>
-                  <p class="fc-calc__mkb-subheads" id="fc-calc-mkb10-kids-title">Дочерние коды</p>
-                  <ul class="fc-calc__mkb-sublist" id="fc-calc-mkb10-kids"></ul>
+                <div id="fc-calc-mkb10-card-body" class="fc-calc__mkb-card-body" hidden>
+                  <span class="fc-calc__mkb-level" id="fc-calc-mkb10-card-level"></span>
+                  <p class="fc-calc__mkb-card-code" id="fc-calc-mkb10-card-code"></p>
+                  <p class="fc-calc__mkb-card-name" id="fc-calc-mkb10-card-name"></p>
+                  <p class="fc-calc__mkb-section-label">Путь в классификации</p>
+                  <ul class="fc-calc__mkb-crumbs" id="fc-calc-mkb10-crumbs"></ul>
+                  <div class="fc-calc__mkb-actions">
+                    <button type="button" class="fc-calc__mkb-action" id="fc-calc-mkb10-show-tree" hidden>
+                      Показать в дереве
+                    </button>
+                  </div>
+                  <p class="fc-calc__mkb-section-label" id="fc-calc-mkb10-info-label" hidden>Пояснения</p>
+                  <pre class="fc-calc__mkb-info" id="fc-calc-mkb10-info" hidden></pre>
+                  <div id="fc-calc-mkb10-vn" class="fc-calc__mkb-vn" hidden>
+                    <p class="fc-calc__mkb-section-label">Ориентировочные сроки временной нетрудоспособности в днях. Приказ МЗ РБ № 1657 от 17.12.2024 г.</p>
+                    <ul class="fc-calc__mkb-vn-list" id="fc-calc-mkb10-vn-list"></ul>
+                  </div>
+                  <div id="fc-calc-mkb10-kids-wrap" hidden>
+                    <p class="fc-calc__mkb-subheads" id="fc-calc-mkb10-kids-title">Дочерние коды</p>
+                    <ul class="fc-calc__mkb-sublist" id="fc-calc-mkb10-kids"></ul>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1309,7 +1357,7 @@
       </summary>
       <div class="fc-calc__notes-body">
         <p>Справочник МКБ-10: поиск по коду или названию и просмотр иерархии (класс → блок → рубрика → подрубрика).</p>
-        <p>Один и тот же код может встречаться несколько раз — ориентируйтесь на полный путь в карточке.</p>
+        <p>Один и тот же код может встречаться несколько раз — ориентируйтесь на полный путь под списком.</p>
       </div>
     </details>
   </div>
@@ -1628,6 +1676,7 @@ function calculate(input) {
   var searchList = root.querySelector('#fc-calc-mkb10-search-list');
   var placeholderEl = root.querySelector('#fc-calc-mkb10-placeholder');
   var cardBody = root.querySelector('#fc-calc-mkb10-card-body');
+  var detailEl = root.querySelector('#fc-calc-mkb10-detail');
   var cardLevel = root.querySelector('#fc-calc-mkb10-card-level');
   var cardCode = root.querySelector('#fc-calc-mkb10-card-code');
   var cardName = root.querySelector('#fc-calc-mkb10-card-name');
@@ -2096,6 +2145,10 @@ function calculate(input) {
     } else {
       ensureExpandedTo(item.id, kids.length > 0 && opts.expand !== false);
       renderTreeKeepScroll(item.id);
+    }
+
+    if (detailEl && typeof detailEl.scrollIntoView === 'function') {
+      detailEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }
   }
 

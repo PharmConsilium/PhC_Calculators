@@ -1,0 +1,76 @@
+{
+  "slug": "diabetic-neuropathy",
+  "source": "DNS Meijer 2002; MNSI Feldman 1994 / Michigan howto",
+  "cases": [
+    {
+      "name": "all negative dns and mnsi",
+      "fn": "scoreDns",
+      "input": [{ "dns1": "no", "dns2": "no", "dns3": "no", "dns4": "no" }],
+      "expected": { "total": 0, "max": 4, "missing": [] }
+    },
+    {
+      "name": "dns one yes",
+      "fn": "scoreDns",
+      "input": [{ "dns1": "yes", "dns2": "no", "dns3": "no", "dns4": "no" }],
+      "expected": { "total": 1, "max": 4, "missing": [] }
+    },
+    {
+      "name": "mnsi q excludes 4 and 10, inverts 7 and 13",
+      "fn": "scoreMnsiQ",
+      "input": [{
+        "mq1": "yes", "mq2": "yes", "mq3": "yes", "mq4": "yes", "mq5": "yes",
+        "mq6": "yes", "mq7": "no", "mq8": "yes", "mq9": "yes", "mq10": "yes",
+        "mq11": "no", "mq12": "no", "mq13": "yes", "mq14": "no", "mq15": "no"
+      }],
+      "expected": { "total": 8, "max": 13, "missing": [] }
+    },
+    {
+      "name": "mnsi exam 3 points",
+      "fn": "scoreMnsiExam",
+      "input": [{
+        "exFootL": 1, "exFootR": 1, "exUlcerL": 0, "exUlcerR": 0,
+        "exReflexL": 0.5, "exReflexR": 0.5, "exVibL": 0, "exVibR": 0
+      }],
+      "expected": { "total": 3, "max": 8, "complete": true, "missing": [] }
+    },
+    {
+      "name": "full calculate iqdoc-like",
+      "input": {
+        "dns": { "dns1": "yes", "dns2": "no", "dns3": "no", "dns4": "no" },
+        "mnsiQ": {
+          "mq1": "yes", "mq2": "yes", "mq3": "yes", "mq4": "no", "mq5": "yes",
+          "mq6": "yes", "mq7": "yes", "mq8": "no", "mq9": "yes", "mq10": "no",
+          "mq11": "yes", "mq12": "no", "mq13": "yes", "mq14": "no", "mq15": "no"
+        },
+        "mnsiExam": {
+          "exFootL": 1, "exFootR": 1, "exUlcerL": 0, "exUlcerR": 0,
+          "exReflexL": 0.5, "exReflexR": 0.5, "exVibL": 0, "exVibR": 0
+        }
+      },
+      "expected": {
+        "status": "OK"
+      }
+    },
+    {
+      "name": "dns only ok",
+      "input": {
+        "dns": { "dns1": "yes", "dns2": "no", "dns3": "no", "dns4": "no" }
+      },
+      "expected": {
+        "status": "OK",
+        "mnsiQ": null,
+        "mnsiExam": null
+      }
+    },
+    {
+      "name": "partial exam incomplete",
+      "input": {
+        "dns": { "dns1": "no", "dns2": "no", "dns3": "no", "dns4": "no" },
+        "mnsiExam": { "exFootL": 1 }
+      },
+      "expected": {
+        "status": "INCOMPLETE"
+      }
+    }
+  ]
+}

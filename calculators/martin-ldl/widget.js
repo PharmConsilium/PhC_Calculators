@@ -217,7 +217,7 @@
             totalError.textContent = 'Укажите холестерин';
           }
           if (!parsePositive(hdlInput.value)) {
-            hdlError.textContent = 'Укажите ХС ЛПВП';
+            hdlError.textContent = 'Укажите ХС ЛВП';
           }
           if (!parsePositive(tgInput.value)) {
             tgError.textContent = 'Укажите триглицериды';

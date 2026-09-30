@@ -1,0 +1,8 @@
+{
+  "slug": "score2-diabetes",
+  "title": "SCORE2-Diabetes — риск ССЗ при сахарном диабете 2 типа",
+  "sitePath": "/calculator/score2-diabetes",
+  "description": "Онлайн-калькулятор SCORE2-Diabetes: 10-летний риск фатальных и нефатальных сердечно-сосудистых событий у пациентов 40–69 лет с СД 2 типа (регион очень высокого риска, ESC 2023).",
+  "source": "SCORE2-Diabetes Working Group, Eur Heart J. 2023; ESC 2023 CVD in diabetes; MDCalc",
+  "complexity": "B"
+}

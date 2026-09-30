@@ -1,0 +1,135 @@
+{
+  "slug": "vitamin-d",
+  "source": "На основании клинического протокола «Диагностика и лечение несовершенного остеогенеза (детское население)» Постановление МЗ РБ 26.07.2022 № 75",
+  "cases": [
+    {
+      "name": "deficiency without age",
+      "input": { "ohdNgMl": 15 },
+      "expected": {
+        "statusId": "deficiency",
+        "label": "Дефицит витамина D",
+        "ageDose": null
+      }
+    },
+    {
+      "name": "suboptimal at 20",
+      "input": { "ohdNgMl": 20 },
+      "expected": {
+        "statusId": "suboptimal",
+        "label": "Субоптимальный статус обеспеченности",
+        "recommendation": "Требует умеренного повышения суточной дозы витамина D"
+      }
+    },
+    {
+      "name": "adequate at 30",
+      "input": { "ohdNgMl": 30 },
+      "expected": {
+        "statusId": "adequate",
+        "label": "Адекватный статус обеспеченности"
+      }
+    },
+    {
+      "name": "adequate at 50 (target upper)",
+      "input": { "ohdNgMl": 50 },
+      "expected": { "statusId": "adequate" }
+    },
+    {
+      "name": "high at 50.1",
+      "input": { "ohdNgMl": 50.1 },
+      "expected": { "statusId": "high" }
+    },
+    {
+      "name": "threatening at 150",
+      "input": { "ohdNgMl": 150 },
+      "expected": { "statusId": "threatening" }
+    },
+    {
+      "name": "toxic above 200",
+      "input": { "ohdNgMl": 201 },
+      "expected": { "statusId": "toxic" }
+    },
+    {
+      "name": "infant 2 months dose",
+      "input": { "ohdNgMl": 35, "ageValue": 2, "ageUnit": "months" },
+      "expected": {
+        "statusId": "adequate",
+        "ageDose": {
+          "ageBand": "0–3 месяца",
+          "doseIu": "400 МЕ/сут",
+          "calciumMg": 400
+        }
+      }
+    },
+    {
+      "name": "infant via years fraction",
+      "input": { "ohdNgMl": 35, "ageYears": 0.167 },
+      "expected": {
+        "statusId": "adequate",
+        "ageDose": {
+          "ageBand": "0–3 месяца",
+          "doseIu": "400 МЕ/сут",
+          "calciumMg": 400
+        }
+      }
+    },
+    {
+      "name": "child 8 years dose",
+      "input": { "ohdNgMl": 18, "ageYears": 8 },
+      "expected": {
+        "statusId": "deficiency",
+        "ageDose": {
+          "ageBand": "7–10 лет",
+          "doseIu": "600–1000 МЕ/сут",
+          "calciumMg": 1100
+        }
+      }
+    },
+    {
+      "name": "age only 8 years",
+      "input": { "ageYears": 8 },
+      "expected": {
+        "statusId": null,
+        "ohdNgMl": null,
+        "ageDose": {
+          "ageBand": "7–10 лет",
+          "doseIu": "600–1000 МЕ/сут",
+          "calciumMg": 1100
+        }
+      }
+    },
+    {
+      "name": "age only 2 months",
+      "input": { "ageValue": 2, "ageUnit": "months" },
+      "expected": {
+        "statusId": null,
+        "ageDose": {
+          "ageBand": "0–3 месяца",
+          "doseIu": "400 МЕ/сут",
+          "calciumMg": 400
+        }
+      }
+    },
+    {
+      "name": "teen 12 years",
+      "input": { "ageYears": 12 },
+      "expected": {
+        "statusId": null,
+        "ageDose": {
+          "ageBand": "11–13 лет",
+          "calciumMg": 1200
+        }
+      }
+    },
+    {
+      "name": "teen 15 years",
+      "input": { "ageYears": 15 },
+      "expected": {
+        "statusId": null,
+        "ageDose": {
+          "ageBand": "14–17 лет",
+          "calciumMg": 1200
+        }
+      }
+    }
+  ]
+}
