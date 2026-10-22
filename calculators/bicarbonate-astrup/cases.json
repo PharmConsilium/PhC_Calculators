@@ -1,0 +1,71 @@
+{
+  "slug": "bicarbonate-astrup",
+  "source": "medicalc.pro/astrup — Mellengaard–Astrup",
+  "cases": [
+    {
+      "name": "reference 82 kg BE -2",
+      "input": {
+        "weight": 82,
+        "be": -2
+      },
+      "expected": {
+        "mmol": 49.2,
+        "volume4Ml": 103.4,
+        "volume42Ml": 98.4,
+        "volume84Ml": 49.2,
+        "needsCorrection": true,
+        "status": "OK"
+      }
+    },
+    {
+      "name": "70 kg BE -5",
+      "input": {
+        "weight": 70,
+        "be": -5
+      },
+      "expected": {
+        "mmol": 105,
+        "volume4Ml": 220.6,
+        "volume84Ml": 105,
+        "needsCorrection": true,
+        "status": "OK"
+      }
+    },
+    {
+      "name": "BE 0 no correction",
+      "input": {
+        "weight": 80,
+        "be": 0
+      },
+      "expected": {
+        "mmol": 0,
+        "needsCorrection": false,
+        "status": "OK"
+      }
+    },
+    {
+      "name": "positive BE no correction",
+      "input": {
+        "weight": 80,
+        "be": 2
+      },
+      "expected": {
+        "needsCorrection": false,
+        "status": "OK"
+      }
+    },
+    {
+      "name": "BE as positive deficit magnitude not used — signed",
+      "input": {
+        "weight": 60,
+        "be": -10
+      },
+      "expected": {
+        "mmol": 180,
+        "volume4Ml": 378.2,
+        "needsCorrection": true,
+        "status": "OK"
+      }
+    }
+  ]
+}

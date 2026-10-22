@@ -19,9 +19,10 @@ const types = {
   '.webp': 'image/webp',
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
+  '.pdf': 'application/pdf',
 };
 
-const binaryExts = new Set(['.png', '.jpg', '.jpeg', '.gif', '.webp', '.ico']);
+const binaryExts = new Set(['.png', '.jpg', '.jpeg', '.gif', '.webp', '.ico', '.pdf']);
 
 /** @param {string} urlPath */
 async function resolveFile(urlPath) {

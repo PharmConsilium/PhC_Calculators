@@ -161,6 +161,11 @@ const extraCss = `
   resize: vertical;
 }
 
+.fc-calc[data-calculator="dizziness-diary"] .fc-calc__dd-textarea-slot:empty {
+  min-height: 88px;
+  margin-top: 8px;
+}
+
 .fc-calc[data-calculator="dizziness-diary"] .fc-calc__dd-text:focus {
   outline: none;
   box-shadow: 0 0 0 3px rgba(0, 94, 236, 0.12);
@@ -209,28 +214,23 @@ const extraCss = `
   white-space: pre-wrap;
 }
 
-.fc-calc[data-calculator="dizziness-diary"] .fc-calc__dd-res-inline {
+.fc-calc[data-calculator="dizziness-diary"] .fc-calc__dd-res-bullets {
+  margin: 0;
+  padding: 0 0 0 1.15em;
+  list-style: disc;
+  color: #263048;
   font-size: 15px;
   line-height: 1.45;
-  color: #263048;
 }
 
-.fc-calc[data-calculator="dizziness-diary"] .fc-calc__dd-res-inline .fc-calc__dd-res-title {
-  display: inline;
-  margin: 0;
-  font-size: inherit;
-  line-height: inherit;
+.fc-calc[data-calculator="dizziness-diary"] .fc-calc__dd-res-bullets li {
+  margin: 0 0 4px;
+  padding: 0;
+  border: none;
 }
 
-.fc-calc[data-calculator="dizziness-diary"] .fc-calc__dd-res-inline .fc-calc__dd-res-title::after {
-  content: ' ';
-}
-
-.fc-calc[data-calculator="dizziness-diary"] .fc-calc__dd-res-inline .fc-calc__dd-res-value {
-  display: inline;
-  font-size: inherit;
-  line-height: inherit;
-  white-space: normal;
+.fc-calc[data-calculator="dizziness-diary"] .fc-calc__dd-res-bullets li:last-child {
+  margin-bottom: 0;
 }
 
 .fc-calc[data-calculator="dizziness-diary"] .fc-calc__dd-empty {
@@ -253,6 +253,89 @@ const extraCss = `
 .fc-calc[data-calculator="dizziness-diary"] .fc-calc__dd-empty {
   text-align: left;
 }
+
+.fc-calc[data-calculator="dizziness-diary"] .fc-calc__dd-pdf-actions {
+  margin: 0 0 16px;
+  text-align: left;
+}
+
+.fc-calc[data-calculator="dizziness-diary"] .fc-calc__dd-pdf-actions[hidden] {
+  display: none !important;
+}
+
+.fc-calc[data-calculator="dizziness-diary"] .fc-calc__dd-pdf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 24px;
+  font-family: var(--fc-font-semibold);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--fc-blue);
+  background: rgba(0, 94, 236, 0.06);
+  border: 2px solid var(--fc-blue);
+  border-radius: var(--fc-radius);
+  box-shadow: 0 1px 2px rgba(16, 56, 79, 0.06);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.fc-calc[data-calculator="dizziness-diary"] .fc-calc__dd-pdf-btn::before {
+  content: '';
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M14 2v6h6M12 18v-6M9 15l3 3 3-3' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M14 2v6h6M12 18v-6M9 15l3 3 3-3' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.fc-calc[data-calculator="dizziness-diary"] .fc-calc__dd-pdf-btn:hover:not(:disabled) {
+  color: #fff;
+  background: var(--fc-blue);
+  border-color: var(--fc-blue);
+  box-shadow: 0 4px 12px rgba(0, 94, 236, 0.28);
+}
+
+.fc-calc[data-calculator="dizziness-diary"] .fc-calc__dd-pdf-btn:focus-visible {
+  outline: 2px solid var(--fc-blue);
+  outline-offset: 2px;
+}
+
+.fc-calc[data-calculator="dizziness-diary"] .fc-calc__dd-pdf-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+  box-shadow: none;
+}
+
+@media print {
+  .fc-calc[data-calculator="dizziness-diary"] .fc-calc__head,
+  .fc-calc[data-calculator="dizziness-diary"] .fc-calc__body,
+  .fc-calc[data-calculator="dizziness-diary"] .fc-calc__actions,
+  .fc-calc[data-calculator="dizziness-diary"] .fc-calc__notes,
+  .fc-calc[data-calculator="dizziness-diary"] .fc-calc__foot,
+  .fc-calc[data-calculator="dizziness-diary"] .fc-calc__dd-pdf-actions {
+    display: none !important;
+  }
+
+  .fc-calc[data-calculator="dizziness-diary"] .fc-calc__result-wrap {
+    display: block !important;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .fc-calc[data-calculator="dizziness-diary"] .fc-calc__card {
+    box-shadow: none;
+    padding: 0;
+  }
+}
 /* /DD-EXTRA */
 `;
 
@@ -262,6 +345,12 @@ function esc(s) {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+}
+
+/** Placeholder without a closing textarea tag — admin HTML field is itself a textarea. */
+function textareaSlot(name, rows, placeholder, extraAttrs) {
+  const attrs = extraAttrs ? ` ${extraAttrs}` : '';
+  return `<div class="fc-calc__dd-textarea-slot" data-dd-textarea="${esc(name)}" data-rows="${rows}" data-placeholder="${esc(placeholder || '')}"${attrs}></div>`;
 }
 
 function ynPair(name) {
@@ -285,9 +374,9 @@ function renderQuestion(q) {
   } else if (q.type === 'yn-text') {
     body = `${ynPair(q.id)}
                 <p class="fc-calc__dd-subhint" style="margin-top:10px">${esc(q.textLabel)}</p>
-                <textarea class="fc-calc__dd-text" name="${esc(q.textId)}" rows="3" data-depends-yes="${esc(q.id)}" placeholder="Укажите причины"></textarea>`;
+                ${textareaSlot(q.textId, 3, 'Укажите причины', `data-depends-yes="${esc(q.id)}"`)}`;
   } else if (q.type === 'text') {
-    body = `<textarea class="fc-calc__dd-text" name="${esc(q.id)}" rows="4" placeholder="${esc(q.placeholder || '')}"></textarea>`;
+    body = textareaSlot(q.id, 4, q.placeholder || '');
   } else if (q.type === 'single') {
     body = `<div class="fc-calc__dd-options" role="radiogroup">
 ${q.options
@@ -323,7 +412,7 @@ ${q.options
     const other = q.otherId
       ? `              <div class="fc-calc__dd-item">
                 <span class="fc-calc__dd-item-label">${esc(q.otherLabel || 'другое')}</span>
-                <textarea class="fc-calc__dd-text" name="${esc(q.otherId)}" rows="3" placeholder="Опишите"></textarea>
+                ${textareaSlot(q.otherId, 3, 'Опишите')}
               </div>`
       : '';
     body = `${items}\n${other}`;
@@ -351,11 +440,11 @@ const patientFieldsHtml = `              <div class="fc-calc__field">
               </div>
               <div class="fc-calc__field">
                 <label for="fc-calc-dd-birthDate">Дата рождения</label>
-                <input id="fc-calc-dd-birthDate" name="birthDate" type="text" inputmode="numeric" placeholder="дд.мм.гггг" autocomplete="bday" />
+                <input id="fc-calc-dd-birthDate" name="birthDate" type="text" inputmode="numeric" placeholder="дд.мм.гггг" maxlength="10" autocomplete="bday" data-date-mask />
               </div>
               <div class="fc-calc__field">
                 <label for="fc-calc-dd-fillDate">Дата заполнения</label>
-                <input id="fc-calc-dd-fillDate" name="fillDate" type="text" inputmode="numeric" placeholder="дд.мм.гггг" autocomplete="off" />
+                <input id="fc-calc-dd-fillDate" name="fillDate" type="text" inputmode="numeric" placeholder="дд.мм.гггг" maxlength="10" autocomplete="off" data-date-mask />
               </div>`;
 
 const questionsHtml = QUESTIONS.map(renderQuestion).join('\n\n');
@@ -380,6 +469,25 @@ const script = `
   var resultList = root.querySelector('#fc-calc-dizziness-diary-result-list');
   var resultEmpty = root.querySelector('#fc-calc-dizziness-diary-result-empty');
   var formError = root.querySelector('#fc-calc-dizziness-diary-form-error');
+  var pdfActions = root.querySelector('#fc-calc-dizziness-diary-pdf-actions');
+  var pdfBtn = root.querySelector('#fc-calc-dizziness-diary-pdf-btn');
+  var lastOut = null;
+  var JSPDF_SRC =
+    'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+
+  // Create real textareas in JS so admin HTML field is not broken by a closing textarea tag.
+  root.querySelectorAll('[data-dd-textarea]').forEach(function (slot) {
+    var name = slot.getAttribute('data-dd-textarea');
+    if (!name) return;
+    var ta = document.createElement('textarea');
+    ta.className = 'fc-calc__dd-text';
+    ta.name = name;
+    ta.rows = Number(slot.getAttribute('data-rows') || 3) || 3;
+    ta.placeholder = slot.getAttribute('data-placeholder') || '';
+    var depends = slot.getAttribute('data-depends-yes');
+    if (depends) ta.setAttribute('data-depends-yes', depends);
+    slot.appendChild(ta);
+  });
 
   function readForm() {
     var data = {};
@@ -437,34 +545,338 @@ const script = `
   }
 
   function clearResult() {
+    lastOut = null;
     resultWrap.classList.add('fc-calc__result-wrap--hidden');
     resultList.innerHTML = '';
     resultEmpty.hidden = true;
     formError.textContent = '';
+    if (pdfActions) pdfActions.hidden = true;
+  }
+
+  function fillResultList(target, out) {
+    target.innerHTML = '';
+    if (out.empty) {
+      var p = document.createElement('p');
+      p.textContent = out.interpretation || '';
+      target.appendChild(p);
+      return;
+    }
+    out.lines.forEach(function (line) {
+      var li = document.createElement('li');
+      li.className = 'fc-calc__dd-res-stack';
+      var t = document.createElement('span');
+      t.className = 'fc-calc__dd-res-title';
+      t.textContent = line.title;
+      li.appendChild(t);
+      if (line.bullets && line.bullets.length) {
+        var ul = document.createElement('ul');
+        ul.className = 'fc-calc__dd-res-bullets';
+        line.bullets.forEach(function (item) {
+          var bli = document.createElement('li');
+          bli.textContent = item;
+          ul.appendChild(bli);
+        });
+        li.appendChild(ul);
+      } else {
+        var v = document.createElement('span');
+        v.className = 'fc-calc__dd-res-value';
+        v.textContent = line.value || '';
+        li.appendChild(v);
+      }
+      target.appendChild(li);
+    });
+  }
+
+  function wrapText(ctx, text, maxWidth) {
+    var raw = String(text == null ? '' : text);
+    var paragraphs = raw.split(/\\n/);
+    var lines = [];
+    paragraphs.forEach(function (paragraph, pIdx) {
+      var words = String(paragraph).split(/\\s+/).filter(Boolean);
+      if (!words.length) {
+        lines.push('');
+        return;
+      }
+      var current = words[0];
+      for (var i = 1; i < words.length; i++) {
+        var test = current + ' ' + words[i];
+        if (ctx.measureText(test).width <= maxWidth) {
+          current = test;
+        } else {
+          lines.push(current);
+          current = words[i];
+        }
+      }
+      lines.push(current);
+      if (pIdx < paragraphs.length - 1) lines.push('');
+    });
+    return lines;
+  }
+
+  function buildResultBlocks(out) {
+    var blocks = [
+      { text: 'Экспресс-опросник. Дневник пациента с головокружением', bold: true, size: 18, gap: 8 },
+      { text: 'Результат опросника', bold: false, size: 13, gap: 18 },
+    ];
+    (out.lines || []).forEach(function (line) {
+      blocks.push({ text: line.title, bold: true, size: 13, gap: 4 });
+      if (line.bullets && line.bullets.length) {
+        line.bullets.forEach(function (item, idx) {
+          blocks.push({
+            text: '• ' + item,
+            bold: false,
+            size: 13,
+            gap: idx === line.bullets.length - 1 ? 12 : 2,
+          });
+        });
+      } else {
+        blocks.push({ text: line.value || '', bold: false, size: 13, gap: 12 });
+      }
+    });
+    return blocks;
+  }
+
+  function renderBlocksToCanvases(blocks) {
+    var pageW = 794;
+    var pageH = 1123;
+    var margin = 40;
+    var maxWidth = pageW - margin * 2;
+    var scale = 2;
+    var canvases = [];
+
+    function newPage() {
+      var canvas = document.createElement('canvas');
+      canvas.width = pageW * scale;
+      canvas.height = pageH * scale;
+      var ctx = canvas.getContext('2d');
+      ctx.scale(scale, scale);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, pageW, pageH);
+      ctx.textBaseline = 'top';
+      return { canvas: canvas, ctx: ctx, y: margin };
+    }
+
+    var page = newPage();
+    canvases.push(page.canvas);
+
+    blocks.forEach(function (block) {
+      var fontSize = block.size || 13;
+      var lineHeight = Math.round(fontSize * 1.45);
+      page.ctx.font =
+        (block.bold ? '700 ' : '400 ') + fontSize + 'px Arial, Helvetica, sans-serif';
+      var wrapped = wrapText(page.ctx, block.text, maxWidth);
+      var needed = wrapped.length * lineHeight + (block.gap || 8);
+
+      if (page.y + needed > pageH - margin && page.y > margin) {
+        page = newPage();
+        canvases.push(page.canvas);
+        page.ctx.font =
+          (block.bold ? '700 ' : '400 ') + fontSize + 'px Arial, Helvetica, sans-serif';
+      }
+
+      wrapped.forEach(function (line) {
+        page.ctx.fillStyle = block.bold ? '#10384f' : '#263048';
+        page.ctx.font =
+          (block.bold ? '700 ' : '400 ') + fontSize + 'px Arial, Helvetica, sans-serif';
+        page.ctx.fillText(line, margin, page.y);
+        page.y += lineHeight;
+      });
+      page.y += block.gap || 8;
+    });
+
+    return canvases;
+  }
+
+  function loadJsPdf() {
+    return new Promise(function (resolve, reject) {
+      var existingApi =
+        (window.jspdf && window.jspdf.jsPDF) || window.jsPDF || null;
+      if (existingApi) {
+        resolve(existingApi);
+        return;
+      }
+      var existing = document.querySelector('script[data-fc-jspdf]');
+      if (existing) {
+        existing.addEventListener('load', function () {
+          var api = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
+          if (api) resolve(api);
+          else reject(new Error('jsPDF load failed'));
+        });
+        existing.addEventListener('error', reject);
+        return;
+      }
+      var s = document.createElement('script');
+      s.src = JSPDF_SRC;
+      s.async = true;
+      s.setAttribute('data-fc-jspdf', '1');
+      s.onload = function () {
+        var api = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
+        if (api) resolve(api);
+        else reject(new Error('jsPDF missing'));
+      };
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+
+  function printPdfFallback(out) {
+    var w = window.open('', '_blank', 'noopener,noreferrer,width=800,height=900');
+    if (!w) {
+      window.print();
+      return;
+    }
+    var rows = (out.lines || [])
+      .map(function (line) {
+        var title = String(line.title || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+        var body = '';
+        if (line.bullets && line.bullets.length) {
+          body =
+            '<ul>' +
+            line.bullets
+              .map(function (item) {
+                return (
+                  '<li>' +
+                  String(item || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;') +
+                  '</li>'
+                );
+              })
+              .join('') +
+            '</ul>';
+        } else {
+          body =
+            '<div class="a">' +
+            String(line.value || '')
+              .replace(/&/g, '&amp;')
+              .replace(/</g, '&lt;')
+              .replace(/>/g, '&gt;') +
+            '</div>';
+        }
+        return '<div class="row"><div class="q">' + title + '</div>' + body + '</div>';
+      })
+      .join('');
+    w.document.open();
+    w.document.write(
+      '<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Результат опросника</title>' +
+        '<style>body{font-family:Arial,Helvetica,sans-serif;color:#10384f;padding:24px;line-height:1.45;}' +
+        'h1{font-size:18px;margin:0 0 6px;} .sub{margin:0 0 18px;color:#263048;font-size:13px;}' +
+        '.row{margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid #e5e7eb;font-size:13px;}' +
+        '.q{font-weight:700;margin:0 0 4px;} .a{color:#263048;white-space:pre-wrap;}' +
+        'ul{margin:0;padding-left:1.2em;color:#263048;} li{margin:0 0 4px;}</style></head><body>' +
+        '<h1>Экспресс-опросник. Дневник пациента с головокружением</h1>' +
+        '<p class="sub">Результат опросника</p>' +
+        rows +
+        '</body></html>'
+    );
+    w.document.close();
+    w.focus();
+    setTimeout(function () {
+      w.print();
+    }, 250);
+  }
+
+  function deliverPdfBlob(blob, filename) {
+    var file = null;
+    try {
+      file = new File([blob], filename, { type: 'application/pdf' });
+    } catch (err) {
+      file = null;
+    }
+
+    // Mobile: share the actual PDF file (not the page URL).
+    if (
+      file &&
+      navigator.share &&
+      navigator.canShare &&
+      navigator.canShare({ files: [file] })
+    ) {
+      return navigator
+        .share({
+          files: [file],
+          title: 'Результат опросника',
+          text: 'Дневник пациента с головокружением',
+        })
+        .catch(function (err) {
+          if (err && err.name === 'AbortError') return;
+          return downloadPdfLink(blob, filename);
+        });
+    }
+
+    return downloadPdfLink(blob, filename);
+  }
+
+  function downloadPdfLink(blob, filename) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () {
+      URL.revokeObjectURL(url);
+    }, 4000);
+    return Promise.resolve();
+  }
+
+  function downloadPdf() {
+    if (!lastOut || lastOut.empty) return;
+    if (pdfBtn) {
+      pdfBtn.disabled = true;
+      pdfBtn.textContent = 'Подготовка PDF…';
+    }
+
+    function done() {
+      if (pdfBtn) {
+        pdfBtn.disabled = false;
+        pdfBtn.textContent = 'Скачать PDF';
+      }
+    }
+
+    try {
+      var blocks = buildResultBlocks(lastOut);
+      var canvases = renderBlocksToCanvases(blocks);
+      loadJsPdf()
+        .then(function (JsPDF) {
+          var doc = new JsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+          var pageW = doc.internal.pageSize.getWidth();
+          var pageH = doc.internal.pageSize.getHeight();
+          canvases.forEach(function (canvas, idx) {
+            if (idx > 0) doc.addPage();
+            var img = canvas.toDataURL('image/jpeg', 0.92);
+            doc.addImage(img, 'JPEG', 0, 0, pageW, pageH);
+          });
+          var blob = doc.output('blob');
+          return deliverPdfBlob(blob, 'dnevnik-golovokruzhenie.pdf');
+        })
+        .catch(function () {
+          printPdfFallback(lastOut);
+        })
+        .then(done, done);
+    } catch (err) {
+      printPdfFallback(lastOut);
+      done();
+    }
   }
 
   function renderResult(out) {
+    lastOut = out;
     resultList.innerHTML = '';
     if (out.empty) {
       resultEmpty.hidden = false;
       resultEmpty.textContent = out.interpretation;
+      if (pdfActions) pdfActions.hidden = true;
     } else {
       resultEmpty.hidden = true;
-      out.lines.forEach(function (line) {
-        var li = document.createElement('li');
-        li.className = line.stack
-          ? 'fc-calc__dd-res-stack'
-          : 'fc-calc__dd-res-inline';
-        var t = document.createElement('span');
-        t.className = 'fc-calc__dd-res-title';
-        t.textContent = line.title;
-        var v = document.createElement('span');
-        v.className = 'fc-calc__dd-res-value';
-        v.textContent = line.value;
-        li.appendChild(t);
-        li.appendChild(v);
-        resultList.appendChild(li);
-      });
+      fillResultList(resultList, out);
+      if (pdfActions) pdfActions.hidden = false;
     }
     resultWrap.classList.remove('fc-calc__result-wrap--hidden');
     resultWrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -518,6 +930,47 @@ const script = `
   });
   form.addEventListener('submit', onSubmit);
   btn.addEventListener('click', onSubmit);
+  if (pdfBtn) pdfBtn.addEventListener('click', downloadPdf);
+
+  function formatDateMask(value) {
+    var digits = String(value || '').replace(/\\D/g, '').slice(0, 8);
+    var out = '';
+    if (digits.length > 0) out = digits.slice(0, 2);
+    if (digits.length > 2) out += '.' + digits.slice(2, 4);
+    if (digits.length > 4) out += '.' + digits.slice(4, 8);
+    return out;
+  }
+
+  root.querySelectorAll('[data-date-mask]').forEach(function (el) {
+    el.addEventListener('beforeinput', function (e) {
+      if (e.inputType && e.inputType.indexOf('delete') === 0) return;
+      if (e.data != null && /\\D/.test(e.data)) {
+        e.preventDefault();
+      }
+    });
+    el.addEventListener('input', function () {
+      var formatted = formatDateMask(el.value);
+      if (el.value !== formatted) el.value = formatted;
+    });
+    el.addEventListener('paste', function (e) {
+      e.preventDefault();
+      var text = '';
+      if (e.clipboardData) text = e.clipboardData.getData('text');
+      else if (window.clipboardData) text = window.clipboardData.getData('Text');
+      el.value = formatDateMask(text);
+      clearResult();
+      updateBtn();
+    });
+  });
+
+  var fillDateInput = form.elements.namedItem('fillDate');
+  if (fillDateInput && !String(fillDateInput.value || '').trim()) {
+    var now = new Date();
+    var dd = String(now.getDate()).padStart(2, '0');
+    var mm = String(now.getMonth() + 1).padStart(2, '0');
+    var yyyy = String(now.getFullYear());
+    fillDateInput.value = dd + '.' + mm + '.' + yyyy;
+  }
 
   updateBtn();
   clearResult();
@@ -565,6 +1018,9 @@ ${questionsHtml}
 
       <div class="fc-calc__result-wrap fc-calc__result-wrap--hidden" id="fc-calc-dizziness-diary-result" aria-live="polite">
         <div class="fc-calc__result">
+          <div class="fc-calc__dd-pdf-actions" id="fc-calc-dizziness-diary-pdf-actions" hidden>
+            <button type="button" id="fc-calc-dizziness-diary-pdf-btn" class="fc-calc__dd-pdf-btn">Скачать PDF</button>
+          </div>
           <p class="fc-calc__result-label">Результат опросника</p>
           <p class="fc-calc__dd-empty" id="fc-calc-dizziness-diary-result-empty" hidden></p>
           <ul class="fc-calc__result-list" id="fc-calc-dizziness-diary-result-list"></ul>
@@ -580,6 +1036,10 @@ ${questionsHtml}
           <p>Экспресс-опросник (дневник пациента с головокружением) предназначен для структурированного сбора жалоб и анамнеза.</p>
           <p>В результате выводятся заполненные поля и выбранные ответы. Ответы «нет» и отрицательные варианты не показываются, чтобы сократить объём сводки.</p>
           <p>Убедитесь, что на все вопросы даны ответы. Подпись пациента оформляется на бумажном бланке при необходимости.</p>
+          <p><strong>Источники:</strong></p>
+          <ol>
+            <li>Дневник пациента с головокружением / разраб.: И. П. Марьенко [и др.]. – Минск : Профессиональные издания, 2023. – 48 с. ISBN 978-985-7291-61-8.</li>
+          </ol>
         </div>
       </details>
     </div>

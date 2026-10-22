@@ -331,13 +331,17 @@
 }
 
 .fc-calc[data-calculator="mkb10"] .fc-calc__mkb-section-label {
-  margin: 0 0 6px;
+  margin: 6px 0 8px;
   font-size: 12px;
   font-family: var(--fc-font-semibold);
   font-weight: 600;
   letter-spacing: 0.02em;
   text-transform: uppercase;
   color: #6b7280;
+}
+
+.fc-calc[data-calculator="mkb10"] #fc-calc-mkb10-kids-wrap {
+  margin: 0 0 12px;
 }
 
 .fc-calc[data-calculator="mkb10"] .fc-calc__mkb-crumbs {
@@ -436,6 +440,54 @@
   display: none;
 }
 
+.fc-calc[data-calculator="mkb10"] .fc-calc__mkb-diag[hidden] {
+  display: none;
+}
+
+.fc-calc[data-calculator="mkb10"] .fc-calc__mkb-diag {
+  margin: 0 0 14px;
+}
+
+.fc-calc[data-calculator="mkb10"] .fc-calc__mkb-diag-body {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--fc-radius);
+  background: #f8fafc;
+  border: 1px solid var(--fc-border);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--fc-text);
+}
+
+.fc-calc[data-calculator="mkb10"] .fc-calc__mkb-diag-inherit {
+  margin: 0 0 8px;
+  font-size: 12px;
+  line-height: 1.35;
+  color: #6b7280;
+}
+
+.fc-calc[data-calculator="mkb10"] .fc-calc__mkb-diag-block + .fc-calc__mkb-diag-block {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--fc-border);
+}
+
+.fc-calc[data-calculator="mkb10"] .fc-calc__mkb-diag-kind {
+  display: block;
+  margin: 0 0 4px;
+  font-size: 11px;
+  font-family: var(--fc-font-semibold);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+.fc-calc[data-calculator="mkb10"] .fc-calc__mkb-diag-text {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
 .fc-calc[data-calculator="mkb10"] .fc-calc__mkb-subheads {
   margin: 0 0 8px;
   font-family: var(--fc-font-semibold);
@@ -483,4 +535,53 @@
   border-color: var(--fc-blue);
   background: #f3f6fb;
   outline: none;
+}
+
+.fc-calc[data-calculator="mkb10"] .fc-calc__mkb-source-list {
+  margin: 8px 0 0;
+  padding-left: 1.25em;
+}
+
+.fc-calc[data-calculator="mkb10"] .fc-calc__mkb-source-list li {
+  margin: 0 0 10px;
+}
+
+.fc-calc[data-calculator="mkb10"] .fc-calc__mkb-source-fig {
+  margin: 8px 0 0;
+  padding: 10px;
+  background: #fff;
+  border: 1px solid var(--fc-border);
+  border-radius: var(--fc-radius);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.fc-calc[data-calculator="mkb10"] .fc-calc__mkb-source-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  cursor: zoom-in;
+}
+
+.fc-calc[data-calculator="mkb10"] .fc-calc__mkb-source-link:hover .fc-calc__mkb-source-fig,
+.fc-calc[data-calculator="mkb10"] .fc-calc__mkb-source-link:focus-visible .fc-calc__mkb-source-fig {
+  border-color: var(--fc-blue);
+  box-shadow: 0 0 0 3px rgba(0, 94, 236, 0.12);
+}
+
+.fc-calc[data-calculator="mkb10"] .fc-calc__mkb-source-link:focus-visible {
+  outline: none;
+}
+
+.fc-calc[data-calculator="mkb10"] .fc-calc__mkb-source-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+.fc-calc[data-calculator="mkb10"] .fc-calc__mkb-source-caption {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #263048;
 }

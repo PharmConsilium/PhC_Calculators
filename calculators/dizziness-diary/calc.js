@@ -367,7 +367,7 @@ export function calculate(input) {
 
     if (q.type === 'yn') {
       if (input[q.id] === 'yes') {
-        lines.push({ title: qTitle, value: 'да' });
+        lines.push({ title: qTitle, value: 'да', stack: true });
       }
       continue;
     }
@@ -378,6 +378,7 @@ export function calculate(input) {
         lines.push({
           title: qTitle,
           value: detail ? `да — ${detail}` : 'да',
+          stack: true,
         });
       }
       continue;
@@ -385,7 +386,7 @@ export function calculate(input) {
 
     if (q.type === 'text') {
       const v = trimStr(input[q.id]);
-      if (v) lines.push({ title: qTitle, value: v });
+      if (v) lines.push({ title: qTitle, value: v, stack: true });
       continue;
     }
 
@@ -395,7 +396,7 @@ export function calculate(input) {
       const opt = q.options.find((o) => o.id === val);
       if (!opt) continue;
       if (isNegativeChoice(opt.label, opt.id)) continue;
-      lines.push({ title: qTitle, value: opt.label });
+      lines.push({ title: qTitle, value: opt.label, stack: true });
       continue;
     }
 
@@ -416,7 +417,11 @@ export function calculate(input) {
         .filter((o) => !isNegativeChoice(o.label, o.id))
         .map((o) => o.label);
       if (!labels.length) continue;
-      lines.push({ title: qTitle, value: labels.join('; ') });
+      if (labels.length === 1) {
+        lines.push({ title: qTitle, value: labels[0], stack: true });
+      } else {
+        lines.push({ title: qTitle, bullets: labels, stack: true });
+      }
       continue;
     }
 
@@ -430,11 +435,11 @@ export function calculate(input) {
         if (other) positives.push(`${q.otherLabel || 'другое'}: ${other}`);
       }
       if (!positives.length) continue;
-      lines.push({
-        title: qTitle,
-        value: positives.join('; '),
-        stack: true,
-      });
+      if (positives.length === 1) {
+        lines.push({ title: qTitle, value: positives[0], stack: true });
+      } else {
+        lines.push({ title: qTitle, bullets: positives, stack: true });
+      }
     }
   }
 

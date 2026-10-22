@@ -65,7 +65,6 @@
   var cardLevel = root.querySelector('#fc-calc-mkb10-card-level');
   var cardCode = root.querySelector('#fc-calc-mkb10-card-code');
   var cardName = root.querySelector('#fc-calc-mkb10-card-name');
-  var cardCrumbs = root.querySelector('#fc-calc-mkb10-crumbs');
   var cardInfo = root.querySelector('#fc-calc-mkb10-info');
   var cardInfoLabel = root.querySelector('#fc-calc-mkb10-info-label');
   var cardKidsWrap = root.querySelector('#fc-calc-mkb10-kids-wrap');
@@ -158,7 +157,6 @@
     updateClearBtn();
     if (placeholderEl) placeholderEl.hidden = false;
     if (cardBody) cardBody.hidden = true;
-    if (cardCrumbs) cardCrumbs.innerHTML = '';
     if (showInTreeBtn) showInTreeBtn.hidden = true;
     if (searchPanel) searchPanel.hidden = true;
     if (browseEl) browseEl.hidden = false;
@@ -360,9 +358,6 @@
     cardCode.textContent = item.code || '—';
     cardName.textContent = displayName(item);
 
-    var path = getPath(index, item.id);
-    var crumbHtml = buildCrumbsHtml(path, { withHome: false });
-    if (cardCrumbs) cardCrumbs.innerHTML = crumbHtml;
     updateListCrumbs(item.id);
 
     if (item.info) {
@@ -453,7 +448,63 @@
     showCard(selectedId, { expand: true });
   }
 
+  var order1657PdfUrl = null;
+  function ensureOrder1657PdfUrl() {
+    if (order1657PdfUrl) return order1657PdfUrl;
+    var el = document.getElementById('fc-mkb-order-1657-b64');
+    var b64 = el && el.textContent ? el.textContent.replace(/\s+/g, '') : '';
+    if (!b64) return null;
+    var bin = atob(b64);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    order1657PdfUrl = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+    return order1657PdfUrl;
+  }
+  function downloadOrder1657Pdf(url) {
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'prikaz-mz-rb-1657.pdf';
+    a.rel = 'noopener';
+    root.appendChild(a);
+    a.click();
+    a.remove();
+  }
+  function openOrder1657Pdf() {
+    // Never window.open(blobUrl) — Chrome/Opera often send it to Google search.
+    var w = window.open('about:blank', '_blank');
+    var url = ensureOrder1657PdfUrl();
+    if (!url) {
+      if (w) w.close();
+      return;
+    }
+    if (!w) {
+      downloadOrder1657Pdf(url);
+      return;
+    }
+    try {
+      w.document.open();
+      w.document.write(
+        '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Приказ МЗ РБ № 1657</title><\/head>' +
+          '<body style="margin:0;font:14px/1.4 system-ui;padding:24px">Открываю PDF…<\/body><\/html>'
+      );
+      w.document.close();
+      w.location.href = url;
+    } catch (err) {
+      try {
+        w.close();
+      } catch (e) {}
+      downloadOrder1657Pdf(url);
+    }
+  }
+
   function onRootClick(e) {
+    var pdfBtn = e.target.closest('[data-fc-mkb-pdf]');
+    if (pdfBtn && root.contains(pdfBtn)) {
+      e.preventDefault();
+      e.stopPropagation();
+      openOrder1657Pdf();
+      return;
+    }
     var home = e.target.closest('[data-mkb-home]');
     if (home && root.contains(home)) {
       resetToRoot();

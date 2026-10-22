@@ -32,12 +32,13 @@ const iconFiles = {
   SPECIAL: 'special.png',
 };
 
-const [css, extra, widgetSrc, calcSrc, dataB64, ...iconBuffers] = await Promise.all([
+const [css, extra, widgetSrc, calcSrc, dataB64, order1657Pdf, ...iconBuffers] = await Promise.all([
   readFile(join(root, 'shared', 'fc-calc.css'), 'utf8'),
   readFile(join(calcDir, 'extra.css'), 'utf8'),
   readFile(join(calcDir, 'widget.js'), 'utf8'),
   readFile(join(calcDir, 'calc.js'), 'utf8'),
   readFile(join(calcDir, 'data.gz.b64'), 'utf8'),
+  readFile(join(calcDir, 'media', 'order-1657.pdf')),
   ...Object.values(iconFiles).map((name) => readFile(join(calcDir, 'icons', name))),
 ]);
 
@@ -61,6 +62,8 @@ for (const ph of ['__MKB_DATA_B64__', ...Object.keys(iconFiles).map((k) => `__MK
     throw new Error(`Build failed: placeholder ${ph} was not replaced`);
   }
 }
+
+const pdfHolder = `<script type="text/plain" id="fc-mkb-order-1657-b64">${order1657Pdf.toString('base64')}</script>`;
 
 const html = `<!--
   Публикация: скопировать ВЕСЬ файл в админку FarmConsilium → «HTML-код (виджет, калькулятор)».
@@ -128,19 +131,17 @@ ${extra.trim()}
                 <span class="fc-calc__mkb-level" id="fc-calc-${slug}-card-level"></span>
                 <p class="fc-calc__mkb-card-code" id="fc-calc-${slug}-card-code"></p>
                 <p class="fc-calc__mkb-card-name" id="fc-calc-${slug}-card-name"></p>
-                <p class="fc-calc__mkb-section-label">Путь в классификации</p>
-                <ul class="fc-calc__mkb-crumbs" id="fc-calc-${slug}-crumbs"></ul>
                 <div class="fc-calc__mkb-actions">
                   <button type="button" class="fc-calc__mkb-action" id="fc-calc-${slug}-show-tree" hidden>
                     Показать в дереве
                   </button>
                 </div>
-                <p class="fc-calc__mkb-section-label" id="fc-calc-${slug}-info-label" hidden>Пояснения</p>
-                <pre class="fc-calc__mkb-info" id="fc-calc-${slug}-info" hidden></pre>
                 <div id="fc-calc-${slug}-kids-wrap" hidden>
                   <p class="fc-calc__mkb-subheads" id="fc-calc-${slug}-kids-title">Дочерние коды</p>
                   <ul class="fc-calc__mkb-sublist" id="fc-calc-${slug}-kids"></ul>
                 </div>
+                <p class="fc-calc__mkb-section-label" id="fc-calc-${slug}-info-label" hidden>Пояснения</p>
+                <pre class="fc-calc__mkb-info" id="fc-calc-${slug}-info" hidden></pre>
               </div>
             </div>
           </div>
@@ -166,6 +167,7 @@ ${extra.trim()}
     </p>
   </footer>
 
+  ${pdfHolder}
   <script>
 ${widget.trim()}
   </script>
