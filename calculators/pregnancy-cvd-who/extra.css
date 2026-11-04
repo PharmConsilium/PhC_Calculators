@@ -1,0 +1,539 @@
+/* pregnancy-cvd-who — локальные стили (зеркало для репозитория; в прод уходит index.html) */
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__head {
+  margin-bottom: 1.25rem;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__title {
+  letter-spacing: -0.01em;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__panel {
+  border-color: rgba(16, 56, 79, 0.12);
+  box-shadow: 0 1px 0 rgba(16, 56, 79, 0.04);
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-search {
+  position: relative;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-search input[type="search"] {
+  border-radius: 12px;
+  border-color: rgba(16, 56, 79, 0.16);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-search input[type="search"]:focus {
+  border-color: #1a6bb5;
+  box-shadow: 0 0 0 4px rgba(26, 107, 181, 0.14);
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-list {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 20;
+  max-height: 320px;
+  overflow: auto;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  background: #fff;
+  border: 1px solid rgba(16, 56, 79, 0.12);
+  border-radius: 14px;
+  box-shadow: 0 12px 28px rgba(16, 56, 79, 0.12);
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-list[hidden] {
+  display: none;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-option {
+  display: block;
+  width: 100%;
+  margin: 0 0 4px;
+  padding: 12px 12px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  text-align: left;
+  font-family: var(--fc-font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  color: #122033;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-option:last-child {
+  margin-bottom: 0;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-option:hover,
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-option.is-active {
+  background: #eef5fb;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-option-label {
+  display: block;
+  font-family: var(--fc-font-semibold);
+  font-weight: 600;
+  color: #122033;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-option-risk {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 8px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-family: var(--fc-font-semibold);
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1.2;
+  background: #e8f1fa;
+  color: #1565c0;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-option-risk--I {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-option-risk--II {
+  background: #e3f2fd;
+  color: #1565c0;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-option-risk--II_III,
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-option-risk--III {
+  background: #fff3e0;
+  color: #e65100;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-option-risk--IV {
+  background: #ffebee;
+  color: #c62828;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-option-mkb {
+  display: block;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(16, 56, 79, 0.08);
+  font-size: 12px;
+  line-height: 1.4;
+  color: #3a4658;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-option-mkb-row {
+  display: block;
+  margin: 0 0 2px;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-result-wrap {
+  margin-top: 18px;
+  padding: 0;
+  border: 1px solid rgba(16, 56, 79, 0.1);
+  border-radius: 16px;
+  background:
+    linear-gradient(180deg, rgba(238, 245, 251, 0.95) 0%, rgba(246, 249, 252, 0.98) 42%, #f7f9fb 100%);
+  overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-result-wrap[data-risk="I"] {
+  border-color: rgba(46, 125, 50, 0.22);
+  box-shadow: 0 8px 24px rgba(46, 125, 50, 0.08);
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-result-wrap[data-risk="II"] {
+  border-color: rgba(21, 101, 192, 0.22);
+  box-shadow: 0 8px 24px rgba(21, 101, 192, 0.08);
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-result-wrap[data-risk="II_III"],
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-result-wrap[data-risk="III"] {
+  border-color: rgba(230, 81, 0, 0.22);
+  box-shadow: 0 8px 24px rgba(230, 81, 0, 0.08);
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-result-wrap[data-risk="IV"] {
+  border-color: rgba(198, 40, 40, 0.25);
+  box-shadow: 0 8px 24px rgba(198, 40, 40, 0.1);
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-result-wrap .fc-calc__result {
+  padding: 18px 16px 16px;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-result-wrap .fc-calc__result-placeholder {
+  margin: 8px 12px 14px;
+  color: #5a6678;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-risk-hero {
+  margin: 0 0 14px;
+  padding: 16px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(16, 56, 79, 0.08);
+  text-align: center;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__result:not(.fc-calc__result--empty) .fc-calc__pcvd-risk-hero {
+  animation: fc-pcvd-rise 0.35s ease both;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-risk-hero .fc-calc__result-label {
+  margin-bottom: 8px;
+  color: #3a4658;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-risk {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 7.5rem;
+  margin: 0 0 10px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-family: var(--fc-font-semibold);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.2;
+  color: #1565c0;
+  background: #e3f2fd;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-risk--I {
+  color: #1b5e20;
+  background: #e8f5e9;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-risk--II {
+  color: #0d47a1;
+  background: #e3f2fd;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-risk--II_III,
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-risk--III {
+  color: #bf360c;
+  background: #fff3e0;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-risk--IV {
+  color: #b71c1c;
+  background: #ffebee;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-risk-short {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: #122033;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-dx {
+  margin: 0 0 14px;
+  padding: 14px;
+  background: #fff;
+  border: 1px solid rgba(16, 56, 79, 0.1);
+  border-radius: 14px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #122033;
+  text-align: center;
+  animation: fc-pcvd-rise 0.4s ease both;
+  animation-delay: 0.04s;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-dx strong {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--fc-font-semibold);
+  font-weight: 600;
+  color: #10384f;
+  text-align: center;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-dx > span {
+  display: block;
+  text-align: center;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-mkb {
+  margin: 12px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid rgba(16, 56, 79, 0.08);
+  font-size: 16px;
+  line-height: 1.5;
+  color: #263048;
+  text-align: left;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-mkb strong {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--fc-font-semibold);
+  font-weight: 600;
+  font-size: 16px;
+  color: #10384f;
+  text-align: center;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-mkb-list {
+  display: grid;
+  grid-template-columns: max-content max-content 1fr;
+  column-gap: 0.45em;
+  row-gap: 6px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-mkb-list li {
+  display: contents;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-mkb-code {
+  font-family: var(--fc-font-semibold);
+  font-weight: 600;
+  color: #1565c0;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-mkb-sep {
+  color: #6b7788;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-mkb-name {
+  color: #263048;
+  text-align: left;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-empty {
+  margin: 0;
+  padding: 12px;
+  font-size: 14px;
+  color: #5a6678;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-measures {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  animation: fc-pcvd-rise 0.45s ease both;
+  animation-delay: 0.08s;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-measure {
+  margin: 0;
+  padding: 12px 12px 13px;
+  border: 1px solid rgba(16, 56, 79, 0.1);
+  border-radius: 12px;
+  background: #fff;
+  text-align: left;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-measure-title {
+  margin: 0 0 6px;
+  font-family: var(--fc-font-semibold);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: #10384f;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-measure-body {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #122033;
+}
+
+@keyframes fc-pcvd-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__result:not(.fc-calc__result--empty) .fc-calc__pcvd-risk-hero,
+  .fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-dx,
+  .fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-measures {
+    animation: none;
+  }
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-modes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 1rem;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-mode {
+  margin: 0;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 14px;
+  border: 1px solid rgba(16, 56, 79, 0.16);
+  border-radius: 999px;
+  background: #fff;
+  color: #10384f;
+  font-family: var(--fc-font-semibold);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.3;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-mode.is-active {
+  background: var(--fc-blue);
+  border-color: var(--fc-blue);
+  color: #fff;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-mode-panel[hidden] {
+  display: none !important;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-vte-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-vte-option {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 10px;
+  align-items: start;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid rgba(16, 56, 79, 0.1);
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-vte-option:has(input:checked) {
+  border-color: rgba(21, 101, 192, 0.35);
+  background: #f3f8fd;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-vte-option input {
+  margin-top: 3px;
+  width: 18px;
+  height: 18px;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-vte-option-text {
+  font-size: 16px;
+  line-height: 1.45;
+  color: #122033;
+  text-align: left;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-vte-points {
+  font-family: var(--fc-font-semibold);
+  font-weight: 600;
+  font-size: 14px;
+  color: #1565c0;
+  white-space: nowrap;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-vte-score {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 4.5rem;
+  margin: 0 0 10px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-family: var(--fc-font-semibold);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.2;
+  color: #0d47a1;
+  background: #e3f2fd;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-panel-section + .fc-calc__pcvd-panel-section {
+  margin-top: 12px;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-lmwh {
+  margin-top: 12px;
+  padding: 14px;
+  border: 1px solid rgba(16, 56, 79, 0.1);
+  border-radius: 14px;
+  background: #fff;
+  text-align: left;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-lmwh-drugs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 0;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-lmwh-regimens {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  margin: 10px 0 0;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-lmwh-chip {
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid rgba(16, 56, 79, 0.16);
+  border-radius: 999px;
+  background: #fff;
+  color: #10384f;
+  font-family: var(--fc-font-semibold);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-lmwh-chip.is-active {
+  background: var(--fc-blue);
+  border-color: var(--fc-blue);
+  color: #fff;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-lmwh-regimen {
+  border-radius: 12px;
+  text-align: left;
+  max-width: 100%;
+  white-space: normal;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-lmwh-result {
+  margin: 0;
+  width: 100%;
+}
+
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-lmwh-regimens[hidden],
+.fc-calc[data-calculator="pregnancy-cvd-who"] .fc-calc__pcvd-lmwh-result[hidden] {
+  display: none !important;
+}
+

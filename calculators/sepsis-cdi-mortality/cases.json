@@ -1,0 +1,94 @@
+{
+  "slug": "sepsis-cdi-mortality",
+  "source": "Метод прогнозирования летального исхода у пациентов с сепсисом и инфекцией, вызванной Clostridioides difficile (МЗ РБ)",
+  "cases": [
+    {
+      "name": "низкий риск: все бинарные нули",
+      "input": { "sofa": 3, "stool": "lt6", "il6": "lt43" },
+      "expected": {
+        "status": "OK",
+        "a": 0,
+        "b": 0,
+        "c": 0,
+        "riskGroup": "low",
+        "needTcda": false,
+        "category": "low"
+      }
+    },
+    {
+      "name": "высокий риск без TcdA",
+      "input": { "sofa": 2, "stool": "lt6", "il6": "ge43" },
+      "expected": {
+        "status": "OK",
+        "a": 0,
+        "b": 0,
+        "c": 1,
+        "riskGroup": "high",
+        "needTcda": true,
+        "tcdaGroup": null,
+        "category": "high"
+      }
+    },
+    {
+      "name": "высокий риск + TcdA ниже порога",
+      "input": { "sofa": 4, "stool": "ge6", "il6": "ge43", "tcda": "lt764" },
+      "expected": {
+        "status": "OK",
+        "riskGroup": "high",
+        "needTcda": true,
+        "tcdaGroup": "elevated",
+        "category": "high"
+      }
+    },
+    {
+      "name": "высокий риск + TcdA неблагоприятный",
+      "input": { "sofa": 8, "stool": "ge6", "il6": "ge43", "tcda": "ge764" },
+      "expected": {
+        "status": "OK",
+        "riskGroup": "high",
+        "needTcda": true,
+        "tcdaGroup": "adverse",
+        "category": "critical"
+      }
+    },
+    {
+      "name": "ошибка без SOFA",
+      "input": { "stool": "ge6", "il6": "ge43" },
+      "expected": {
+        "status": "ERROR"
+      }
+    },
+    {
+      "name": "SOFA через компоненты шкалы",
+      "input": {
+        "sofaMode": "calc",
+        "sofaComponents": {
+          "pao2": 90,
+          "pao2Unit": "mmhg",
+          "fio2": 21,
+          "fio2Unit": "percent",
+          "ventilation": false,
+          "platelets": 180,
+          "bilirubin": 0.8,
+          "bilirubinUnit": "mgdl",
+          "cardiovascular": 0,
+          "eye": 4,
+          "motor": 6,
+          "verbal": 5,
+          "creatinine": 1.0,
+          "creatinineUnit": "mgdl"
+        },
+        "stool": "lt6",
+        "il6": "lt43"
+      },
+      "expected": {
+        "status": "OK",
+        "sofa": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0,
+        "riskGroup": "low"
+      }
+    }
+  ]
+}
