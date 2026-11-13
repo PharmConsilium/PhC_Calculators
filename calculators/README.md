@@ -109,7 +109,7 @@ node scripts/sync-calculator-readme.mjs
 - **`serum-osmolality/`** — Расчёт осмоляльности сыворотки
 - **`sodium-deficit/`** — Дефицит натрия при гипонатриемии
 - **`sodium-hyperglycemia/`** — Коррекция натрия при гипергликемии
-- **`sofa/`** — Динамическая оценка органной недостаточности SOFA / qSOFA
+- **`sofa/`** — Динамическая оценка органной недостаточности SOFA / SOFA-2 / qSOFA
 - **`stop-bang/`** — Шкала STOP-BANG для оценки риска обструктивного апноэ сна
 - **`tela-scales/`** — Шкалы ТЭЛА и ВТЭО
 - **`tyg-index/`** — Индекс TyG

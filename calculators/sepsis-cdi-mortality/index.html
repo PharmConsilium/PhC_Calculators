@@ -1,6 +1,6 @@
 <!--
   Публикация: скопировать ВЕСЬ файл в админку FarmConsilium → «HTML-код (виджет, калькулятор)».
-  Название: Метод прогнозирования летального исхода у пациентов с сепсисом и инфекцией, вызванной Clostridioides difficile
+  Название: Метод медицинской профилактики неблагоприятного исхода у пациентов с сепсисом и инфекцией, вызванной Clostridioides difficile
 -->
 <div class="fc-calc" data-calculator="sepsis-cdi-mortality">
   <style>
@@ -716,6 +716,40 @@
   }
 }
 /* sepsis-cdi-mortality */
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__notes-body ol,
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__notes-body ul {
+  margin: 8px 0 0;
+  margin-left: 0;
+  padding-left: 1.25rem;
+  text-align: left;
+  list-style-position: outside;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__notes-body li {
+  margin: 0 0 8px;
+  padding-left: 0.2rem;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__notes-body li:last-child {
+  margin-bottom: 0;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__scdi-head {
+  margin-bottom: 1rem;
+  text-align: left;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__scdi-title {
+  font-family: var(--fc-font-sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.4;
+  margin: 0;
+  color: var(--fc-text);
+}
+
 .fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__scdi-binaries {
   margin: 8px 0 0;
   padding: 0;
@@ -741,12 +775,14 @@
 .fc-calc[data-calculator="sepsis-cdi-mortality"] #fc-calc-sepsis-cdi-mortality-tcda-desc {
   color: #1a1a1a;
   opacity: 1;
+  text-align: left;
 }
 
 .fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__scdi-tcda-panel .fc-calc__result-desc {
   margin: 12px 0 0;
   color: #1a1a1a;
   opacity: 1;
+  text-align: left;
 }
 
 .fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__scdi-tcda-title {
@@ -760,6 +796,20 @@
   margin-top: 6px;
   color: #1a1a1a;
   opacity: 1;
+  text-align: left;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__scdi-tcda-steps {
+  margin: 8px 0 0;
+  padding-left: 1.35rem;
+  color: #1a1a1a;
+  opacity: 1;
+  text-align: left;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__scdi-tcda-steps li {
+  margin: 0 0 6px;
+  line-height: 1.4;
 }
 
 .fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__result-number--low {
@@ -820,6 +870,32 @@
   font-weight: 600;
   font-size: 15px;
   color: var(--fc-blue);
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__sofa2-select {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 36px 10px 12px;
+  border: 1px solid var(--fc-border);
+  border-radius: var(--fc-radius);
+  background-color: var(--fc-bg-surface);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%2310384f' d='M1.4 1.2 6 5.8l4.6-4.6 1.4 1.4L6 8.6.0 2.6z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 12px 8px;
+  appearance: none;
+  -webkit-appearance: none;
+  font-family: var(--fc-font-sans);
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--fc-text);
+  cursor: pointer;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__sofa2-select:focus {
+  outline: none;
+  border-color: var(--fc-blue);
+  box-shadow: 0 0 0 3px rgba(0, 94, 236, 0.15);
 }
 
 .fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__sofa-fields {
@@ -1068,6 +1144,10 @@
 
   <div class="fc-calc__card">
     <div class="fc-calc__layout">
+      <header class="fc-calc__head fc-calc__scdi-head">
+        <h2 class="fc-calc__title fc-calc__scdi-title">Метод медицинской профилактики неблагоприятного исхода у пациентов с сепсисом и инфекцией, вызванной Clostridioides difficile</h2>
+      </header>
+
       <div class="fc-calc__body">
         <form class="fc-calc__form" id="fc-calc-sepsis-cdi-mortality-form" novalidate>
           <div class="fc-calc__panel-section">
@@ -1082,140 +1162,105 @@
                   <input type="number" id="fc-calc-sepsis-cdi-mortality-sofa" name="sofa" inputmode="numeric" min="0" max="24" step="1" />
                   <span class="fc-calc__error" id="fc-calc-sepsis-cdi-mortality-sofa-error" role="alert"></span>
                 </div>
-
               <div class="fc-calc__scdi-sofa-mode-panel" id="fc-calc-sepsis-cdi-mortality-sofa-calc" hidden>
-                <p class="fc-calc__scdi-sofa-live" id="fc-calc-sepsis-cdi-mortality-sofa-live">SOFA: заполните все компоненты</p>
+                <p class="fc-calc__scdi-sofa-live" id="fc-calc-sepsis-cdi-mortality-sofa-live">SOFA: заполните все системы</p>
                 <div class="fc-calc__sofa-fields">
                   <div class="fc-calc__field">
-                    <label for="fc-calc-sepsis-cdi-mortality-pao2">PaO₂</label>
-                    <div class="fc-calc__field-row fc-calc__sofa-input-row">
-                      <input type="number" id="fc-calc-sepsis-cdi-mortality-pao2" name="pao2" inputmode="decimal" min="20" max="700" step="any" />
-                      <select class="fc-calc__sofa-unit" name="pao2Unit" aria-label="Единицы PaO₂">
-                        <option value="mmhg" selected>мм рт. ст.</option>
-                        <option value="kpa">кПа</option>
-                      </select>
-                    </div>
+                    <label for="fc-calc-sepsis-cdi-mortality-sofa2-brain">ЦНС (ШКГ)</label>
+                    <select
+                      class="fc-calc__sofa2-select"
+                      id="fc-calc-sepsis-cdi-mortality-sofa2-brain"
+                      name="sofa2-brain"
+                      required
+                    >
+                      <option value="" selected disabled>Выберите значение</option>
+                      <option value="0">0 — ШКГ 15 (или жест «большой палец вверх», сжатие кулака, моргание)</option>
+                      <option value="1">1 — ШКГ 13–14 (или локализация боли) или необходимость лечения делирия</option>
+                      <option value="2">2 — ШКГ 9–12 (или отдергивание от боли)</option>
+                      <option value="3">3 — ШКГ 6–8 (или сгибание на боль)</option>
+                      <option value="4">4 — ШКГ 3–5 (или разгибание на боль, отсутствие реакции, генерализованный миоклонус)</option>
+                    </select>
                   </div>
                   <div class="fc-calc__field">
-                    <label for="fc-calc-sepsis-cdi-mortality-fio2">FiO₂</label>
-                    <div class="fc-calc__field-row fc-calc__sofa-input-row">
-                      <input type="number" id="fc-calc-sepsis-cdi-mortality-fio2" name="fio2" inputmode="decimal" min="21" max="100" step="any" />
-                      <select class="fc-calc__sofa-unit" name="fio2Unit" aria-label="Единицы FiO₂">
-                        <option value="percent" selected>% O₂</option>
-                      </select>
-                    </div>
+                    <label for="fc-calc-sepsis-cdi-mortality-sofa2-respiration">Дыхательная система (PaO₂/FiO₂)</label>
+                    <select
+                      class="fc-calc__sofa2-select"
+                      id="fc-calc-sepsis-cdi-mortality-sofa2-respiration"
+                      name="sofa2-respiration"
+                      required
+                    >
+                      <option value="" selected disabled>Выберите значение</option>
+                      <option value="0">0 — PaO₂/FiO₂ > 300 мм рт. ст. (> 40 кПа)</option>
+                      <option value="1">1 — PaO₂/FiO₂ ≤ 300 мм рт. ст. (≤ 40 кПа)</option>
+                      <option value="2">2 — PaO₂/FiO₂ ≤ 225 мм рт. ст. (≤ 30 кПа)</option>
+                      <option value="3">3 — PaO₂/FiO₂ ≤ 150 мм рт. ст. (≤ 20 кПа) и респираторная поддержка</option>
+                      <option value="4">4 — PaO₂/FiO₂ ≤ 75 мм рт. ст. (≤ 10 кПа) и расширенная респираторная поддержка или ЭКМО</option>
+                    </select>
                   </div>
                   <div class="fc-calc__field">
-                    <span class="fc-calc__field-label">Вспомогательная ИВЛ</span>
-                    <div class="fc-calc__sofa-segment" role="radiogroup" aria-label="ИВЛ">
-                      <label class="fc-calc__sofa-segment-option">
-                        <input type="radio" name="scdi-ventilation" value="1" />
-                        <span>Да</span>
-                      </label>
-                      <label class="fc-calc__sofa-segment-option">
-                        <input type="radio" name="scdi-ventilation" value="0" checked />
-                        <span>Нет</span>
-                      </label>
-                    </div>
+                    <label for="fc-calc-sepsis-cdi-mortality-sofa2-cardiovascular">Сердечно-сосудистая система</label>
+                    <select
+                      class="fc-calc__sofa2-select"
+                      id="fc-calc-sepsis-cdi-mortality-sofa2-cardiovascular"
+                      name="sofa2-cardiovascular"
+                      required
+                    >
+                      <option value="" selected disabled>Выберите значение</option>
+                      <option value="0">0 — СрАД ≥ 70 мм рт. ст.; без вазопрессоров и инотропов</option>
+                      <option value="1">1 — СрАД < 70 мм рт. ст.; без вазопрессоров и инотропов</option>
+                      <option value="2">2 — Низкая доза: норадреналин + адреналин ≤ 0,2 мкг/кг/мин или любая доза другого вазопрессора/инотропа</option>
+                      <option value="3">3 — Средняя доза: норадреналин + адреналин > 0,2–0,4 мкг/кг/мин или низкая доза с любым другим вазопрессором/инотропом</option>
+                      <option value="4">4 — Высокая доза: норадреналин + адреналин > 0,4 мкг/кг/мин или средняя доза с другим вазопрессором/инотропом или механическая поддержка кровообращения</option>
+                    </select>
                   </div>
                   <div class="fc-calc__field">
-                    <label for="fc-calc-sepsis-cdi-mortality-platelets">Тромбоциты</label>
-                    <div class="fc-calc__field-row fc-calc__sofa-input-row">
-                      <input type="number" id="fc-calc-sepsis-cdi-mortality-platelets" name="platelets" inputmode="decimal" min="1" max="2000" step="any" />
-                      <span class="fc-calc__sofa-unit fc-calc__sofa-unit--fixed">×10³/мкл</span>
-                    </div>
+                    <label for="fc-calc-sepsis-cdi-mortality-sofa2-liver">Печень (билирубин)</label>
+                    <select
+                      class="fc-calc__sofa2-select"
+                      id="fc-calc-sepsis-cdi-mortality-sofa2-liver"
+                      name="sofa2-liver"
+                      required
+                    >
+                      <option value="" selected disabled>Выберите значение</option>
+                      <option value="0">0 — Билирубин ≤ 1,20 мг/дл (≤ 20,6 мкмоль/л)</option>
+                      <option value="1">1 — Билирубин ≤ 3,0 мг/дл (≤ 51,3 мкмоль/л)</option>
+                      <option value="2">2 — Билирубин ≤ 6,0 мг/дл (≤ 102,6 мкмоль/л)</option>
+                      <option value="3">3 — Билирубин ≤ 12,0 мг/дл (≤ 205 мкмоль/л)</option>
+                      <option value="4">4 — Билирубин > 12,0 мг/дл (> 205 мкмоль/л)</option>
+                    </select>
                   </div>
                   <div class="fc-calc__field">
-                    <label for="fc-calc-sepsis-cdi-mortality-bilirubin">Общий билирубин</label>
-                    <div class="fc-calc__field-row fc-calc__sofa-input-row">
-                      <input type="number" id="fc-calc-sepsis-cdi-mortality-bilirubin" name="bilirubin" inputmode="decimal" min="0.1" max="100" step="any" />
-                      <select class="fc-calc__sofa-unit" name="bilirubinUnit" aria-label="Единицы билирубина">
-                        <option value="mgdl" selected>мг/дл</option>
-                        <option value="umol">мкмоль/л</option>
-                      </select>
-                    </div>
+                    <label for="fc-calc-sepsis-cdi-mortality-sofa2-kidney">Почки (креатинин / диурез / ЗПТ)</label>
+                    <select
+                      class="fc-calc__sofa2-select"
+                      id="fc-calc-sepsis-cdi-mortality-sofa2-kidney"
+                      name="sofa2-kidney"
+                      required
+                    >
+                      <option value="" selected disabled>Выберите значение</option>
+                      <option value="0">0 — Креатинин ≤ 1,20 мг/дл (≤ 110 мкмоль/л)</option>
+                      <option value="1">1 — Креатинин ≤ 2,0 мг/дл (≤ 170 мкмоль/л) или диурез < 0,5 мл/кг/ч в течение 6–12 ч</option>
+                      <option value="2">2 — Креатинин ≤ 3,50 мг/дл (≤ 300 мкмоль/л) или диурез < 0,5 мл/кг/ч ≥ 12 ч</option>
+                      <option value="3">3 — Креатинин > 3,50 мг/дл (> 300 мкмоль/л) или диурез < 0,3 мл/кг/ч ≥ 24 ч, или анурия (0 мл) ≥ 12 ч</option>
+                      <option value="4">4 — Проводится ЗПТ или выполняются критерии для ЗПТ</option>
+                    </select>
                   </div>
                   <div class="fc-calc__field">
-                    <span class="fc-calc__field-label">Артериальное давление / вазопрессоры</span>
-                    <div class="fc-calc__sofa-radio-group" role="radiogroup" aria-label="Сердечно-сосудистая система">
-                      <label class="fc-calc__sofa-radio-option">
-                        <input type="radio" name="scdi-cardiovascular" value="0" checked />
-                        <span class="fc-calc__sofa-radio-text">Гипотензия отсутствует (0)</span>
-                      </label>
-                      <label class="fc-calc__sofa-radio-option">
-                        <input type="radio" name="scdi-cardiovascular" value="1" />
-                        <span class="fc-calc__sofa-radio-text">Среднее АД &lt; 70 мм рт. ст. (1)</span>
-                      </label>
-                      <label class="fc-calc__sofa-radio-option">
-                        <input type="radio" name="scdi-cardiovascular" value="2" />
-                        <span class="fc-calc__sofa-radio-text">Дофамин ≤ 5 мкг/кг/мин или любая доза добутамина (2)</span>
-                      </label>
-                      <label class="fc-calc__sofa-radio-option">
-                        <input type="radio" name="scdi-cardiovascular" value="3" />
-                        <span class="fc-calc__sofa-radio-text">Дофамин &gt; 5 / адреналин или норадреналин ≤ 0,1 мкг/кг/мин (3)</span>
-                      </label>
-                      <label class="fc-calc__sofa-radio-option">
-                        <input type="radio" name="scdi-cardiovascular" value="4" />
-                        <span class="fc-calc__sofa-radio-text">Дофамин &gt; 15 / адреналин или норадреналин &gt; 0,1 мкг/кг/мин (4)</span>
-                      </label>
-                    </div>
+                    <label for="fc-calc-sepsis-cdi-mortality-sofa2-hemostasis">Гемостаз (тромбоциты)</label>
+                    <select
+                      class="fc-calc__sofa2-select"
+                      id="fc-calc-sepsis-cdi-mortality-sofa2-hemostasis"
+                      name="sofa2-hemostasis"
+                      required
+                    >
+                      <option value="" selected disabled>Выберите значение</option>
+                      <option value="0">0 — Тромбоциты > 150 × 10³/мкл</option>
+                      <option value="1">1 — Тромбоциты ≤ 150 × 10³/мкл</option>
+                      <option value="2">2 — Тромбоциты ≤ 100 × 10³/мкл</option>
+                      <option value="3">3 — Тромбоциты ≤ 80 × 10³/мкл</option>
+                      <option value="4">4 — Тромбоциты ≤ 50 × 10³/мкл</option>
+                    </select>
                   </div>
-                  <div class="fc-calc__sofa-gcs-block">
-                    <div class="fc-calc__sofa-gcs-head">
-                      <span class="fc-calc__field-label">Шкала комы Глазго (GCS)</span>
-                      <p class="fc-calc__sofa-gcs-total" id="fc-calc-sepsis-cdi-mortality-gcs-total" aria-live="polite">— баллов</p>
-                    </div>
-                    <div class="fc-calc__gcs-groups">
-                      <fieldset class="fc-calc__gcs-group">
-                        <legend class="fc-calc__gcs-legend">Открытие глаз</legend>
-                        <div class="fc-calc__gcs-options" role="radiogroup">
-                          <label class="fc-calc__gcs-option"><input type="radio" name="scdi-eye" value="4" /><span class="fc-calc__gcs-option-text">Спонтанное</span></label>
-                          <label class="fc-calc__gcs-option"><input type="radio" name="scdi-eye" value="3" /><span class="fc-calc__gcs-option-text">По устной команде</span></label>
-                          <label class="fc-calc__gcs-option"><input type="radio" name="scdi-eye" value="2" /><span class="fc-calc__gcs-option-text">От боли</span></label>
-                          <label class="fc-calc__gcs-option"><input type="radio" name="scdi-eye" value="1" /><span class="fc-calc__gcs-option-text">Нет</span></label>
-                        </div>
-                      </fieldset>
-                      <fieldset class="fc-calc__gcs-group">
-                        <legend class="fc-calc__gcs-legend">Лучшая двигательная реакция</legend>
-                        <div class="fc-calc__gcs-options" role="radiogroup">
-                          <label class="fc-calc__gcs-option"><input type="radio" name="scdi-motor" value="6" /><span class="fc-calc__gcs-option-text">Выполняет устные команды</span></label>
-                          <label class="fc-calc__gcs-option"><input type="radio" name="scdi-motor" value="5" /><span class="fc-calc__gcs-option-text">Локализует болезненные раздражители</span></label>
-                          <label class="fc-calc__gcs-option"><input type="radio" name="scdi-motor" value="4" /><span class="fc-calc__gcs-option-text">Отмена сгибания от болезненных раздражителей</span></label>
-                          <label class="fc-calc__gcs-option"><input type="radio" name="scdi-motor" value="3" /><span class="fc-calc__gcs-option-text">Декортикационная реакция</span></label>
-                          <label class="fc-calc__gcs-option"><input type="radio" name="scdi-motor" value="2" /><span class="fc-calc__gcs-option-text">Децеребрационная реакция</span></label>
-                          <label class="fc-calc__gcs-option"><input type="radio" name="scdi-motor" value="1" /><span class="fc-calc__gcs-option-text">Нет</span></label>
-                        </div>
-                      </fieldset>
-                      <fieldset class="fc-calc__gcs-group">
-                        <legend class="fc-calc__gcs-legend">Лучшая вербальная реакция</legend>
-                        <div class="fc-calc__gcs-options" role="radiogroup">
-                          <label class="fc-calc__gcs-option"><input type="radio" name="scdi-verbal" value="5" /><span class="fc-calc__gcs-option-text">Ориентированный разговор</span></label>
-                          <label class="fc-calc__gcs-option"><input type="radio" name="scdi-verbal" value="4" /><span class="fc-calc__gcs-option-text">Дезориентированный разговор</span></label>
-                          <label class="fc-calc__gcs-option"><input type="radio" name="scdi-verbal" value="3" /><span class="fc-calc__gcs-option-text">Неуместные слова</span></label>
-                          <label class="fc-calc__gcs-option"><input type="radio" name="scdi-verbal" value="2" /><span class="fc-calc__gcs-option-text">Непонятные звуки</span></label>
-                          <label class="fc-calc__gcs-option"><input type="radio" name="scdi-verbal" value="1" /><span class="fc-calc__gcs-option-text">Нет</span></label>
-                        </div>
-                      </fieldset>
-                    </div>
-                  </div>
-                  <div class="fc-calc__field">
-                    <label for="fc-calc-sepsis-cdi-mortality-creatinine">Креатинин</label>
-                    <div class="fc-calc__field-row fc-calc__sofa-input-row">
-                      <input type="number" id="fc-calc-sepsis-cdi-mortality-creatinine" name="creatinine" inputmode="decimal" min="0.1" max="30" step="any" />
-                      <select class="fc-calc__sofa-unit" name="creatinineUnit" aria-label="Единицы креатинина">
-                        <option value="mgdl" selected>мг/дл</option>
-                        <option value="umol">мкмоль/л</option>
-                      </select>
-                    </div>
-                  </div>
-                  <div class="fc-calc__field">
-                    <label for="fc-calc-sepsis-cdi-mortality-urine">Суточный диурез</label>
-                    <div class="fc-calc__field-row fc-calc__sofa-input-row">
-                      <input type="number" id="fc-calc-sepsis-cdi-mortality-urine" name="urine" inputmode="decimal" min="0" max="10000" step="any" />
-                      <span class="fc-calc__sofa-unit fc-calc__sofa-unit--fixed">мл/сут</span>
-                    </div>
-                  </div>
-                  <p class="fc-calc__hint" style="margin:0;text-align:left;font-size:13px">Укажите креатинин и/или суточный диурез — для почечного компонента берётся худшее значение.</p>
                   <span class="fc-calc__error" id="fc-calc-sepsis-cdi-mortality-sofa-calc-error" role="alert"></span>
                 </div>
               </div>
@@ -1299,27 +1344,77 @@
       <div class="fc-calc__notes-body">
         <p><strong>Учреждения-разработчики:</strong> учреждение образования «Гродненский государственный медицинский университет», учреждение здравоохранения «Гродненская университетская клиника»</p>
         <p><strong>Авторы:</strong> Лемеш А.В., д.м.н., профессор Якубцевич Р.Э.</p>
+
         <p><strong>Описание технологии использования метода</strong></p>
-        <p>Метод применяют у пациентов с установленным диагнозом сепсиса при появлении клинических признаков ИКД. Для подтверждения ИКД проводят лабораторное исследование кала в соответствии с действующими клиническими протоколами Министерства здравоохранения Республики Беларусь.</p>
-        <p>В первые сутки появления клинических проявлений ИКД у пациентов с сепсисом оценивают выраженность органной дисфункции по шкале SOFA, регистрируют количество эпизодов жидкого стула за 24 часа и определяют концентрацию интерлейкина-6 (IL-6) в сыворотке крови. При заборе крови для определения IL-6 дополнительно получают образец сыворотки крови для возможного последующего исследования концентрации токсина A Clostridioides difficile (TcdA). Лабораторные исследования проводят в соответствии с инструкциями к применяемым тест-системам.</p>
-        <p>Измерение оптической плотности и расчет концентрации выполняют в соответствии с инструкцией производителя используемого набора реагентов.</p>
-        <p>По полученным значениям SOFA, частоты жидкого стула и IL-6 рассчитывают степень индивидуальной вероятности летального исхода. Каждому показателю присваивают бинарное значение:</p>
+        <p>Метод выполняют в два этапа (алгоритм 1).</p>
+        <p><strong>1-й этап. Первичная оценка риска госпитального летального исхода.</strong></p>
+        <p>На первом этапе у пациента с сепсисом и подтвержденной ИКД проводят первичную оценку риска госпитального летального исхода на основании клинических и лабораторных показателей, полученных в первые сутки появления клинических проявлений ИКД. Оценивают выраженность органной дисфункции по шкале SOFA в соответствии с клиническим протоколом «Оказание медицинской помощи пациентам в критических для жизни состояниях», утвержденным постановлением Министерства здравоохранения Республики Беларусь от 23.08.2021 № 99, регистрируют число эпизодов жидкого стула за 24 часа и определяют концентрацию ИЛ-6 в сыворотке крови.</p>
+        <p>Каждому показателю присваивают бинарное значение:</p>
         <ul>
           <li>A = 1 при SOFA ≥ 4 баллов; A = 0 при SOFA &lt; 4 баллов.</li>
           <li>B = 1 при частоте жидкого стула ≥ 6 раз за 24 часа; B = 0 при частоте жидкого стула &lt; 6 раз за 24 часа.</li>
-          <li>C = 1 при IL-6 ≥ 43,03 пг/мл; C = 0 при IL-6 &lt; 43,03 пг/мл.</li>
+          <li>C = 1 при ИЛ-6 ≥ 43,03 пг/мл; C = 0 при ИЛ-6 &lt; 43,03 пг/мл.</li>
         </ul>
         <p>Полученные значения A, B и C подставляют в уравнение бинарной логистической регрессии:</p>
         <p>Z = −2,8003 + 0,3453 × A + 1,8543 × B + 2,5889 × C</p>
-        <p>Индивидуальную расчетную вероятность летального исхода (P) определяют по формуле:</p>
+        <p>Индивидуальную расчетную вероятность летального исхода (P) вычисляют по формуле:</p>
         <p>P = e<sup>Z</sup> / (1 + e<sup>Z</sup>)</p>
-        <p>где e — основание натурального логарифма, равное 2,72; Z — значение, полученное по уравнению регрессии. Значение P представляют в долях единицы.</p>
-        <p>При P &lt; 0,354 пациента относят к группе более низкой расчетной вероятности летального исхода. Управленческое решение: наблюдение и лечение продолжают в соответствии с клиническим состоянием пациента и действующими клиническими протоколами.</p>
-        <p>При P ≥ 0,354 пациента относят к группе повышенной расчетной вероятности летального исхода.</p>
-        <p>Для уточнения прогноза проводят дополнительное количественное определение TcdA в сыворотке крови.</p>
-        <p>При TcdA &lt; 764,18 пг/мл пациента относят к группе повышенной расчетной вероятности летального исхода. Проводят усиленное динамическое наблюдение с повторной оценкой SOFA и контролем эффективности проводимой терапии.</p>
-        <p>При TcdA ≥ 764,18 пг/мл выявляют дополнительный неблагоприятный прогностический признак. Проводят внеплановую оценку тяжести состояния, исключают осложненное течение ИКД, оценивают эффективность антибактериальной терапии, необходимость ее коррекции и проведения дополнительных диагностических и лечебных мероприятий.</p>
-        <p>При использовании другой аналитической системы для определения IL-6 или TcdA пороговые значения, приведенные в настоящей инструкции, могут применяться после подтверждения сопоставимости результатов.</p>
+        <p>где e — основание натурального логарифма (приблизительно 2,72); Z — значение, полученное по уравнению регрессии. Значение P выражают в долях единицы.</p>
+        <p>При P &lt; 0,354 пациента относят к группе низкого риска летального исхода. При P ≥ 0,354 пациента относят к группе повышенной расчетной вероятности летального исхода и переходят ко второму этапу.</p>
+        <p><strong>2-й этап. Дополнительная оценка риска неблагоприятного исхода.</strong></p>
+        <p>При P ≥ 0,354 проводят взятие венозной крови для получения образца сыворотки и количественного определения TcdA методом иммуноферментного анализа в соответствии с инструкцией к применяемой тест-системе.</p>
+        <p>При TcdA &lt; 764,18 пг/мл дополнительный неблагоприятный прогностический признак не выявляют.</p>
+        <p>При TcdA ≥ 764,18 пг/мл выявляют дополнительный неблагоприятный прогностический признак, связанный с повышенной вероятностью летального исхода.</p>
+        <p>Результат определения TcdA не изменяет расчетное значение P и группу риска, установленную на первом этапе.</p>
+
+        <p><strong>Принятие управленческого решения</strong></p>
+        <p>При P &lt; 0,354 лечение сепсиса и ИКД продолжают в соответствии с действующими клиническими протоколами. Контроль клинического состояния, органной дисфункции и эффективности лечения проводят с учетом состояния пациента.</p>
+        <p>При P ≥ 0,354 оценивают эффективность лечения сепсиса и ИКД. Проверяют соответствие антибактериальной терапии сепсиса клиническому состоянию пациента и результатам микробиологических исследований, эффективность контроля источника инфекции и возможные причины прогрессирования органной дисфункции. По результатам оценки определяют необходимость коррекции лечения в соответствии с действующими клиническими протоколами.</p>
+        <p>При P ≥ 0,354 и TcdA &lt; 764,18 пг/мл дополнительный неблагоприятный прогностический признак не выявляют. Проводят мероприятия, предусмотренные для пациентов с P ≥ 0,354, без дополнительных мероприятий, обусловленных повышенной концентрацией TcdA.</p>
+        <p>При P ≥ 0,354 и TcdA ≥ 764,18 пг/мл в день получения результата дополнительно проводят оценку состояния пациента, включающую:</p>
+        <ol>
+          <li>Оценку выраженности органной дисфункции по шкале SOFA проводят в соответствии с Клиническим протоколом «Оказание медицинской помощи пациентам в критических для жизни состояниях», утвержденным постановлением Министерства здравоохранения Республики Беларусь от 23 августа 2021 г. № 99.</li>
+          <li>Проводят внеплановую оценку признаков осложненного течения ИКД, включая кишечную непроходимость, токсический мегаколон и перфорацию кишечника, с определением необходимости консультации врача-хирурга в соответствии с Клиническим протоколом «Диагностика и лечение пациентов (взрослое население) с инфекционными и паразитарными заболеваниями», утвержденным постановлением Министерства здравоохранения Республики Беларусь от 13 декабря 2018 г. № 94.</li>
+          <li>В день получения результата TcdA проводят внеплановую повторную оценку эффективности этиотропной терапии ИКД и ее соответствия тяжести заболевания с определением необходимости коррекции лечения в соответствии с Клиническим протоколом «Диагностика и лечение пациентов (взрослое население) с инфекционными и паразитарными заболеваниями», утвержденным постановлением Министерства здравоохранения Республики Беларусь от 13 декабря 2018 г. № 94, и методическими рекомендациями по снижению резистентности микроорганизмов к антимикробным лекарственным препаратам, утвержденными приказом Министерства здравоохранения Республики Беларусь от 6 мая 2026 г. № 522.</li>
+          <li>Выявляют антибактериальные препараты, способствующие развитию ИКД. Оценивают возможность оптимизации схемы лечения с учетом результатов микробиологических исследований и необходимости продолжения антибактериальной терапии сепсиса в соответствии с методическими рекомендациями по снижению резистентности микроорганизмов к антимикробным лекарственным препаратам, утвержденными приказом Министерства здравоохранения Республики Беларусь от 6 мая 2026 г. № 522.</li>
+          <li>Определяют необходимость внеплановой консультации врача-инфекциониста и (или) врача-клинического фармаколога для оценки и оптимизации антибактериальной терапии в соответствии с Инструкцией о порядке проведения врачебных консультаций (консилиумов), утвержденной постановлением Министерства здравоохранения Республики Беларусь от 20 декабря 2008 г. № 224.</li>
+        </ol>
+        <p><strong>Алгоритм применения метода медицинской профилактики неблагоприятного исхода у пациентов с сепсисом и ИКД</strong></p>
+        <p>Взрослый пациент с сепсисом и подтвержденной ИКД.</p>
+        <p><strong>1-й этап. Первичная оценка риска госпитального летального исхода</strong></p>
+        <p>Оценка SOFA, число эпизодов жидкого стула за 24 часа, концентрация ИЛ-6 в сыворотке крови.</p>
+        <p>Расчёт индивидуальной вероятности госпитального летального исхода P.</p>
+        <p><strong>P &lt; 0,354:</strong> продолжают лечение сепсиса и ИКД по действующим клиническим протоколам. Ко 2-му этапу метода не переходят.</p>
+        <p><strong>P ≥ 0,354:</strong> оценивают эффективность лечения сепсиса и ИКД, адекватность антибактериальной терапии, эффективность контроля источника инфекции и возможные причины прогрессирования органной дисфункции. По результатам определяют необходимость коррекции лечения.</p>
+        <p><strong>2-й этап. Дополнительная оценка риска неблагоприятного исхода</strong></p>
+        <p>Количественное определение TcdA методом ИФА.</p>
+        <p><strong>TcdA &lt; 764,18 пг/мл:</strong> дополнительный неблагоприятный прогностический признак не выявлен. Продолжают мероприятия, предусмотренные при P ≥ 0,354.</p>
+        <p><strong>TcdA ≥ 764,18 пг/мл:</strong> в день получения результата дополнительно:</p>
+        <ol>
+          <li>Оценивают органную дисфункцию по SOFA в динамике (клинический протокол 1).</li>
+          <li>Оценивают признаки осложнений ИКД (кишечная непроходимость, токсический мегаколон, перфорация); по показаниям привлекают врача-хирурга (клинический протокол 2).</li>
+          <li>Внепланово оценивают эффективность этиотропной терапии ИКД и необходимость её коррекции (клинический протокол 2 и методические рекомендации).</li>
+          <li>Повторно оценивают антибактериальную терапию сепсиса, выявляют препараты, способствующие развитию ИКД, и возможность оптимизации лечения (методические рекомендации).</li>
+          <li>Определяют необходимость внеплановой консультации врача-инфекциониста и (или) врача-клинического фармаколога (инструкция).</li>
+        </ol>
+
+        <p><strong>Сокращения</strong></p>
+        <ul>
+          <li>TcdA — токсин A Clostridioides difficile</li>
+          <li>ИКД — инфекция, вызванная Clostridioides difficile</li>
+          <li>SOFA (Sequential Organ Failure Assessment) — шкала оценки органной дисфункции</li>
+          <li>ИЛ-6 — интерлейкин-6</li>
+          <li>P — расчетная вероятность госпитального летального исхода</li>
+          <li>ИФА — иммуноферментный анализ</li>
+        </ul>
+
+        <p><strong>Нормативные документы</strong></p>
+        <ol>
+          <li>Клинический протокол 1: постановление Министерства здравоохранения Республики Беларусь от 23 августа 2021 г. № 99, клинический протокол «Оказание медицинской помощи пациентам в критических для жизни состояниях».</li>
+          <li>Клинический протокол 2: постановление Министерства здравоохранения Республики Беларусь от 13 декабря 2018 г. № 94, клинический протокол «Диагностика и лечение пациентов (взрослое население) с инфекционными и паразитарными заболеваниями».</li>
+          <li>Методические рекомендации: приказ Министерства здравоохранения Республики Беларусь от 6 мая 2026 г. № 522 «Об утверждении методических рекомендаций по снижению резистентности микроорганизмов к антимикробным лекарственным препаратам».</li>
+          <li>Инструкция: постановление Министерства здравоохранения Республики Беларусь от 20 декабря 2008 г. № 224 «Об утверждении Инструкции о порядке проведения врачебных консультаций (консилиумов)».</li>
+        </ol>
       </div>
     </details>
   </div>
@@ -1347,7 +1442,6 @@
   var calcPanel = root.querySelector('#fc-calc-sepsis-cdi-mortality-sofa-calc');
   var sofaModeBtns = root.querySelectorAll('.fc-calc__scdi-sofa-mode');
   var sofaLiveEl = root.querySelector('#fc-calc-sepsis-cdi-mortality-sofa-live');
-  var gcsTotalEl = root.querySelector('#fc-calc-sepsis-cdi-mortality-gcs-total');
   var sofaMode = 'points';
   var lastPrimary = null;
 
@@ -1363,6 +1457,7 @@
 
   var THRESHOLDS = { sofa: 4, stool: 6, il6: 43.03, pCutoff: 0.354, tcda: 764.18 };
   var COEF = { intercept: -2.8003, a: 0.3453, b: 1.8543, c: 2.5889 };
+  var SOFA2_SYSTEMS = ['brain', 'respiration', 'cardiovascular', 'liver', 'kidney', 'hemostasis'];
 
   function clearErrors() {
     Object.keys(errors).forEach(function (k) {
@@ -1385,134 +1480,30 @@
     return { value: n };
   }
 
-  function getUnit(name) {
-    var el = form.querySelector('[name="' + name + 'Unit"]');
-    return el ? el.value : '';
+  function getSofa2Points(systemId) {
+    var select = root.querySelector('#fc-calc-sepsis-cdi-mortality-sofa2-' + systemId);
+    if (!select || select.value === '') return null;
+    var points = Number(select.value);
+    return Number.isInteger(points) ? points : null;
   }
 
-  function getGcs() {
-    var eye = form.querySelector('input[name="scdi-eye"]:checked');
-    var motor = form.querySelector('input[name="scdi-motor"]:checked');
-    var verbal = form.querySelector('input[name="scdi-verbal"]:checked');
-    if (!eye || !motor || !verbal) return null;
-    return Number(eye.value) + Number(motor.value) + Number(verbal.value);
-  }
-
-  function updateGcsLive() {
-    var gcs = getGcs();
-    if (gcsTotalEl) gcsTotalEl.textContent = gcs == null ? '— баллов' : gcs + ' баллов';
-  }
-
-  function pao2ToMmHg(v, unit) {
-    return unit === 'kpa' ? v * 7.50062 : v;
-  }
-  function fio2ToFraction(v, unit) {
-    return unit === 'percent' ? v / 100 : v;
-  }
-  function bilirubinToMgDl(v, unit) {
-    return unit === 'umol' ? v / 17.1 : v;
-  }
-  function creatinineToMgDl(v, unit) {
-    return unit === 'umol' ? v / 88.4 : v;
-  }
-  function scoreRespiration(ratio, ventilator) {
-    if (ratio > 400) return 0;
-    if (ratio > 300) return 1;
-    if (ratio > 200) return 2;
-    if (!ventilator) return 2;
-    if (ratio > 100) return 3;
-    return 4;
-  }
-  function scoreCoagulation(platelets) {
-    if (platelets >= 150) return 0;
-    if (platelets >= 100) return 1;
-    if (platelets >= 50) return 2;
-    if (platelets >= 20) return 3;
-    return 4;
-  }
-  function scoreLiver(bili) {
-    if (bili < 1.2) return 0;
-    if (bili < 2.0) return 1;
-    if (bili < 6.0) return 2;
-    if (bili < 12.0) return 3;
-    return 4;
-  }
-  function scoreCns(gcs) {
-    if (gcs >= 15) return 0;
-    if (gcs >= 13) return 1;
-    if (gcs >= 10) return 2;
-    if (gcs >= 6) return 3;
-    return 4;
-  }
-  function scoreRenalFromCreatinine(cr) {
-    if (cr < 1.2) return 0;
-    if (cr < 2.0) return 1;
-    if (cr < 3.5) return 2;
-    if (cr < 5.0) return 3;
-    return 4;
-  }
-  function scoreRenalFromUop(uop) {
-    if (uop >= 500) return 0;
-    if (uop >= 200) return 3;
-    return 4;
-  }
-
-  function computeSofaTotal() {
-    var pao2 = parseNumber(root.querySelector('#fc-calc-sepsis-cdi-mortality-pao2').value);
-    var fio2 = parseNumber(root.querySelector('#fc-calc-sepsis-cdi-mortality-fio2').value);
-    var platelets = parseNumber(root.querySelector('#fc-calc-sepsis-cdi-mortality-platelets').value);
-    var bilirubin = parseNumber(root.querySelector('#fc-calc-sepsis-cdi-mortality-bilirubin').value);
-    var gcs = getGcs();
-    var crInput = root.querySelector('#fc-calc-sepsis-cdi-mortality-creatinine');
-    var uopInput = root.querySelector('#fc-calc-sepsis-cdi-mortality-urine');
-    var hasCr = crInput && String(crInput.value).trim() !== '';
-    var hasUop = uopInput && String(uopInput.value).trim() !== '';
-    var creatinine = hasCr ? parseNumber(crInput.value) : null;
-    var urineOutput = hasUop ? parseNumber(uopInput.value) : null;
-    var ventEl = form.querySelector('input[name="scdi-ventilation"]:checked');
-    var cvEl = form.querySelector('input[name="scdi-cardiovascular"]:checked');
-
-    if (
-      pao2 == null ||
-      fio2 == null ||
-      platelets == null ||
-      bilirubin == null ||
-      gcs == null ||
-      !cvEl ||
-      (!hasCr && !hasUop)
-    ) {
-      return { status: 'INVALID' };
+  function computeSofa2Total() {
+    var total = 0;
+    for (var i = 0; i < SOFA2_SYSTEMS.length; i++) {
+      var points = getSofa2Points(SOFA2_SYSTEMS[i]);
+      if (points == null) return { status: 'INVALID' };
+      total += points;
     }
-
-    var ratio = pao2ToMmHg(pao2, getUnit('pao2')) / fio2ToFraction(fio2, getUnit('fio2'));
-    var vent = ventEl ? ventEl.value === '1' : false;
-    var biliMg = bilirubinToMgDl(bilirubin, getUnit('bilirubin'));
-    var crMg = hasCr ? creatinineToMgDl(creatinine, getUnit('creatinine')) : null;
-    var renal = 0;
-    if (hasCr && hasUop) {
-      renal = Math.max(scoreRenalFromCreatinine(crMg), scoreRenalFromUop(urineOutput));
-    } else if (hasCr) {
-      renal = scoreRenalFromCreatinine(crMg);
-    } else {
-      renal = scoreRenalFromUop(urineOutput);
-    }
-
-    var total =
-      scoreRespiration(ratio, vent) +
-      scoreCoagulation(platelets) +
-      scoreLiver(biliMg) +
-      Number(cvEl.value) +
-      scoreCns(gcs) +
-      renal;
-
-    return { status: 'OK', total: total, gcs: gcs };
+    return { status: 'OK', total: total };
   }
 
   function updateSofaLive() {
     if (sofaMode !== 'calc' || !sofaLiveEl) return;
-    var out = computeSofaTotal();
+    var out = computeSofa2Total();
     sofaLiveEl.textContent =
-      out.status === 'OK' ? 'SOFA сейчас: ' + out.total + ' баллов' : 'SOFA: заполните все компоненты';
+      out.status === 'OK'
+        ? 'SOFA сейчас: ' + out.total + ' баллов'
+        : 'SOFA: заполните все системы';
   }
 
   function setSofaMode(mode) {
@@ -1526,7 +1517,6 @@
     if (calcPanel) calcPanel.hidden = mode !== 'calc';
     clearErrors();
     clearResult();
-    updateGcsLive();
     updateSofaLive();
   }
 
@@ -1535,9 +1525,9 @@
     var err = {};
 
     if (sofaMode === 'calc') {
-      var sofaOut = computeSofaTotal();
+      var sofaOut = computeSofa2Total();
       if (sofaOut.status !== 'OK') {
-        err.sofaCalc = 'Заполните все компоненты шкалы SOFA (креатинин и/или диурез обязательны)';
+        err.sofaCalc = 'Заполните все компоненты шкалы SOFA';
       } else {
         sofaValue = sofaOut.total;
       }
@@ -1571,8 +1561,8 @@
     var needTcda = p >= THRESHOLDS.pCutoff;
     var category = needTcda ? 'high' : 'low';
     var interpretation = needTcda
-      ? 'Группа повышенной расчетной вероятности летального исхода (P ≥ 0,354). Для уточнения прогноза укажите концентрацию TcdA в сыворотке крови.'
-      : 'Группа более низкой расчетной вероятности летального исхода (P < 0,354). Наблюдение и лечение продолжают в соответствии с клиническим состоянием пациента и действующими клиническими протоколами.';
+      ? 'P ≥ 0,354. Оценивают эффективность лечения сепсиса и ИКД, адекватность антибактериальной терапии, эффективность контроля источника инфекции и возможные причины прогрессирования органной дисфункции. По результатам определяют необходимость коррекции лечения. Для уточнения прогноза укажите концентрацию TcdA в сыворотке крови.'
+      : 'P < 0,354. Продолжают лечение сепсиса и ИКД по действующим клиническим протоколам. Ко 2-му этапу метода не переходят.';
 
     return {
       status: 'OK',
@@ -1594,15 +1584,22 @@
     if (value === 'lt764') {
       return {
         category: 'high',
-        title: 'Группа повышенной расчетной вероятности летального исхода.',
-        body: 'Усиленное динамическое наблюдение с повторной оценкой SOFA и контролем эффективности проводимой терапии.'
+        title: 'Дополнительный неблагоприятный прогностический признак не выявлен.',
+        body: 'Продолжают мероприятия, предусмотренные при P ≥ 0,354.'
       };
     }
     if (value === 'ge764') {
       return {
         category: 'critical',
         title: 'Дополнительный неблагоприятный прогностический признак.',
-        body: 'Проводят внеплановую оценку тяжести состояния, исключают осложненное течение ИКД, оценивают эффективность антибактериальной терапии, необходимость ее коррекции и проведения дополнительных диагностических и лечебных мероприятий.'
+        body: 'В день получения результата дополнительно:',
+        steps: [
+          'Оценивают органную дисфункцию по SOFA в динамике (клинический протокол 1).',
+          'Оценивают признаки осложнений ИКД (кишечная непроходимость, токсический мегаколон, перфорация); по показаниям привлекают врача-хирурга (клинический протокол 2).',
+          'Внепланово оценивают эффективность этиотропной терапии ИКД и необходимость её коррекции (клинический протокол 2 и методические рекомендации).',
+          'Повторно оценивают антибактериальную терапию сепсиса, выявляют препараты, способствующие развитию ИКД, и возможность оптимизации лечения (методические рекомендации).',
+          'Определяют необходимость внеплановой консультации врача-инфекциониста и (или) врача-клинического фармаколога (инструкция).'
+        ]
       };
     }
     return null;
@@ -1617,11 +1614,23 @@
     title.className = 'fc-calc__scdi-tcda-title fc-calc__result-number--' + info.category;
     title.textContent = info.title;
     tcdaDescEl.appendChild(title);
-    tcdaDescEl.appendChild(document.createElement('br'));
-    var body = document.createElement('span');
-    body.className = 'fc-calc__scdi-tcda-body';
-    body.textContent = info.body;
-    tcdaDescEl.appendChild(body);
+    if (info.body) {
+      tcdaDescEl.appendChild(document.createElement('br'));
+      var body = document.createElement('span');
+      body.className = 'fc-calc__scdi-tcda-body';
+      body.textContent = info.body;
+      tcdaDescEl.appendChild(body);
+    }
+    if (info.steps && info.steps.length) {
+      var list = document.createElement('ol');
+      list.className = 'fc-calc__scdi-tcda-steps';
+      for (var i = 0; i < info.steps.length; i++) {
+        var item = document.createElement('li');
+        item.textContent = info.steps[i];
+        list.appendChild(item);
+      }
+      tcdaDescEl.appendChild(list);
+    }
   }
 
   function resetTcdaUi() {
@@ -1667,7 +1676,10 @@
     numberEl.textContent = '—';
     numberEl.className = 'fc-calc__result-number';
     descEl.textContent = '';
-    if (metaEl) metaEl.textContent = '';
+    if (metaEl) {
+      metaEl.hidden = true;
+      metaEl.textContent = '';
+    }
     if (binariesEl) {
       binariesEl.hidden = true;
       binariesEl.textContent = '';
@@ -1678,23 +1690,16 @@
   function showResult(out) {
     lastPrimary = out;
     resultBox.classList.remove('fc-calc__result--empty');
-    numberEl.textContent = String(out.pPercent).replace('.', ',') + ' %';
+    numberEl.textContent = 'P = ' + String(out.p).replace('.', ',');
     numberEl.className = 'fc-calc__result-number fc-calc__result-number--' + out.category;
     descEl.textContent = out.interpretation;
     if (metaEl) {
-      metaEl.textContent =
-        'SOFA = ' +
-        out.sofa +
-        (out.sofaMode === 'calc' ? ' (расчёт по шкале)' : '') +
-        '; P = ' +
-        String(out.p).replace('.', ',') +
-        '; Z = ' +
-        String(out.z).replace('.', ',');
+      metaEl.hidden = true;
+      metaEl.textContent = '';
     }
     if (binariesEl) {
-      binariesEl.hidden = false;
-      binariesEl.textContent =
-        'A (SOFA) = ' + out.a + '; B (стул) = ' + out.b + '; C (IL-6) = ' + out.c;
+      binariesEl.hidden = true;
+      binariesEl.textContent = '';
     }
     if (out.sofaMode === 'calc' && fields.sofa) {
       fields.sofa.value = String(out.sofa);
@@ -1728,13 +1733,11 @@
   form.addEventListener('input', function () {
     clearErrors();
     clearResult();
-    updateGcsLive();
     updateSofaLive();
   });
   form.addEventListener('change', function () {
     clearErrors();
     clearResult();
-    updateGcsLive();
     updateSofaLive();
   });
 

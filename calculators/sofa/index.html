@@ -1,7 +1,7 @@
 <!--
   Публикация: скопировать ВЕСЬ файл в админку FarmConsilium → «HTML-код (виджет, калькулятор)».
-  Название: Динамическая оценка органной недостаточности SOFA / qSOFA
-  Сборка: 2026-06-12
+  Название: Динамическая оценка органной недостаточности SOFA / SOFA-2 / qSOFA
+  Сборка: 2026-11-13
 -->
 <div class="fc-calc" data-calculator="sofa">
   <style>
@@ -786,6 +786,97 @@
   white-space: nowrap;
 }
 
+.fc-calc[data-calculator="sofa"] .fc-calc__result-desc {
+  color: #1a1a1a;
+  opacity: 1;
+}
+
+.fc-calc[data-calculator="sofa"] .fc-calc__result-number--minimal,
+.fc-calc[data-calculator="sofa"] .fc-calc__result-desc--minimal,
+.fc-calc[data-calculator="sofa"] .fc-calc__result-number--low,
+.fc-calc[data-calculator="sofa"] .fc-calc__result-desc--low {
+  color: #2e7d32;
+}
+
+.fc-calc[data-calculator="sofa"] .fc-calc__result-number--mild,
+.fc-calc[data-calculator="sofa"] .fc-calc__result-desc--mild {
+  color: #f9a825;
+}
+
+.fc-calc[data-calculator="sofa"] .fc-calc__result-number--moderate,
+.fc-calc[data-calculator="sofa"] .fc-calc__result-desc--moderate {
+  color: #e65100;
+}
+
+.fc-calc[data-calculator="sofa"] .fc-calc__result-number--severe,
+.fc-calc[data-calculator="sofa"] .fc-calc__result-desc--severe,
+.fc-calc[data-calculator="sofa"] .fc-calc__result-number--high,
+.fc-calc[data-calculator="sofa"] .fc-calc__result-desc--high {
+  color: #c62828;
+}
+
+.fc-calc[data-calculator="sofa"] .fc-calc__notes-heading {
+  margin: 20px 0 12px;
+  font-family: var(--fc-font-semibold);
+  font-weight: 600;
+  font-size: 1.35rem;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--fc-text);
+}
+
+.fc-calc[data-calculator="sofa"] .fc-calc__notes-section:first-child .fc-calc__notes-heading {
+  margin-top: 0;
+}
+
+.fc-calc[data-calculator="sofa"] .fc-calc__sofa2-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.fc-calc[data-calculator="sofa"] .fc-calc__sofa2-table {
+  min-width: 52rem;
+  font-size: 13px;
+}
+
+.fc-calc[data-calculator="sofa"] .fc-calc__sofa2-table th,
+.fc-calc[data-calculator="sofa"] .fc-calc__sofa2-table td {
+  vertical-align: top;
+  line-height: 1.35;
+}
+
+.fc-calc[data-calculator="sofa"] .fc-calc__sofa2-footnote {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.fc-calc[data-calculator="sofa"] .fc-calc__sofa2-select {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 36px 10px 12px;
+  border: 1px solid var(--fc-border);
+  border-radius: var(--fc-radius);
+  background-color: var(--fc-bg-surface);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%2310384f' d='M1.4 1.2 6 5.8l4.6-4.6 1.4 1.4L6 8.6.0 2.6z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 12px 8px;
+  appearance: none;
+  -webkit-appearance: none;
+  font-family: var(--fc-font-sans);
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--fc-text);
+  cursor: pointer;
+}
+
+.fc-calc[data-calculator="sofa"] .fc-calc__sofa2-select:focus {
+  outline: none;
+  border-color: var(--fc-blue);
+  box-shadow: 0 0 0 3px rgba(0, 94, 236, 0.15);
+}
+
 .fc-calc[data-calculator="sofa"] .fc-calc__sofa-radio-group {
   display: flex;
   flex-direction: column;
@@ -905,6 +996,44 @@
   margin: 0 0 4px;
 }
 
+.fc-calc[data-calculator="sofa"] .fc-calc__sofa-mortality {
+  margin: 16px auto 0;
+  max-width: 320px;
+}
+
+.fc-calc[data-calculator="sofa"] .fc-calc__sofa-mortality-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.4;
+  color: #000;
+}
+
+.fc-calc[data-calculator="sofa"] .fc-calc__sofa-mortality-table th,
+.fc-calc[data-calculator="sofa"] .fc-calc__sofa-mortality-table td {
+  padding: 5px 10px;
+  border-bottom: 1px solid var(--fc-border);
+  text-align: center;
+  vertical-align: middle;
+  color: #000;
+}
+
+.fc-calc[data-calculator="sofa"] .fc-calc__sofa-mortality-table th {
+  font-family: var(--fc-font-semibold);
+  font-weight: 600;
+  font-size: 14px;
+  color: #000;
+}
+
+.fc-calc[data-calculator="sofa"] .fc-calc__sofa-mortality-table td:last-child,
+.fc-calc[data-calculator="sofa"] .fc-calc__sofa-mortality-table th:last-child {
+  white-space: nowrap;
+}
+
+.fc-calc[data-calculator="sofa"] .fc-calc__sofa-mortality-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
 .fc-calc[data-calculator="sofa"] .fc-calc__sofa-gcs-block {
   display: flex;
   flex-direction: column;
@@ -1015,12 +1144,13 @@
         <h2 class="fc-calc__title">Динамическая оценка органной недостаточности</h2>
         <div class="fc-calc__hint fc-calc__sofa-hint">
           <p class="fc-calc__sofa-hint-line"><strong>SOFA</strong> — Sequential Organ Failure Assessment — оценка дисфункции 6 органных систем</p>
+          <p class="fc-calc__sofa-hint-line"><strong>SOFA-2</strong> — Обновлённая шкала 2025 — последовательная оценка органной недостаточности</p>
           <p class="fc-calc__sofa-hint-line"><strong>qSOFA</strong> — Быстрый скрининг сепсиса вне ОРИТ (Sepsis-3)</p>
         </div>
       </header>
 
       <div class="fc-calc__body">
-      <div class="fc-calc__tabs" role="tablist" aria-label="SOFA и qSOFA">
+      <div class="fc-calc__tabs" role="tablist" aria-label="SOFA, SOFA-2 и qSOFA">
         <button
           type="button"
           class="fc-calc__tab fc-calc__tab--active"
@@ -1032,6 +1162,17 @@
           tabindex="0"
           title="SOFA (Sequential Organ Failure Assessment — оценка дисфункции 6 органных систем)"
         >SOFA</button>
+        <button
+          type="button"
+          class="fc-calc__tab"
+          role="tab"
+          id="fc-calc-sofa-tab-sofa2"
+          data-mode="sofa2"
+          aria-selected="false"
+          aria-controls="fc-calc-sofa-panel-sofa2"
+          tabindex="-1"
+          title="SOFA-2 (Обновлённая шкала 2025 — последовательная оценка органной недостаточности)"
+        >SOFA-2</button>
         <button
           type="button"
           class="fc-calc__tab"
@@ -1220,26 +1361,31 @@
                   <span class="fc-calc__error" id="fc-calc-sofa-sofa-gcs-error" role="alert"></span>
                 </div>
                 <div class="fc-calc__field">
-                  <label for="fc-calc-sofa-creatinine">Креатинин</label>
-                  <div class="fc-calc__field-row fc-calc__sofa-input-row">
-                    <input type="number" id="fc-calc-sofa-creatinine" name="creatinine" inputmode="decimal" min="0.1" max="30" step="any" />
-                    <select class="fc-calc__sofa-unit" name="creatinineUnit" aria-label="Единицы креатинина">
-                    <option value="mgdl" selected>мг/дл</option>
-                    <option value="umol">мкмоль/л</option>
-                  </select>
+                  <span class="fc-calc__field-label">Креатинин, мг/дл (мкмоль/л) или суточный диурез</span>
+                  <div class="fc-calc__sofa-radio-group" role="radiogroup" aria-label="Почечный компонент SOFA">
+                <label class="fc-calc__sofa-radio-option">
+                  <input type="radio" name="renal" value="0" checked required />
+                  <span class="fc-calc__sofa-radio-text">< 1,2 мг/дл (< 110 мкмоль/л) (0)</span>
+                </label>
+                <label class="fc-calc__sofa-radio-option">
+                  <input type="radio" name="renal" value="1" required />
+                  <span class="fc-calc__sofa-radio-text">1,2–1,9 мг/дл (110–170 мкмоль/л) (1)</span>
+                </label>
+                <label class="fc-calc__sofa-radio-option">
+                  <input type="radio" name="renal" value="2" required />
+                  <span class="fc-calc__sofa-radio-text">2,0–3,4 мг/дл (171–299 мкмоль/л) (2)</span>
+                </label>
+                <label class="fc-calc__sofa-radio-option">
+                  <input type="radio" name="renal" value="3" required />
+                  <span class="fc-calc__sofa-radio-text">3,5–4,9 мг/дл (300–440 мкмоль/л) или диурез < 500 мл/сут (3)</span>
+                </label>
+                <label class="fc-calc__sofa-radio-option">
+                  <input type="radio" name="renal" value="4" required />
+                  <span class="fc-calc__sofa-radio-text">≥ 5,0 мг/дл (> 440 мкмоль/л) или диурез < 200 мл/сут (4)</span>
+                </label>
                   </div>
-                  <span class="fc-calc__error" id="fc-calc-sofa-creatinine-error" role="alert"></span>
+                  <span class="fc-calc__error" id="fc-calc-sofa-renal-error" role="alert"></span>
                 </div>
-                <div class="fc-calc__field">
-                  <label for="fc-calc-sofa-urine-output">Суточный диурез</label>
-                  <div class="fc-calc__field-row fc-calc__sofa-input-row">
-                    <input type="number" id="fc-calc-sofa-urine-output" name="urine-output" inputmode="decimal" min="0" max="10000" step="any" />
-                    <span class="fc-calc__sofa-unit fc-calc__sofa-unit--fixed">мл/сут</span>
-                  </div>
-                  <span class="fc-calc__error" id="fc-calc-sofa-urine-output-error" role="alert"></span>
-                </div>
-                <span class="fc-calc__error" id="fc-calc-sofa-renal-error" role="alert"></span>
-                <p class="fc-calc__hint" style="margin: 0; text-align: left; font-size: 13px">Укажите креатинин и/или суточный диурез — для почечного компонента берётся худшее значение.</p>
               </div>
             </div>
           </div>
@@ -1252,6 +1398,144 @@
             <p class="fc-calc__result-number" id="fc-calc-sofa-result-number-sofa">—</p>
             <p class="fc-calc__result-desc" id="fc-calc-sofa-result-desc-sofa"></p>
             <div class="fc-calc__sofa-result-secondary" id="fc-calc-sofa-result-secondary-sofa" hidden></div>
+            <div class="fc-calc__sofa-mortality" id="fc-calc-sofa-mortality-hint" hidden>
+              <table class="fc-calc__sofa-mortality-table">
+                <thead>
+                  <tr><th>Средний балл SOFA</th><th>Смертность</th></tr>
+                </thead>
+                <tbody id="fc-calc-sofa-mortality-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div
+          class="fc-calc__tab-panel"
+          data-mode="sofa2"
+          role="tabpanel"
+          id="fc-calc-sofa-panel-sofa2"
+          aria-labelledby="fc-calc-sofa-tab-sofa2"
+          hidden
+        >
+          <form class="fc-calc__form" id="fc-calc-sofa-form-sofa2" novalidate>
+          <div class="fc-calc__panel-section">
+            <div class="fc-calc__panel">
+              <h3 class="fc-calc__panel-heading">Ввод данных</h3>
+              <p class="fc-calc__hint" style="margin:0 0 12px;text-align:left;font-size:13px">Выберите соответствующую строку шкалы SOFA-2 по каждой системе органов (худшее значение за 24 часа).</p>
+              <div class="fc-calc__sofa-fields">
+                <div class="fc-calc__field">
+                  <label for="fc-calc-sofa-sofa2-brain">ЦНС (ШКГ)</label>
+                  <select
+                    class="fc-calc__sofa2-select"
+                    id="fc-calc-sofa-sofa2-brain"
+                    name="sofa2-brain"
+                    required
+                  >
+                    <option value="" selected disabled>Выберите значение</option>
+                    <option value="0">0 — ШКГ 15 (или жест «большой палец вверх», сжатие кулака, моргание)</option>
+                    <option value="1">1 — ШКГ 13–14 (или локализация боли) или необходимость лечения делирия</option>
+                    <option value="2">2 — ШКГ 9–12 (или отдергивание от боли)</option>
+                    <option value="3">3 — ШКГ 6–8 (или сгибание на боль)</option>
+                    <option value="4">4 — ШКГ 3–5 (или разгибание на боль, отсутствие реакции, генерализованный миоклонус)</option>
+                  </select>
+                  <span class="fc-calc__error" id="fc-calc-sofa-sofa2-brain-error" role="alert"></span>
+                </div>
+                <div class="fc-calc__field">
+                  <label for="fc-calc-sofa-sofa2-respiration">Дыхательная система (PaO₂/FiO₂)</label>
+                  <select
+                    class="fc-calc__sofa2-select"
+                    id="fc-calc-sofa-sofa2-respiration"
+                    name="sofa2-respiration"
+                    required
+                  >
+                    <option value="" selected disabled>Выберите значение</option>
+                    <option value="0">0 — PaO₂/FiO₂ > 300 мм рт. ст. (> 40 кПа)</option>
+                    <option value="1">1 — PaO₂/FiO₂ ≤ 300 мм рт. ст. (≤ 40 кПа)</option>
+                    <option value="2">2 — PaO₂/FiO₂ ≤ 225 мм рт. ст. (≤ 30 кПа)</option>
+                    <option value="3">3 — PaO₂/FiO₂ ≤ 150 мм рт. ст. (≤ 20 кПа) и респираторная поддержка</option>
+                    <option value="4">4 — PaO₂/FiO₂ ≤ 75 мм рт. ст. (≤ 10 кПа) и расширенная респираторная поддержка или ЭКМО</option>
+                  </select>
+                  <span class="fc-calc__error" id="fc-calc-sofa-sofa2-respiration-error" role="alert"></span>
+                </div>
+                <div class="fc-calc__field">
+                  <label for="fc-calc-sofa-sofa2-cardiovascular">Сердечно-сосудистая система</label>
+                  <select
+                    class="fc-calc__sofa2-select"
+                    id="fc-calc-sofa-sofa2-cardiovascular"
+                    name="sofa2-cardiovascular"
+                    required
+                  >
+                    <option value="" selected disabled>Выберите значение</option>
+                    <option value="0">0 — СрАД ≥ 70 мм рт. ст.; без вазопрессоров и инотропов</option>
+                    <option value="1">1 — СрАД < 70 мм рт. ст.; без вазопрессоров и инотропов</option>
+                    <option value="2">2 — Низкая доза: норадреналин + адреналин ≤ 0,2 мкг/кг/мин или любая доза другого вазопрессора/инотропа</option>
+                    <option value="3">3 — Средняя доза: норадреналин + адреналин > 0,2–0,4 мкг/кг/мин или низкая доза с любым другим вазопрессором/инотропом</option>
+                    <option value="4">4 — Высокая доза: норадреналин + адреналин > 0,4 мкг/кг/мин или средняя доза с другим вазопрессором/инотропом или механическая поддержка кровообращения</option>
+                  </select>
+                  <span class="fc-calc__error" id="fc-calc-sofa-sofa2-cardiovascular-error" role="alert"></span>
+                </div>
+                <div class="fc-calc__field">
+                  <label for="fc-calc-sofa-sofa2-liver">Печень (билирубин)</label>
+                  <select
+                    class="fc-calc__sofa2-select"
+                    id="fc-calc-sofa-sofa2-liver"
+                    name="sofa2-liver"
+                    required
+                  >
+                    <option value="" selected disabled>Выберите значение</option>
+                    <option value="0">0 — Билирубин ≤ 1,20 мг/дл (≤ 20,6 мкмоль/л)</option>
+                    <option value="1">1 — Билирубин ≤ 3,0 мг/дл (≤ 51,3 мкмоль/л)</option>
+                    <option value="2">2 — Билирубин ≤ 6,0 мг/дл (≤ 102,6 мкмоль/л)</option>
+                    <option value="3">3 — Билирубин ≤ 12,0 мг/дл (≤ 205 мкмоль/л)</option>
+                    <option value="4">4 — Билирубин > 12,0 мг/дл (> 205 мкмоль/л)</option>
+                  </select>
+                  <span class="fc-calc__error" id="fc-calc-sofa-sofa2-liver-error" role="alert"></span>
+                </div>
+                <div class="fc-calc__field">
+                  <label for="fc-calc-sofa-sofa2-kidney">Почки (креатинин / диурез / ЗПТ)</label>
+                  <select
+                    class="fc-calc__sofa2-select"
+                    id="fc-calc-sofa-sofa2-kidney"
+                    name="sofa2-kidney"
+                    required
+                  >
+                    <option value="" selected disabled>Выберите значение</option>
+                    <option value="0">0 — Креатинин ≤ 1,20 мг/дл (≤ 110 мкмоль/л)</option>
+                    <option value="1">1 — Креатинин ≤ 2,0 мг/дл (≤ 170 мкмоль/л) или диурез < 0,5 мл/кг/ч в течение 6–12 ч</option>
+                    <option value="2">2 — Креатинин ≤ 3,50 мг/дл (≤ 300 мкмоль/л) или диурез < 0,5 мл/кг/ч ≥ 12 ч</option>
+                    <option value="3">3 — Креатинин > 3,50 мг/дл (> 300 мкмоль/л) или диурез < 0,3 мл/кг/ч ≥ 24 ч, или анурия (0 мл) ≥ 12 ч</option>
+                    <option value="4">4 — Проводится ЗПТ или выполняются критерии для ЗПТ</option>
+                  </select>
+                  <span class="fc-calc__error" id="fc-calc-sofa-sofa2-kidney-error" role="alert"></span>
+                </div>
+                <div class="fc-calc__field">
+                  <label for="fc-calc-sofa-sofa2-hemostasis">Гемостаз (тромбоциты)</label>
+                  <select
+                    class="fc-calc__sofa2-select"
+                    id="fc-calc-sofa-sofa2-hemostasis"
+                    name="sofa2-hemostasis"
+                    required
+                  >
+                    <option value="" selected disabled>Выберите значение</option>
+                    <option value="0">0 — Тромбоциты > 150 × 10³/мкл</option>
+                    <option value="1">1 — Тромбоциты ≤ 150 × 10³/мкл</option>
+                    <option value="2">2 — Тромбоциты ≤ 100 × 10³/мкл</option>
+                    <option value="3">3 — Тромбоциты ≤ 80 × 10³/мкл</option>
+                    <option value="4">4 — Тромбоциты ≤ 50 × 10³/мкл</option>
+                  </select>
+                  <span class="fc-calc__error" id="fc-calc-sofa-sofa2-hemostasis-error" role="alert"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          </form>
+          <div class="fc-calc__actions">
+            <button type="submit" id="fc-calc-sofa-btn-sofa2" class="fc-calc__btn fc-calc__btn--inactive" form="fc-calc-sofa-form-sofa2" disabled>Рассчитать</button>
+          </div>
+          <div class="fc-calc__result-wrap fc-calc__result-wrap--hidden" id="fc-calc-sofa-result-sofa2" aria-live="polite">
+            <p class="fc-calc__result-label">SOFA-2</p>
+            <p class="fc-calc__result-number" id="fc-calc-sofa-result-number-sofa2">—</p>
+            <p class="fc-calc__result-desc" id="fc-calc-sofa-result-desc-sofa2"></p>
+            <div class="fc-calc__sofa-result-secondary" id="fc-calc-sofa-result-secondary-sofa2" hidden></div>
 
           </div>
         </div>
@@ -1399,7 +1683,8 @@
       </summary>
       <div class="fc-calc__notes-body">
         <div class="fc-calc__notes-section">
-          <p><strong>SOFA</strong> — Sequential Organ Failure Assessment. Оценивает дисфункцию шести органных систем по худшему значению за 24 часа. PaO₂/FiO₂ = PaO₂ (мм рт. ст.) / FiO₂ (доля). Сумма 0–24 балла.</p>
+          <h3 class="fc-calc__notes-heading">SOFA</h3>
+          <p>Sequential Organ Failure Assessment. Оценивает дисфункцию шести органных систем по худшему значению за 24 часа. PaO₂/FiO₂ = PaO₂ (мм рт. ст.) / FiO₂ (доля). Сумма 0–24 балла.</p>
           <p><strong>GCS</strong> рассчитывается по шкале комы Глазго: открытие глаз + двигательная реакция + вербальная реакция (3–15 баллов).</p>
           <div class="fc-calc__table-wrap">
             <table class="fc-calc__table">
@@ -1419,11 +1704,59 @@
           <p><strong>Интерпретация SOFA:</strong> 0–1 — минимальная дисфункция; 2–5 — лёгкая; 6–9 — умеренная; ≥ 10 — тяжёлая. При подозрении на инфекцию прирост SOFA ≥ 2 от исходного уровня соответствует сепсис-ассоциированной органной дисфункции (Sepsis-3).</p>
         </div>
         <div class="fc-calc__notes-section">
-          <p><strong>qSOFA</strong> — 1 балл за каждый признак: GCS &lt; 15, систолическое АД ≤ 100 мм рт. ст., ЧДД ≥ 22/мин. При сумме 2–3 — высокий риск; 0–1 — невысокий риск. Скрининг вне ОРИТ, не заменяет полный SOFA.</p>
+          <h3 class="fc-calc__notes-heading">SOFA-2</h3>
+          <p>Последовательная оценка органной недостаточности (Seymour et al., <em>JAMA</em> 2025). Выпадающие списки калькулятора соответствуют строкам таблицы ниже. Сумма баллов 0–24; интерпретация — как у SOFA.</p>
+          <div class="fc-calc__table-wrap fc-calc__sofa2-table-wrap">
+            <table class="fc-calc__table fc-calc__sofa2-table">
+              <thead>
+                <tr>
+                  <th>Система / баллы</th>
+                  <th>0</th>
+                  <th>1</th>
+                  <th>2</th>
+                  <th>3</th>
+                  <th>4</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">ЦНС (ШКГ)</th><td>ШКГ 15 (или жест «большой палец вверх», сжатие кулака, моргание)</td><td>ШКГ 13–14 (или локализация боли) или необходимость лечения делирия</td><td>ШКГ 9–12 (или отдергивание от боли)</td><td>ШКГ 6–8 (или сгибание на боль)</td><td>ШКГ 3–5 (или разгибание на боль, отсутствие реакции, генерализованный миоклонус)</td></tr>
+                <tr><th scope="row">Дыхательная система (PaO₂/FiO₂)</th><td>> 300 мм рт. ст. (> 40 кПа)</td><td>≤ 300 мм рт. ст. (≤ 40 кПа)</td><td>≤ 225 мм рт. ст. (≤ 30 кПа)</td><td>≤ 150 мм рт. ст. (≤ 20 кПа) и респираторная поддержка</td><td>≤ 75 мм рт. ст. (≤ 10 кПа) и расширенная респираторная поддержка или ЭКМО</td></tr>
+                <tr><th scope="row">Сердечно-сосудистая система</th><td>СрАД ≥ 70 мм рт. ст.; без вазопрессоров/инотропов</td><td>СрАД < 70 мм рт. ст.; без вазопрессоров/инотропов</td><td>Низкая доза: норадреналин + адреналин ≤ 0,2 мкг/кг/мин или любая доза другого вазопрессора/инотропа</td><td>Средняя доза: норадреналин + адреналин > 0,2–0,4 мкг/кг/мин или низкая доза с любым другим вазопрессором/инотропом</td><td>Высокая доза: норадреналин + адреналин > 0,4 мкг/кг/мин или средняя доза с другим вазопрессором/инотропом или механическая поддержка кровообращения</td></tr>
+                <tr><th scope="row">Печень (билирубин)</th><td>≤ 1,20 мг/дл (≤ 20,6 мкмоль/л)</td><td>≤ 3,0 мг/дл (≤ 51,3 мкмоль/л)</td><td>≤ 6,0 мг/дл (≤ 102,6 мкмоль/л)</td><td>≤ 12,0 мг/дл (≤ 205 мкмоль/л)</td><td>> 12,0 мг/дл (> 205 мкмоль/л)</td></tr>
+                <tr><th scope="row">Почки (креатинин)</th><td>≤ 1,20 мг/дл (≤ 110 мкмоль/л)</td><td>≤ 2,0 мг/дл (≤ 170 мкмоль/л) или диурез < 0,5 мл/кг/ч в течение 6–12 ч</td><td>≤ 3,50 мг/дл (≤ 300 мкмоль/л) или диурез < 0,5 мл/кг/ч ≥ 12 ч</td><td>> 3,50 мг/дл (> 300 мкмоль/л) или диурез < 0,3 мл/кг/ч ≥ 24 ч, или анурия (0 мл) ≥ 12 ч</td><td>Проводится ЗПТ или выполняются критерии для ЗПТ</td></tr>
+                <tr><th scope="row">Гемостаз (тромбоциты)</th><td>> 150 × 10³/мкл</td><td>≤ 150 × 10³/мкл</td><td>≤ 100 × 10³/мкл</td><td>≤ 80 × 10³/мкл</td><td>≤ 50 × 10³/мкл</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Сокращения:</strong> ШКГ — шкала комы Глазго; СрАД — среднее артериальное давление; PaO₂ — парциальное давление кислорода в артериальной крови; FiO₂ — фракция кислорода во вдыхаемой смеси; SpO₂ — сатурация кислорода; ЗПТ — заместительная почечная терапия; ЭКМО — экстракорпоральная мембранная оксигенация.</p>
+          <p><strong>Примечания к шкале:</strong></p>
+          <p class="fc-calc__sofa2-footnote"><sup>a</sup> Балл SOFA-2 — сумма максимальных баллов по каждой из 6 систем органов за 24 часа; диапазон 0–24.</p>
+          <p class="fc-calc__sofa2-footnote"><sup>b</sup> При отсутствии данных в 1-е сутки обычно ставят 0 баллов. В последующие сутки используют последнее известное значение.</p>
+          <p class="fc-calc__sofa2-footnote"><sup>c</sup> У седатированного пациента используют последнюю ШКГ до седации. Если она неизвестна — 0 баллов.</p>
+          <p class="fc-calc__sofa2-footnote"><sup>d</sup> Жесты «большой палец вверх», сжатие кулака, знак «мир»/моргание и реакции на боль соответствуют градациям ШКГ в таблице.</p>
+          <p class="fc-calc__sofa2-footnote"><sup>e</sup> При медикаментозном лечении делирия (краткосрочном или длительном) начисляют 1 балл даже при ШКГ 15 (см. PADIS).</p>
+          <p class="fc-calc__sofa2-footnote"><sup>f</sup> Отношение SpO₂/FiO₂ используют только при отсутствии PaO₂/FiO₂ и при SpO₂ < 98%. Пороги: 0 — > 300 мм рт. ст.; 1 — ≤ 300; 2 — ≤ 250; 3 — ≤ 200 и респираторная поддержка; 4 — ≤ 120 и респираторная поддержка или ЭКМО.</p>
+          <p class="fc-calc__sofa2-footnote"><sup>g</sup> Расширенная респираторная поддержка: высокопоточная оксигенотерапия через носовые канюли, CPAP, BiPAP, неинвазивная вентиляция, инвазивная ИВЛ или длительная домашняя вентиляция. Для 3–4 баллов она необходима наряду с соответствующим PaO₂/FiO₂ (или SpO₂/FiO₂). Кратковременные изменения (< 1 ч, например после санации) не учитывают.</p>
+          <p class="fc-calc__sofa2-footnote"><sup>h</sup> Без расширенной респираторной поддержки максимум 2 балла, кроме случаев, когда поддержка недоступна или противопоказана из‑за ограничения объёма помощи — тогда тяжесть оценивают только по PaO₂/FiO₂ или SpO₂/FiO₂.</p>
+          <p class="fc-calc__sofa2-footnote"><sup>i</sup> ЭКМО (вено-венозная или вено-артериальная) учитывают в дыхательном и/или сердечно-сосудистом компоненте по показаниям.</p>
+          <p class="fc-calc__sofa2-footnote"><sup>j</sup> Вазопрессоры и инотропы учитывают только при непрерывной внутривенной инфузии ≥ 1 часа.</p>
+          <p class="fc-calc__sofa2-footnote"><sup>k</sup> Дозу норадреналина считают по основанию (base), а не по соли; при расчёте суммируют норадреналин и адреналин.</p>
+          <p class="fc-calc__sofa2-footnote"><sup>l</sup> Если дофамин — единственный вазопрессор: 2 балла при ≤ 20 мкг/кг/мин; 3 — > 20 до ≤ 40; 4 — > 40 мкг/кг/мин (эквивалентность норадреналину).</p>
+          <p class="fc-calc__sofa2-footnote"><sup>m</sup> Если вазопрессоры недоступны или противопоказаны из‑за ограничения объёма помощи, используют СрАД: ≥ 70 — 0; 60–69 — 1; 50–59 — 2; 40–49 — 3; < 40 мм рт. ст. — 4.</p>
+          <p class="fc-calc__sofa2-footnote"><sup>n</sup> Механическая поддержка кровообращения: вено-артериальная ЭКМО, внутриаортальная баллонная контрапульсация, ЛЖ-устройства и микроаксиальные насосы.</p>
+          <p class="fc-calc__sofa2-footnote"><sup>o</sup> Не учитывают ЗПТ, проводимую исключительно по неренальным показаниям (удаление токсинов, цитокинов и т. п.).</p>
+          <p class="fc-calc__sofa2-footnote"><sup>p</sup> Если ЗПТ не проводится (ограничение помощи, недоступность аппарата, отсрочка), ставят 4 балла при выполнении критериев ЗПТ: креатинин > 1,2 мг/дл (> 110 мкмоль/л) или олигурия < 0,3 мл/кг/ч > 6 ч и хотя бы один из признаков — калий ≥ 6,0 ммоль/л или метаболический ацидоз (pH ≤ 7,20 и HCO₃⁻ ≤ 12 ммоль/л).</p>
+          <p class="fc-calc__sofa2-footnote"><sup>q</sup> При интермиттирующей ЗПТ учитывают день процедуры и связанные с ней показатели по правилам учёта органной поддержки.</p>
         </div>
-        <p><strong>Ссылки:</strong></p>
+        <div class="fc-calc__notes-section">
+          <h3 class="fc-calc__notes-heading">qSOFA</h3>
+          <p>1 балл за каждый признак: GCS &lt; 15, систолическое АД ≤ 100 мм рт. ст., ЧДД ≥ 22/мин. При сумме 2–3 — высокий риск; 0–1 — невысокий риск. Скрининг вне ОРИТ, не заменяет полный SOFA.</p>
+        </div>
+        <h3 class="fc-calc__notes-heading">Ссылки</h3>
         <p class="fc-calc__source-item">Vincent JL, et al. The SOFA (Sepsis-related Organ Failure Assessment) score. <em>Intensive Care Med.</em> 1996.</p>
+        <p class="fc-calc__source-item">Seymour CW, et al. Update to the Sequential Organ Failure Assessment Score (SOFA-2). <em>JAMA.</em> 2025. doi: 10.1001/jama.2025.20516.</p>
         <p class="fc-calc__source-item">Singer M, et al. The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3). <em>JAMA.</em> 2016.</p>
+        <p class="fc-calc__source-item">Merck Manual Professional Edition — Sequential Organ Failure Assessment (SOFA) Score.</p>
                 <p class="fc-calc__hint">Калькулятор для медицинских специалистов. Не заменяет клиническое решение врача.</p>
       </div>
     </details>
@@ -1503,13 +1836,10 @@
     return 'Число не в корректном интервале ' + limits.min + ' - ' + limits.max;
   }
 
-  function formatNum(n) {
-    return String(n).replace('.', ',');
-  }
-
   function hideResult(mode) {
     var wrap = root.querySelector('#fc-calc-sofa-result-' + mode);
     if (wrap) wrap.classList.add('fc-calc__result-wrap--hidden');
+    if (mode === 'sofa') hideSofaMortality();
   }
 
   function isFieldValid(input, limits, allowZero) {
@@ -1605,14 +1935,53 @@
   }
 
   function interpretSofa(total) {
-    if (total >= 10) return 'Тяжёлая органная недостаточность';
-    if (total >= 6) return 'Умеренная органная дисфункция';
-    if (total >= 2) return 'Лёгкая органная дисфункция';
-    return 'Минимальная органная дисфункция';
+    if (total >= 10) {
+      return { category: 'severe', interpretation: 'Тяжёлая органная недостаточность' };
+    }
+    if (total >= 6) {
+      return { category: 'moderate', interpretation: 'Умеренная органная дисфункция' };
+    }
+    if (total >= 2) {
+      return { category: 'mild', interpretation: 'Лёгкая органная дисфункция' };
+    }
+    return { category: 'minimal', interpretation: 'Минимальная органная дисфункция' };
+  }
+
+  var SOFA_MORTALITY = [
+    { max: 1, band: '0–1,0', rate: '1,2%' },
+    { max: 2, band: '1,1–2,0', rate: '5,4%' },
+    { max: 3, band: '2,1–3,0', rate: '20,0%' },
+    { max: 4, band: '3,1–4,0', rate: '36,1%' },
+    { max: 5, band: '4,1–5,0', rate: '73,1%' },
+    { max: Infinity, band: '> 5,1', rate: '84,4%' },
+  ];
+
+  function sofaMortality(total) {
+    for (var i = 0; i < SOFA_MORTALITY.length; i++) {
+      if (total <= SOFA_MORTALITY[i].max) return SOFA_MORTALITY[i];
+    }
+    return SOFA_MORTALITY[SOFA_MORTALITY.length - 1];
+  }
+
+  function showSofaMortality(total) {
+    var wrap = root.querySelector('#fc-calc-sofa-mortality-hint');
+    var body = root.querySelector('#fc-calc-sofa-mortality-body');
+    if (!wrap || !body) return;
+    var row = sofaMortality(total);
+    body.innerHTML = '<tr><td>' + row.band + '</td><td>' + row.rate + '</td></tr>';
+    wrap.hidden = false;
+  }
+
+  function hideSofaMortality() {
+    var wrap = root.querySelector('#fc-calc-sofa-mortality-hint');
+    var body = root.querySelector('#fc-calc-sofa-mortality-body');
+    if (body) body.innerHTML = '';
+    if (wrap) wrap.hidden = true;
   }
 
   function interpretQsofa(total) {
-    return total >= 2 ? 'Высокий риск' : 'Невысокий риск';
+    if (total >= 2) return { category: 'high', interpretation: 'Высокий риск' };
+    return { category: 'low', interpretation: 'Невысокий риск' };
   }
 
   function getGcsFromForm(form, prefix) {
@@ -1662,14 +2031,20 @@
     if (errorEl) errorEl.textContent = message || '';
   }
 
-  function showResult(mode, numberText, interpretation, secondaryHtml) {
+  function showResult(mode, numberText, interpretation, secondaryHtml, category) {
     var wrap = root.querySelector('#fc-calc-sofa-result-' + mode);
     var numberEl = root.querySelector('#fc-calc-sofa-result-number-' + mode);
     var descEl = root.querySelector('#fc-calc-sofa-result-desc-' + mode);
     var secondaryEl = root.querySelector('#fc-calc-sofa-result-secondary-' + mode);
     if (!wrap || !numberEl) return;
     numberEl.textContent = numberText;
-    if (descEl) descEl.textContent = interpretation;
+    numberEl.className =
+      'fc-calc__result-number' + (category ? ' fc-calc__result-number--' + category : '');
+    if (descEl) {
+      descEl.textContent = interpretation;
+      descEl.className =
+        'fc-calc__result-desc' + (category ? ' fc-calc__result-desc--' + category : '');
+    }
     if (secondaryEl) {
       secondaryEl.innerHTML = secondaryHtml || '';
       secondaryEl.hidden = !secondaryHtml;
@@ -1701,15 +2076,6 @@
       { id: 'platelets', limits: LIMITS.platelets, msg: 'Укажите тромбоциты', allowZero: false },
       { id: 'bilirubin', limits: LIMITS.bilirubin, msg: 'Укажите билирубин', allowZero: false },
     ];
-    var renalFields = [
-      { id: 'creatinine', limits: LIMITS.creatinine, msg: 'Укажите креатинин', allowZero: false },
-      {
-        id: 'urine-output',
-        limits: LIMITS.urineOutput,
-        msg: 'Укажите суточный диурез',
-        allowZero: true,
-      },
-    ];
 
     function getUnit(name) {
       var el = sofaForm.querySelector('[name="' + name + 'Unit"]');
@@ -1725,14 +2091,7 @@
       }
       if (!isGcsReady(sofaForm, 'sofa')) return false;
       if (!sofaForm.querySelector('input[name="cardiovascular"]:checked')) return false;
-
-      var cr = root.querySelector('#fc-calc-sofa-creatinine');
-      var uop = root.querySelector('#fc-calc-sofa-urine-output');
-      var hasCr = hasValue(cr.value);
-      var hasUop = hasValue(uop.value);
-      if (!hasCr && !hasUop) return false;
-      if (hasCr && !isFieldValid(cr, LIMITS.creatinine, false)) return false;
-      if (hasUop && !isFieldValid(uop, LIMITS.urineOutput, true)) return false;
+      if (!sofaForm.querySelector('input[name="renal"]:checked')) return false;
       return true;
     }
 
@@ -1748,29 +2107,12 @@
         );
       });
 
-      renalFields.forEach(function (f) {
-        var input = root.querySelector('#fc-calc-sofa-' + f.id);
-        if (!hasValue(input.value)) {
-          root.querySelector('#fc-calc-sofa-' + f.id + '-error').textContent = '';
-          return;
-        }
-        updateFieldError(
-          input,
-          root.querySelector('#fc-calc-sofa-' + f.id + '-error'),
-          f.limits,
-          f.msg,
-          f.allowZero,
-          showEmptyError
-        );
-      });
-
-      var cr = root.querySelector('#fc-calc-sofa-creatinine');
-      var uop = root.querySelector('#fc-calc-sofa-urine-output');
       var renalError = root.querySelector('#fc-calc-sofa-renal-error');
-      if (renalError && showEmptyError && !hasValue(cr.value) && !hasValue(uop.value)) {
-        renalError.textContent = 'Укажите креатинин и/или суточный диурез';
-      } else if (renalError) {
-        renalError.textContent = '';
+      if (renalError) {
+        renalError.textContent =
+          showEmptyError && !sofaForm.querySelector('input[name="renal"]:checked')
+            ? 'Выберите почечный компонент'
+            : '';
       }
 
       if (sofaBtn) {
@@ -1780,7 +2122,7 @@
       }
     }
 
-    sofaFields.concat(renalFields).forEach(function (f) {
+    sofaFields.forEach(function (f) {
       bindNumericField(sofaForm, f, function () {
         hideResult('sofa');
         refreshSofaFields(false);
@@ -1812,30 +2154,16 @@
       var platelets = parseNumber(root.querySelector('#fc-calc-sofa-platelets').value);
       var bilirubin = parseNumber(root.querySelector('#fc-calc-sofa-bilirubin').value);
       var gcs = getGcsFromForm(sofaForm, 'sofa');
-      var crInput = root.querySelector('#fc-calc-sofa-creatinine');
-      var uopInput = root.querySelector('#fc-calc-sofa-urine-output');
-      var hasCr = hasValue(crInput.value);
-      var hasUop = hasValue(uopInput.value);
-      var creatinine = hasCr ? parseNumber(crInput.value) : null;
-      var urineOutput = hasUop ? parseNumber(uopInput.value) : null;
       var ventilator = sofaForm.querySelector('input[name="ventilation"]:checked');
       var vent = ventilator ? ventilator.value === '1' : false;
       var cv = sofaForm.querySelector('input[name="cardiovascular"]:checked');
+      var renalEl = sofaForm.querySelector('input[name="renal"]:checked');
 
       var pao2MmHg = pao2ToMmHg(pao2, getUnit('pao2'));
       var fio2Fraction = fio2ToFraction(fio2, getUnit('fio2'));
       var ratio = Math.round(pao2MmHg / fio2Fraction);
       var bilirubinMgDl = bilirubinToMgDl(bilirubin, getUnit('bilirubin'));
-      var creatinineMgDl = hasCr ? creatinineToMgDl(creatinine, getUnit('creatinine')) : null;
-
-      var renal = 0;
-      if (hasCr && hasUop) {
-        renal = Math.max(scoreRenalFromCreatinine(creatinineMgDl), scoreRenalFromUop(urineOutput));
-      } else if (hasCr) {
-        renal = scoreRenalFromCreatinine(creatinineMgDl);
-      } else {
-        renal = scoreRenalFromUop(urineOutput);
-      }
+      var renal = Number(renalEl.value);
 
       var total =
         scoreRespiration(ratio, vent) +
@@ -1845,15 +2173,81 @@
         scoreCns(gcs) +
         renal;
 
-      showResult(
-        'sofa',
-        String(total),
-        interpretSofa(total),
-        '<p><strong>PaO₂/FiO₂:</strong> ' + formatNum(ratio) + '</p>'
-      );
+      var sofaInfo = interpretSofa(total);
+      showResult('sofa', String(total), sofaInfo.interpretation, '', sofaInfo.category);
+      showSofaMortality(total);
     });
 
     refreshSofaFields(false);
+  }
+
+  var sofa2Form = root.querySelector('#fc-calc-sofa-form-sofa2');
+  if (sofa2Form) {
+    var sofa2Btn = root.querySelector('#fc-calc-sofa-btn-sofa2');
+    var sofa2Systems = ['brain', 'respiration', 'cardiovascular', 'liver', 'kidney', 'hemostasis'];
+    var sofa2Labels = {
+      brain: 'ЦНС (ШКГ)',
+      respiration: 'Дыхательная система (PaO₂/FiO₂)',
+      cardiovascular: 'Сердечно-сосудистая система',
+      liver: 'Печень (билирубин)',
+      kidney: 'Почки (креатинин / диурез / ЗПТ)',
+      hemostasis: 'Гемостаз (тромбоциты)',
+    };
+
+    function getSofa2Points(systemId) {
+      var select = root.querySelector('#fc-calc-sofa-sofa2-' + systemId);
+      if (!select || select.value === '') return null;
+      var points = Number(select.value);
+      return Number.isInteger(points) ? points : null;
+    }
+
+    function isSofa2Ready() {
+      for (var i = 0; i < sofa2Systems.length; i++) {
+        if (getSofa2Points(sofa2Systems[i]) == null) return false;
+      }
+      return true;
+    }
+
+    function refreshSofa2Fields(showEmptyError) {
+      sofa2Systems.forEach(function (systemId) {
+        var errorEl = root.querySelector('#fc-calc-sofa-sofa2-' + systemId + '-error');
+        if (!errorEl) return;
+        if (getSofa2Points(systemId) == null) {
+          errorEl.textContent = showEmptyError
+            ? 'Выберите значение: ' + (sofa2Labels[systemId] || systemId)
+            : '';
+          return;
+        }
+        errorEl.textContent = '';
+      });
+      if (sofa2Btn) {
+        var ok = isSofa2Ready();
+        sofa2Btn.disabled = !ok;
+        sofa2Btn.classList.toggle('fc-calc__btn--inactive', !ok);
+      }
+    }
+
+    sofa2Form.addEventListener('change', function () {
+      hideResult('sofa2');
+      refreshSofa2Fields(false);
+    });
+
+    sofa2Form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      hideResult('sofa2');
+      refreshSofa2Fields(true);
+      if (!isSofa2Ready()) return;
+
+      var total = 0;
+      sofa2Systems.forEach(function (systemId) {
+        total += getSofa2Points(systemId);
+      });
+
+      var sofa2Info = interpretSofa(total);
+      showResult('sofa2', String(total), sofa2Info.interpretation, '', sofa2Info.category);
+    });
+
+    refreshSofa2Fields(false);
   }
 
   var qsofaForm = root.querySelector('#fc-calc-sofa-form-qsofa');
@@ -1934,7 +2328,8 @@
       if (sbpMmHg <= 100) total += 1;
       if (rr >= 22) total += 1;
 
-      showResult('qsofa', String(total), interpretQsofa(total), '');
+      var qsofaInfo = interpretQsofa(total);
+      showResult('qsofa', String(total), qsofaInfo.interpretation, '', qsofaInfo.category);
     });
 
     refreshQsofaFields(false);

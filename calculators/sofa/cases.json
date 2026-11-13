@@ -1,6 +1,6 @@
 {
   "slug": "sofa",
-  "source": "Vincent JL et al.; Singer M et al. Sepsis-3; MSD Manuals",
+  "source": "Vincent JL et al.; Seymour CW et al. SOFA-2 JAMA 2025; Singer M et al. Sepsis-3; MSD Manuals",
   "cases": [
     {
       "name": "sofa minimal",
@@ -99,6 +99,62 @@
       "expected": {
         "total": 21,
         "gcs": 5,
+        "category": "severe"
+      }
+    },
+    {
+      "name": "sofa2 minimal all zero",
+      "input": {
+        "mode": "sofa2",
+        "brain": 0,
+        "respiration": 0,
+        "cardiovascular": 0,
+        "liver": 0,
+        "kidney": 0,
+        "hemostasis": 0
+      },
+      "expected": {
+        "total": 0,
+        "category": "minimal",
+        "scores": {
+          "brain": 0,
+          "respiration": 0,
+          "cardiovascular": 0,
+          "liver": 0,
+          "kidney": 0,
+          "hemostasis": 0
+        }
+      }
+    },
+    {
+      "name": "sofa2 mixed moderate",
+      "input": {
+        "mode": "sofa2",
+        "brain": 1,
+        "respiration": 2,
+        "cardiovascular": 2,
+        "liver": 1,
+        "kidney": 1,
+        "hemostasis": 2
+      },
+      "expected": {
+        "total": 9,
+        "category": "moderate"
+      }
+    },
+    {
+      "name": "sofa2 severe max",
+      "input": {
+        "mode": "sofa2",
+        "brain": 4,
+        "respiration": 4,
+        "cardiovascular": 4,
+        "liver": 4,
+        "kidney": 4,
+        "hemostasis": 4
+      },
+      "expected": {
+        "total": 24,
         "category": "severe"
       }
     },

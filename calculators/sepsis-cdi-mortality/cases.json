@@ -1,6 +1,6 @@
 {
   "slug": "sepsis-cdi-mortality",
-  "source": "Метод прогнозирования летального исхода у пациентов с сепсисом и инфекцией, вызванной Clostridioides difficile (МЗ РБ)",
+  "source": "Метод медицинской профилактики неблагоприятного исхода у пациентов с сепсисом и инфекцией, вызванной Clostridioides difficile (МЗ РБ)",
   "cases": [
     {
       "name": "низкий риск: все бинарные нули",
@@ -52,31 +52,23 @@
       }
     },
     {
-      "name": "ошибка без SOFA",
+      "name": "ошибка без SOFA-2",
       "input": { "stool": "ge6", "il6": "ge43" },
       "expected": {
         "status": "ERROR"
       }
     },
     {
-      "name": "SOFA через компоненты шкалы",
+      "name": "SOFA-2 через компоненты шкалы",
       "input": {
         "sofaMode": "calc",
-        "sofaComponents": {
-          "pao2": 90,
-          "pao2Unit": "mmhg",
-          "fio2": 21,
-          "fio2Unit": "percent",
-          "ventilation": false,
-          "platelets": 180,
-          "bilirubin": 0.8,
-          "bilirubinUnit": "mgdl",
+        "sofa2": {
+          "brain": 0,
+          "respiration": 0,
           "cardiovascular": 0,
-          "eye": 4,
-          "motor": 6,
-          "verbal": 5,
-          "creatinine": 1.0,
-          "creatinineUnit": "mgdl"
+          "liver": 0,
+          "kidney": 0,
+          "hemostasis": 0
         },
         "stool": "lt6",
         "il6": "lt43"

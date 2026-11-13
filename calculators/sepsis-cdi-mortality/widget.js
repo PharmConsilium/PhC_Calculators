@@ -14,7 +14,6 @@
   var calcPanel = root.querySelector('#fc-calc-sepsis-cdi-mortality-sofa-calc');
   var sofaModeBtns = root.querySelectorAll('.fc-calc__scdi-sofa-mode');
   var sofaLiveEl = root.querySelector('#fc-calc-sepsis-cdi-mortality-sofa-live');
-  var gcsTotalEl = root.querySelector('#fc-calc-sepsis-cdi-mortality-gcs-total');
   var sofaMode = 'points';
   var lastPrimary = null;
 
@@ -30,6 +29,7 @@
 
   var THRESHOLDS = { sofa: 4, stool: 6, il6: 43.03, pCutoff: 0.354, tcda: 764.18 };
   var COEF = { intercept: -2.8003, a: 0.3453, b: 1.8543, c: 2.5889 };
+  var SOFA2_SYSTEMS = ['brain', 'respiration', 'cardiovascular', 'liver', 'kidney', 'hemostasis'];
 
   function clearErrors() {
     Object.keys(errors).forEach(function (k) {
@@ -52,134 +52,30 @@
     return { value: n };
   }
 
-  function getUnit(name) {
-    var el = form.querySelector('[name="' + name + 'Unit"]');
-    return el ? el.value : '';
+  function getSofa2Points(systemId) {
+    var select = root.querySelector('#fc-calc-sepsis-cdi-mortality-sofa2-' + systemId);
+    if (!select || select.value === '') return null;
+    var points = Number(select.value);
+    return Number.isInteger(points) ? points : null;
   }
 
-  function getGcs() {
-    var eye = form.querySelector('input[name="scdi-eye"]:checked');
-    var motor = form.querySelector('input[name="scdi-motor"]:checked');
-    var verbal = form.querySelector('input[name="scdi-verbal"]:checked');
-    if (!eye || !motor || !verbal) return null;
-    return Number(eye.value) + Number(motor.value) + Number(verbal.value);
-  }
-
-  function updateGcsLive() {
-    var gcs = getGcs();
-    if (gcsTotalEl) gcsTotalEl.textContent = gcs == null ? '— баллов' : gcs + ' баллов';
-  }
-
-  function pao2ToMmHg(v, unit) {
-    return unit === 'kpa' ? v * 7.50062 : v;
-  }
-  function fio2ToFraction(v, unit) {
-    return unit === 'percent' ? v / 100 : v;
-  }
-  function bilirubinToMgDl(v, unit) {
-    return unit === 'umol' ? v / 17.1 : v;
-  }
-  function creatinineToMgDl(v, unit) {
-    return unit === 'umol' ? v / 88.4 : v;
-  }
-  function scoreRespiration(ratio, ventilator) {
-    if (ratio > 400) return 0;
-    if (ratio > 300) return 1;
-    if (ratio > 200) return 2;
-    if (!ventilator) return 2;
-    if (ratio > 100) return 3;
-    return 4;
-  }
-  function scoreCoagulation(platelets) {
-    if (platelets >= 150) return 0;
-    if (platelets >= 100) return 1;
-    if (platelets >= 50) return 2;
-    if (platelets >= 20) return 3;
-    return 4;
-  }
-  function scoreLiver(bili) {
-    if (bili < 1.2) return 0;
-    if (bili < 2.0) return 1;
-    if (bili < 6.0) return 2;
-    if (bili < 12.0) return 3;
-    return 4;
-  }
-  function scoreCns(gcs) {
-    if (gcs >= 15) return 0;
-    if (gcs >= 13) return 1;
-    if (gcs >= 10) return 2;
-    if (gcs >= 6) return 3;
-    return 4;
-  }
-  function scoreRenalFromCreatinine(cr) {
-    if (cr < 1.2) return 0;
-    if (cr < 2.0) return 1;
-    if (cr < 3.5) return 2;
-    if (cr < 5.0) return 3;
-    return 4;
-  }
-  function scoreRenalFromUop(uop) {
-    if (uop >= 500) return 0;
-    if (uop >= 200) return 3;
-    return 4;
-  }
-
-  function computeSofaTotal() {
-    var pao2 = parseNumber(root.querySelector('#fc-calc-sepsis-cdi-mortality-pao2').value);
-    var fio2 = parseNumber(root.querySelector('#fc-calc-sepsis-cdi-mortality-fio2').value);
-    var platelets = parseNumber(root.querySelector('#fc-calc-sepsis-cdi-mortality-platelets').value);
-    var bilirubin = parseNumber(root.querySelector('#fc-calc-sepsis-cdi-mortality-bilirubin').value);
-    var gcs = getGcs();
-    var crInput = root.querySelector('#fc-calc-sepsis-cdi-mortality-creatinine');
-    var uopInput = root.querySelector('#fc-calc-sepsis-cdi-mortality-urine');
-    var hasCr = crInput && String(crInput.value).trim() !== '';
-    var hasUop = uopInput && String(uopInput.value).trim() !== '';
-    var creatinine = hasCr ? parseNumber(crInput.value) : null;
-    var urineOutput = hasUop ? parseNumber(uopInput.value) : null;
-    var ventEl = form.querySelector('input[name="scdi-ventilation"]:checked');
-    var cvEl = form.querySelector('input[name="scdi-cardiovascular"]:checked');
-
-    if (
-      pao2 == null ||
-      fio2 == null ||
-      platelets == null ||
-      bilirubin == null ||
-      gcs == null ||
-      !cvEl ||
-      (!hasCr && !hasUop)
-    ) {
-      return { status: 'INVALID' };
+  function computeSofa2Total() {
+    var total = 0;
+    for (var i = 0; i < SOFA2_SYSTEMS.length; i++) {
+      var points = getSofa2Points(SOFA2_SYSTEMS[i]);
+      if (points == null) return { status: 'INVALID' };
+      total += points;
     }
-
-    var ratio = pao2ToMmHg(pao2, getUnit('pao2')) / fio2ToFraction(fio2, getUnit('fio2'));
-    var vent = ventEl ? ventEl.value === '1' : false;
-    var biliMg = bilirubinToMgDl(bilirubin, getUnit('bilirubin'));
-    var crMg = hasCr ? creatinineToMgDl(creatinine, getUnit('creatinine')) : null;
-    var renal = 0;
-    if (hasCr && hasUop) {
-      renal = Math.max(scoreRenalFromCreatinine(crMg), scoreRenalFromUop(urineOutput));
-    } else if (hasCr) {
-      renal = scoreRenalFromCreatinine(crMg);
-    } else {
-      renal = scoreRenalFromUop(urineOutput);
-    }
-
-    var total =
-      scoreRespiration(ratio, vent) +
-      scoreCoagulation(platelets) +
-      scoreLiver(biliMg) +
-      Number(cvEl.value) +
-      scoreCns(gcs) +
-      renal;
-
-    return { status: 'OK', total: total, gcs: gcs };
+    return { status: 'OK', total: total };
   }
 
   function updateSofaLive() {
     if (sofaMode !== 'calc' || !sofaLiveEl) return;
-    var out = computeSofaTotal();
+    var out = computeSofa2Total();
     sofaLiveEl.textContent =
-      out.status === 'OK' ? 'SOFA сейчас: ' + out.total + ' баллов' : 'SOFA: заполните все компоненты';
+      out.status === 'OK'
+        ? 'SOFA сейчас: ' + out.total + ' баллов'
+        : 'SOFA: заполните все системы';
   }
 
   function setSofaMode(mode) {
@@ -193,7 +89,6 @@
     if (calcPanel) calcPanel.hidden = mode !== 'calc';
     clearErrors();
     clearResult();
-    updateGcsLive();
     updateSofaLive();
   }
 
@@ -202,9 +97,9 @@
     var err = {};
 
     if (sofaMode === 'calc') {
-      var sofaOut = computeSofaTotal();
+      var sofaOut = computeSofa2Total();
       if (sofaOut.status !== 'OK') {
-        err.sofaCalc = 'Заполните все компоненты шкалы SOFA (креатинин и/или диурез обязательны)';
+        err.sofaCalc = 'Заполните все компоненты шкалы SOFA';
       } else {
         sofaValue = sofaOut.total;
       }
@@ -238,8 +133,8 @@
     var needTcda = p >= THRESHOLDS.pCutoff;
     var category = needTcda ? 'high' : 'low';
     var interpretation = needTcda
-      ? 'Группа повышенной расчетной вероятности летального исхода (P ≥ 0,354). Для уточнения прогноза укажите концентрацию TcdA в сыворотке крови.'
-      : 'Группа более низкой расчетной вероятности летального исхода (P < 0,354). Наблюдение и лечение продолжают в соответствии с клиническим состоянием пациента и действующими клиническими протоколами.';
+      ? 'P ≥ 0,354. Оценивают эффективность лечения сепсиса и ИКД, адекватность антибактериальной терапии, эффективность контроля источника инфекции и возможные причины прогрессирования органной дисфункции. По результатам определяют необходимость коррекции лечения. Для уточнения прогноза укажите концентрацию TcdA в сыворотке крови.'
+      : 'P < 0,354. Продолжают лечение сепсиса и ИКД по действующим клиническим протоколам. Ко 2-му этапу метода не переходят.';
 
     return {
       status: 'OK',
@@ -261,15 +156,22 @@
     if (value === 'lt764') {
       return {
         category: 'high',
-        title: 'Группа повышенной расчетной вероятности летального исхода.',
-        body: 'Усиленное динамическое наблюдение с повторной оценкой SOFA и контролем эффективности проводимой терапии.'
+        title: 'Дополнительный неблагоприятный прогностический признак не выявлен.',
+        body: 'Продолжают мероприятия, предусмотренные при P ≥ 0,354.'
       };
     }
     if (value === 'ge764') {
       return {
         category: 'critical',
         title: 'Дополнительный неблагоприятный прогностический признак.',
-        body: 'Проводят внеплановую оценку тяжести состояния, исключают осложненное течение ИКД, оценивают эффективность антибактериальной терапии, необходимость ее коррекции и проведения дополнительных диагностических и лечебных мероприятий.'
+        body: 'В день получения результата дополнительно:',
+        steps: [
+          'Оценивают органную дисфункцию по SOFA в динамике (клинический протокол 1).',
+          'Оценивают признаки осложнений ИКД (кишечная непроходимость, токсический мегаколон, перфорация); по показаниям привлекают врача-хирурга (клинический протокол 2).',
+          'Внепланово оценивают эффективность этиотропной терапии ИКД и необходимость её коррекции (клинический протокол 2 и методические рекомендации).',
+          'Повторно оценивают антибактериальную терапию сепсиса, выявляют препараты, способствующие развитию ИКД, и возможность оптимизации лечения (методические рекомендации).',
+          'Определяют необходимость внеплановой консультации врача-инфекциониста и (или) врача-клинического фармаколога (инструкция).'
+        ]
       };
     }
     return null;
@@ -284,11 +186,23 @@
     title.className = 'fc-calc__scdi-tcda-title fc-calc__result-number--' + info.category;
     title.textContent = info.title;
     tcdaDescEl.appendChild(title);
-    tcdaDescEl.appendChild(document.createElement('br'));
-    var body = document.createElement('span');
-    body.className = 'fc-calc__scdi-tcda-body';
-    body.textContent = info.body;
-    tcdaDescEl.appendChild(body);
+    if (info.body) {
+      tcdaDescEl.appendChild(document.createElement('br'));
+      var body = document.createElement('span');
+      body.className = 'fc-calc__scdi-tcda-body';
+      body.textContent = info.body;
+      tcdaDescEl.appendChild(body);
+    }
+    if (info.steps && info.steps.length) {
+      var list = document.createElement('ol');
+      list.className = 'fc-calc__scdi-tcda-steps';
+      for (var i = 0; i < info.steps.length; i++) {
+        var item = document.createElement('li');
+        item.textContent = info.steps[i];
+        list.appendChild(item);
+      }
+      tcdaDescEl.appendChild(list);
+    }
   }
 
   function resetTcdaUi() {
@@ -334,7 +248,10 @@
     numberEl.textContent = '—';
     numberEl.className = 'fc-calc__result-number';
     descEl.textContent = '';
-    if (metaEl) metaEl.textContent = '';
+    if (metaEl) {
+      metaEl.hidden = true;
+      metaEl.textContent = '';
+    }
     if (binariesEl) {
       binariesEl.hidden = true;
       binariesEl.textContent = '';
@@ -345,23 +262,16 @@
   function showResult(out) {
     lastPrimary = out;
     resultBox.classList.remove('fc-calc__result--empty');
-    numberEl.textContent = String(out.pPercent).replace('.', ',') + ' %';
+    numberEl.textContent = 'P = ' + String(out.p).replace('.', ',');
     numberEl.className = 'fc-calc__result-number fc-calc__result-number--' + out.category;
     descEl.textContent = out.interpretation;
     if (metaEl) {
-      metaEl.textContent =
-        'SOFA = ' +
-        out.sofa +
-        (out.sofaMode === 'calc' ? ' (расчёт по шкале)' : '') +
-        '; P = ' +
-        String(out.p).replace('.', ',') +
-        '; Z = ' +
-        String(out.z).replace('.', ',');
+      metaEl.hidden = true;
+      metaEl.textContent = '';
     }
     if (binariesEl) {
-      binariesEl.hidden = false;
-      binariesEl.textContent =
-        'A (SOFA) = ' + out.a + '; B (стул) = ' + out.b + '; C (IL-6) = ' + out.c;
+      binariesEl.hidden = true;
+      binariesEl.textContent = '';
     }
     if (out.sofaMode === 'calc' && fields.sofa) {
       fields.sofa.value = String(out.sofa);
@@ -395,13 +305,11 @@
   form.addEventListener('input', function () {
     clearErrors();
     clearResult();
-    updateGcsLive();
     updateSofaLive();
   });
   form.addEventListener('change', function () {
     clearErrors();
     clearResult();
-    updateGcsLive();
     updateSofaLive();
   });
 

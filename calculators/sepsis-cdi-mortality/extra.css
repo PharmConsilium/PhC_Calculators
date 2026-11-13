@@ -1,4 +1,38 @@
 /* sepsis-cdi-mortality */
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__notes-body ol,
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__notes-body ul {
+  margin: 8px 0 0;
+  margin-left: 0;
+  padding-left: 1.25rem;
+  text-align: left;
+  list-style-position: outside;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__notes-body li {
+  margin: 0 0 8px;
+  padding-left: 0.2rem;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__notes-body li:last-child {
+  margin-bottom: 0;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__scdi-head {
+  margin-bottom: 1rem;
+  text-align: left;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__scdi-title {
+  font-family: var(--fc-font-sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.4;
+  margin: 0;
+  color: var(--fc-text);
+}
+
 .fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__scdi-binaries {
   margin: 8px 0 0;
   padding: 0;
@@ -24,12 +58,14 @@
 .fc-calc[data-calculator="sepsis-cdi-mortality"] #fc-calc-sepsis-cdi-mortality-tcda-desc {
   color: #1a1a1a;
   opacity: 1;
+  text-align: left;
 }
 
 .fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__scdi-tcda-panel .fc-calc__result-desc {
   margin: 12px 0 0;
   color: #1a1a1a;
   opacity: 1;
+  text-align: left;
 }
 
 .fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__scdi-tcda-title {
@@ -43,6 +79,20 @@
   margin-top: 6px;
   color: #1a1a1a;
   opacity: 1;
+  text-align: left;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__scdi-tcda-steps {
+  margin: 8px 0 0;
+  padding-left: 1.35rem;
+  color: #1a1a1a;
+  opacity: 1;
+  text-align: left;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__scdi-tcda-steps li {
+  margin: 0 0 6px;
+  line-height: 1.4;
 }
 
 .fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__result-number--low {
@@ -103,6 +153,32 @@
   font-weight: 600;
   font-size: 15px;
   color: var(--fc-blue);
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__sofa2-select {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 36px 10px 12px;
+  border: 1px solid var(--fc-border);
+  border-radius: var(--fc-radius);
+  background-color: var(--fc-bg-surface);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%2310384f' d='M1.4 1.2 6 5.8l4.6-4.6 1.4 1.4L6 8.6.0 2.6z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 12px 8px;
+  appearance: none;
+  -webkit-appearance: none;
+  font-family: var(--fc-font-sans);
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--fc-text);
+  cursor: pointer;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__sofa2-select:focus {
+  outline: none;
+  border-color: var(--fc-blue);
+  box-shadow: 0 0 0 3px rgba(0, 94, 236, 0.15);
 }
 
 .fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__sofa-fields {

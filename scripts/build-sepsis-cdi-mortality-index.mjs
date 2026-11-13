@@ -2,6 +2,8 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { SOFA2_SYSTEMS } from '../calculators/sofa/calc.js';
+
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const slug = 'sepsis-cdi-mortality';
 const id = (name) => `fc-calc-${slug}-${name}`;
@@ -12,147 +14,43 @@ const [css, extra, widget] = await Promise.all([
   readFile(join(root, 'calculators', slug, 'widget.js'), 'utf8'),
 ]);
 
-const sofaCalcPanel = `
-              <div class="fc-calc__scdi-sofa-mode-panel" id="${id('sofa-calc')}" hidden>
-                <p class="fc-calc__scdi-sofa-live" id="${id('sofa-live')}">SOFA: заполните все компоненты</p>
+function renderSofa2CalcPanel() {
+  const fields = SOFA2_SYSTEMS.map((system) => {
+    const options = system.options
+      .map(
+        (opt) =>
+          `                      <option value="${opt.points}">${opt.points} — ${opt.label}</option>`
+      )
+      .join('\n');
+
+    return `                  <div class="fc-calc__field">
+                    <label for="${id(`sofa2-${system.id}`)}">${system.label}</label>
+                    <select
+                      class="fc-calc__sofa2-select"
+                      id="${id(`sofa2-${system.id}`)}"
+                      name="sofa2-${system.id}"
+                      required
+                    >
+                      <option value="" selected disabled>Выберите значение</option>
+${options}
+                    </select>
+                  </div>`;
+  }).join('\n');
+
+  return `              <div class="fc-calc__scdi-sofa-mode-panel" id="${id('sofa-calc')}" hidden>
+                <p class="fc-calc__scdi-sofa-live" id="${id('sofa-live')}">SOFA: заполните все системы</p>
                 <div class="fc-calc__sofa-fields">
-                  <div class="fc-calc__field">
-                    <label for="${id('pao2')}">PaO₂</label>
-                    <div class="fc-calc__field-row fc-calc__sofa-input-row">
-                      <input type="number" id="${id('pao2')}" name="pao2" inputmode="decimal" min="20" max="700" step="any" />
-                      <select class="fc-calc__sofa-unit" name="pao2Unit" aria-label="Единицы PaO₂">
-                        <option value="mmhg" selected>мм рт. ст.</option>
-                        <option value="kpa">кПа</option>
-                      </select>
-                    </div>
-                  </div>
-                  <div class="fc-calc__field">
-                    <label for="${id('fio2')}">FiO₂</label>
-                    <div class="fc-calc__field-row fc-calc__sofa-input-row">
-                      <input type="number" id="${id('fio2')}" name="fio2" inputmode="decimal" min="21" max="100" step="any" />
-                      <select class="fc-calc__sofa-unit" name="fio2Unit" aria-label="Единицы FiO₂">
-                        <option value="percent" selected>% O₂</option>
-                      </select>
-                    </div>
-                  </div>
-                  <div class="fc-calc__field">
-                    <span class="fc-calc__field-label">Вспомогательная ИВЛ</span>
-                    <div class="fc-calc__sofa-segment" role="radiogroup" aria-label="ИВЛ">
-                      <label class="fc-calc__sofa-segment-option">
-                        <input type="radio" name="scdi-ventilation" value="1" />
-                        <span>Да</span>
-                      </label>
-                      <label class="fc-calc__sofa-segment-option">
-                        <input type="radio" name="scdi-ventilation" value="0" checked />
-                        <span>Нет</span>
-                      </label>
-                    </div>
-                  </div>
-                  <div class="fc-calc__field">
-                    <label for="${id('platelets')}">Тромбоциты</label>
-                    <div class="fc-calc__field-row fc-calc__sofa-input-row">
-                      <input type="number" id="${id('platelets')}" name="platelets" inputmode="decimal" min="1" max="2000" step="any" />
-                      <span class="fc-calc__sofa-unit fc-calc__sofa-unit--fixed">×10³/мкл</span>
-                    </div>
-                  </div>
-                  <div class="fc-calc__field">
-                    <label for="${id('bilirubin')}">Общий билирубин</label>
-                    <div class="fc-calc__field-row fc-calc__sofa-input-row">
-                      <input type="number" id="${id('bilirubin')}" name="bilirubin" inputmode="decimal" min="0.1" max="100" step="any" />
-                      <select class="fc-calc__sofa-unit" name="bilirubinUnit" aria-label="Единицы билирубина">
-                        <option value="mgdl" selected>мг/дл</option>
-                        <option value="umol">мкмоль/л</option>
-                      </select>
-                    </div>
-                  </div>
-                  <div class="fc-calc__field">
-                    <span class="fc-calc__field-label">Артериальное давление / вазопрессоры</span>
-                    <div class="fc-calc__sofa-radio-group" role="radiogroup" aria-label="Сердечно-сосудистая система">
-                      <label class="fc-calc__sofa-radio-option">
-                        <input type="radio" name="scdi-cardiovascular" value="0" checked />
-                        <span class="fc-calc__sofa-radio-text">Гипотензия отсутствует (0)</span>
-                      </label>
-                      <label class="fc-calc__sofa-radio-option">
-                        <input type="radio" name="scdi-cardiovascular" value="1" />
-                        <span class="fc-calc__sofa-radio-text">Среднее АД &lt; 70 мм рт. ст. (1)</span>
-                      </label>
-                      <label class="fc-calc__sofa-radio-option">
-                        <input type="radio" name="scdi-cardiovascular" value="2" />
-                        <span class="fc-calc__sofa-radio-text">Дофамин ≤ 5 мкг/кг/мин или любая доза добутамина (2)</span>
-                      </label>
-                      <label class="fc-calc__sofa-radio-option">
-                        <input type="radio" name="scdi-cardiovascular" value="3" />
-                        <span class="fc-calc__sofa-radio-text">Дофамин &gt; 5 / адреналин или норадреналин ≤ 0,1 мкг/кг/мин (3)</span>
-                      </label>
-                      <label class="fc-calc__sofa-radio-option">
-                        <input type="radio" name="scdi-cardiovascular" value="4" />
-                        <span class="fc-calc__sofa-radio-text">Дофамин &gt; 15 / адреналин или норадреналин &gt; 0,1 мкг/кг/мин (4)</span>
-                      </label>
-                    </div>
-                  </div>
-                  <div class="fc-calc__sofa-gcs-block">
-                    <div class="fc-calc__sofa-gcs-head">
-                      <span class="fc-calc__field-label">Шкала комы Глазго (GCS)</span>
-                      <p class="fc-calc__sofa-gcs-total" id="${id('gcs-total')}" aria-live="polite">— баллов</p>
-                    </div>
-                    <div class="fc-calc__gcs-groups">
-                      <fieldset class="fc-calc__gcs-group">
-                        <legend class="fc-calc__gcs-legend">Открытие глаз</legend>
-                        <div class="fc-calc__gcs-options" role="radiogroup">
-                          <label class="fc-calc__gcs-option"><input type="radio" name="scdi-eye" value="4" /><span class="fc-calc__gcs-option-text">Спонтанное</span></label>
-                          <label class="fc-calc__gcs-option"><input type="radio" name="scdi-eye" value="3" /><span class="fc-calc__gcs-option-text">По устной команде</span></label>
-                          <label class="fc-calc__gcs-option"><input type="radio" name="scdi-eye" value="2" /><span class="fc-calc__gcs-option-text">От боли</span></label>
-                          <label class="fc-calc__gcs-option"><input type="radio" name="scdi-eye" value="1" /><span class="fc-calc__gcs-option-text">Нет</span></label>
-                        </div>
-                      </fieldset>
-                      <fieldset class="fc-calc__gcs-group">
-                        <legend class="fc-calc__gcs-legend">Лучшая двигательная реакция</legend>
-                        <div class="fc-calc__gcs-options" role="radiogroup">
-                          <label class="fc-calc__gcs-option"><input type="radio" name="scdi-motor" value="6" /><span class="fc-calc__gcs-option-text">Выполняет устные команды</span></label>
-                          <label class="fc-calc__gcs-option"><input type="radio" name="scdi-motor" value="5" /><span class="fc-calc__gcs-option-text">Локализует болезненные раздражители</span></label>
-                          <label class="fc-calc__gcs-option"><input type="radio" name="scdi-motor" value="4" /><span class="fc-calc__gcs-option-text">Отмена сгибания от болезненных раздражителей</span></label>
-                          <label class="fc-calc__gcs-option"><input type="radio" name="scdi-motor" value="3" /><span class="fc-calc__gcs-option-text">Декортикационная реакция</span></label>
-                          <label class="fc-calc__gcs-option"><input type="radio" name="scdi-motor" value="2" /><span class="fc-calc__gcs-option-text">Децеребрационная реакция</span></label>
-                          <label class="fc-calc__gcs-option"><input type="radio" name="scdi-motor" value="1" /><span class="fc-calc__gcs-option-text">Нет</span></label>
-                        </div>
-                      </fieldset>
-                      <fieldset class="fc-calc__gcs-group">
-                        <legend class="fc-calc__gcs-legend">Лучшая вербальная реакция</legend>
-                        <div class="fc-calc__gcs-options" role="radiogroup">
-                          <label class="fc-calc__gcs-option"><input type="radio" name="scdi-verbal" value="5" /><span class="fc-calc__gcs-option-text">Ориентированный разговор</span></label>
-                          <label class="fc-calc__gcs-option"><input type="radio" name="scdi-verbal" value="4" /><span class="fc-calc__gcs-option-text">Дезориентированный разговор</span></label>
-                          <label class="fc-calc__gcs-option"><input type="radio" name="scdi-verbal" value="3" /><span class="fc-calc__gcs-option-text">Неуместные слова</span></label>
-                          <label class="fc-calc__gcs-option"><input type="radio" name="scdi-verbal" value="2" /><span class="fc-calc__gcs-option-text">Непонятные звуки</span></label>
-                          <label class="fc-calc__gcs-option"><input type="radio" name="scdi-verbal" value="1" /><span class="fc-calc__gcs-option-text">Нет</span></label>
-                        </div>
-                      </fieldset>
-                    </div>
-                  </div>
-                  <div class="fc-calc__field">
-                    <label for="${id('creatinine')}">Креатинин</label>
-                    <div class="fc-calc__field-row fc-calc__sofa-input-row">
-                      <input type="number" id="${id('creatinine')}" name="creatinine" inputmode="decimal" min="0.1" max="30" step="any" />
-                      <select class="fc-calc__sofa-unit" name="creatinineUnit" aria-label="Единицы креатинина">
-                        <option value="mgdl" selected>мг/дл</option>
-                        <option value="umol">мкмоль/л</option>
-                      </select>
-                    </div>
-                  </div>
-                  <div class="fc-calc__field">
-                    <label for="${id('urine')}">Суточный диурез</label>
-                    <div class="fc-calc__field-row fc-calc__sofa-input-row">
-                      <input type="number" id="${id('urine')}" name="urine" inputmode="decimal" min="0" max="10000" step="any" />
-                      <span class="fc-calc__sofa-unit fc-calc__sofa-unit--fixed">мл/сут</span>
-                    </div>
-                  </div>
-                  <p class="fc-calc__hint" style="margin:0;text-align:left;font-size:13px">Укажите креатинин и/или суточный диурез — для почечного компонента берётся худшее значение.</p>
+${fields}
                   <span class="fc-calc__error" id="${id('sofa-calc-error')}" role="alert"></span>
                 </div>
               </div>`;
+}
+
+const sofaCalcPanel = renderSofa2CalcPanel();
 
 const html = `<!--
   Публикация: скопировать ВЕСЬ файл в админку FarmConsilium → «HTML-код (виджет, калькулятор)».
-  Название: Метод прогнозирования летального исхода у пациентов с сепсисом и инфекцией, вызванной Clostridioides difficile
+  Название: Метод медицинской профилактики неблагоприятного исхода у пациентов с сепсисом и инфекцией, вызванной Clostridioides difficile
 -->
 <div class="fc-calc" data-calculator="${slug}">
   <style>
@@ -162,6 +60,10 @@ ${extra.trim()}
 
   <div class="fc-calc__card">
     <div class="fc-calc__layout">
+      <header class="fc-calc__head fc-calc__scdi-head">
+        <h2 class="fc-calc__title fc-calc__scdi-title">Метод медицинской профилактики неблагоприятного исхода у пациентов с сепсисом и инфекцией, вызванной Clostridioides difficile</h2>
+      </header>
+
       <div class="fc-calc__body">
         <form class="fc-calc__form" id="${id('form')}" novalidate>
           <div class="fc-calc__panel-section">
@@ -257,27 +159,77 @@ ${sofaCalcPanel}
       <div class="fc-calc__notes-body">
         <p><strong>Учреждения-разработчики:</strong> учреждение образования «Гродненский государственный медицинский университет», учреждение здравоохранения «Гродненская университетская клиника»</p>
         <p><strong>Авторы:</strong> Лемеш А.В., д.м.н., профессор Якубцевич Р.Э.</p>
+
         <p><strong>Описание технологии использования метода</strong></p>
-        <p>Метод применяют у пациентов с установленным диагнозом сепсиса при появлении клинических признаков ИКД. Для подтверждения ИКД проводят лабораторное исследование кала в соответствии с действующими клиническими протоколами Министерства здравоохранения Республики Беларусь.</p>
-        <p>В первые сутки появления клинических проявлений ИКД у пациентов с сепсисом оценивают выраженность органной дисфункции по шкале SOFA, регистрируют количество эпизодов жидкого стула за 24 часа и определяют концентрацию интерлейкина-6 (IL-6) в сыворотке крови. При заборе крови для определения IL-6 дополнительно получают образец сыворотки крови для возможного последующего исследования концентрации токсина A Clostridioides difficile (TcdA). Лабораторные исследования проводят в соответствии с инструкциями к применяемым тест-системам.</p>
-        <p>Измерение оптической плотности и расчет концентрации выполняют в соответствии с инструкцией производителя используемого набора реагентов.</p>
-        <p>По полученным значениям SOFA, частоты жидкого стула и IL-6 рассчитывают степень индивидуальной вероятности летального исхода. Каждому показателю присваивают бинарное значение:</p>
+        <p>Метод выполняют в два этапа (алгоритм 1).</p>
+        <p><strong>1-й этап. Первичная оценка риска госпитального летального исхода.</strong></p>
+        <p>На первом этапе у пациента с сепсисом и подтвержденной ИКД проводят первичную оценку риска госпитального летального исхода на основании клинических и лабораторных показателей, полученных в первые сутки появления клинических проявлений ИКД. Оценивают выраженность органной дисфункции по шкале SOFA в соответствии с клиническим протоколом «Оказание медицинской помощи пациентам в критических для жизни состояниях», утвержденным постановлением Министерства здравоохранения Республики Беларусь от 23.08.2021 № 99, регистрируют число эпизодов жидкого стула за 24 часа и определяют концентрацию ИЛ-6 в сыворотке крови.</p>
+        <p>Каждому показателю присваивают бинарное значение:</p>
         <ul>
           <li>A = 1 при SOFA ≥ 4 баллов; A = 0 при SOFA &lt; 4 баллов.</li>
           <li>B = 1 при частоте жидкого стула ≥ 6 раз за 24 часа; B = 0 при частоте жидкого стула &lt; 6 раз за 24 часа.</li>
-          <li>C = 1 при IL-6 ≥ 43,03 пг/мл; C = 0 при IL-6 &lt; 43,03 пг/мл.</li>
+          <li>C = 1 при ИЛ-6 ≥ 43,03 пг/мл; C = 0 при ИЛ-6 &lt; 43,03 пг/мл.</li>
         </ul>
         <p>Полученные значения A, B и C подставляют в уравнение бинарной логистической регрессии:</p>
         <p>Z = −2,8003 + 0,3453 × A + 1,8543 × B + 2,5889 × C</p>
-        <p>Индивидуальную расчетную вероятность летального исхода (P) определяют по формуле:</p>
+        <p>Индивидуальную расчетную вероятность летального исхода (P) вычисляют по формуле:</p>
         <p>P = e<sup>Z</sup> / (1 + e<sup>Z</sup>)</p>
-        <p>где e — основание натурального логарифма, равное 2,72; Z — значение, полученное по уравнению регрессии. Значение P представляют в долях единицы.</p>
-        <p>При P &lt; 0,354 пациента относят к группе более низкой расчетной вероятности летального исхода. Управленческое решение: наблюдение и лечение продолжают в соответствии с клиническим состоянием пациента и действующими клиническими протоколами.</p>
-        <p>При P ≥ 0,354 пациента относят к группе повышенной расчетной вероятности летального исхода.</p>
-        <p>Для уточнения прогноза проводят дополнительное количественное определение TcdA в сыворотке крови.</p>
-        <p>При TcdA &lt; 764,18 пг/мл пациента относят к группе повышенной расчетной вероятности летального исхода. Проводят усиленное динамическое наблюдение с повторной оценкой SOFA и контролем эффективности проводимой терапии.</p>
-        <p>При TcdA ≥ 764,18 пг/мл выявляют дополнительный неблагоприятный прогностический признак. Проводят внеплановую оценку тяжести состояния, исключают осложненное течение ИКД, оценивают эффективность антибактериальной терапии, необходимость ее коррекции и проведения дополнительных диагностических и лечебных мероприятий.</p>
-        <p>При использовании другой аналитической системы для определения IL-6 или TcdA пороговые значения, приведенные в настоящей инструкции, могут применяться после подтверждения сопоставимости результатов.</p>
+        <p>где e — основание натурального логарифма (приблизительно 2,72); Z — значение, полученное по уравнению регрессии. Значение P выражают в долях единицы.</p>
+        <p>При P &lt; 0,354 пациента относят к группе низкого риска летального исхода. При P ≥ 0,354 пациента относят к группе повышенной расчетной вероятности летального исхода и переходят ко второму этапу.</p>
+        <p><strong>2-й этап. Дополнительная оценка риска неблагоприятного исхода.</strong></p>
+        <p>При P ≥ 0,354 проводят взятие венозной крови для получения образца сыворотки и количественного определения TcdA методом иммуноферментного анализа в соответствии с инструкцией к применяемой тест-системе.</p>
+        <p>При TcdA &lt; 764,18 пг/мл дополнительный неблагоприятный прогностический признак не выявляют.</p>
+        <p>При TcdA ≥ 764,18 пг/мл выявляют дополнительный неблагоприятный прогностический признак, связанный с повышенной вероятностью летального исхода.</p>
+        <p>Результат определения TcdA не изменяет расчетное значение P и группу риска, установленную на первом этапе.</p>
+
+        <p><strong>Принятие управленческого решения</strong></p>
+        <p>При P &lt; 0,354 лечение сепсиса и ИКД продолжают в соответствии с действующими клиническими протоколами. Контроль клинического состояния, органной дисфункции и эффективности лечения проводят с учетом состояния пациента.</p>
+        <p>При P ≥ 0,354 оценивают эффективность лечения сепсиса и ИКД. Проверяют соответствие антибактериальной терапии сепсиса клиническому состоянию пациента и результатам микробиологических исследований, эффективность контроля источника инфекции и возможные причины прогрессирования органной дисфункции. По результатам оценки определяют необходимость коррекции лечения в соответствии с действующими клиническими протоколами.</p>
+        <p>При P ≥ 0,354 и TcdA &lt; 764,18 пг/мл дополнительный неблагоприятный прогностический признак не выявляют. Проводят мероприятия, предусмотренные для пациентов с P ≥ 0,354, без дополнительных мероприятий, обусловленных повышенной концентрацией TcdA.</p>
+        <p>При P ≥ 0,354 и TcdA ≥ 764,18 пг/мл в день получения результата дополнительно проводят оценку состояния пациента, включающую:</p>
+        <ol>
+          <li>Оценку выраженности органной дисфункции по шкале SOFA проводят в соответствии с Клиническим протоколом «Оказание медицинской помощи пациентам в критических для жизни состояниях», утвержденным постановлением Министерства здравоохранения Республики Беларусь от 23 августа 2021 г. № 99.</li>
+          <li>Проводят внеплановую оценку признаков осложненного течения ИКД, включая кишечную непроходимость, токсический мегаколон и перфорацию кишечника, с определением необходимости консультации врача-хирурга в соответствии с Клиническим протоколом «Диагностика и лечение пациентов (взрослое население) с инфекционными и паразитарными заболеваниями», утвержденным постановлением Министерства здравоохранения Республики Беларусь от 13 декабря 2018 г. № 94.</li>
+          <li>В день получения результата TcdA проводят внеплановую повторную оценку эффективности этиотропной терапии ИКД и ее соответствия тяжести заболевания с определением необходимости коррекции лечения в соответствии с Клиническим протоколом «Диагностика и лечение пациентов (взрослое население) с инфекционными и паразитарными заболеваниями», утвержденным постановлением Министерства здравоохранения Республики Беларусь от 13 декабря 2018 г. № 94, и методическими рекомендациями по снижению резистентности микроорганизмов к антимикробным лекарственным препаратам, утвержденными приказом Министерства здравоохранения Республики Беларусь от 6 мая 2026 г. № 522.</li>
+          <li>Выявляют антибактериальные препараты, способствующие развитию ИКД. Оценивают возможность оптимизации схемы лечения с учетом результатов микробиологических исследований и необходимости продолжения антибактериальной терапии сепсиса в соответствии с методическими рекомендациями по снижению резистентности микроорганизмов к антимикробным лекарственным препаратам, утвержденными приказом Министерства здравоохранения Республики Беларусь от 6 мая 2026 г. № 522.</li>
+          <li>Определяют необходимость внеплановой консультации врача-инфекциониста и (или) врача-клинического фармаколога для оценки и оптимизации антибактериальной терапии в соответствии с Инструкцией о порядке проведения врачебных консультаций (консилиумов), утвержденной постановлением Министерства здравоохранения Республики Беларусь от 20 декабря 2008 г. № 224.</li>
+        </ol>
+        <p><strong>Алгоритм применения метода медицинской профилактики неблагоприятного исхода у пациентов с сепсисом и ИКД</strong></p>
+        <p>Взрослый пациент с сепсисом и подтвержденной ИКД.</p>
+        <p><strong>1-й этап. Первичная оценка риска госпитального летального исхода</strong></p>
+        <p>Оценка SOFA, число эпизодов жидкого стула за 24 часа, концентрация ИЛ-6 в сыворотке крови.</p>
+        <p>Расчёт индивидуальной вероятности госпитального летального исхода P.</p>
+        <p><strong>P &lt; 0,354:</strong> продолжают лечение сепсиса и ИКД по действующим клиническим протоколам. Ко 2-му этапу метода не переходят.</p>
+        <p><strong>P ≥ 0,354:</strong> оценивают эффективность лечения сепсиса и ИКД, адекватность антибактериальной терапии, эффективность контроля источника инфекции и возможные причины прогрессирования органной дисфункции. По результатам определяют необходимость коррекции лечения.</p>
+        <p><strong>2-й этап. Дополнительная оценка риска неблагоприятного исхода</strong></p>
+        <p>Количественное определение TcdA методом ИФА.</p>
+        <p><strong>TcdA &lt; 764,18 пг/мл:</strong> дополнительный неблагоприятный прогностический признак не выявлен. Продолжают мероприятия, предусмотренные при P ≥ 0,354.</p>
+        <p><strong>TcdA ≥ 764,18 пг/мл:</strong> в день получения результата дополнительно:</p>
+        <ol>
+          <li>Оценивают органную дисфункцию по SOFA в динамике (клинический протокол 1).</li>
+          <li>Оценивают признаки осложнений ИКД (кишечная непроходимость, токсический мегаколон, перфорация); по показаниям привлекают врача-хирурга (клинический протокол 2).</li>
+          <li>Внепланово оценивают эффективность этиотропной терапии ИКД и необходимость её коррекции (клинический протокол 2 и методические рекомендации).</li>
+          <li>Повторно оценивают антибактериальную терапию сепсиса, выявляют препараты, способствующие развитию ИКД, и возможность оптимизации лечения (методические рекомендации).</li>
+          <li>Определяют необходимость внеплановой консультации врача-инфекциониста и (или) врача-клинического фармаколога (инструкция).</li>
+        </ol>
+
+        <p><strong>Сокращения</strong></p>
+        <ul>
+          <li>TcdA — токсин A Clostridioides difficile</li>
+          <li>ИКД — инфекция, вызванная Clostridioides difficile</li>
+          <li>SOFA (Sequential Organ Failure Assessment) — шкала оценки органной дисфункции</li>
+          <li>ИЛ-6 — интерлейкин-6</li>
+          <li>P — расчетная вероятность госпитального летального исхода</li>
+          <li>ИФА — иммуноферментный анализ</li>
+        </ul>
+
+        <p><strong>Нормативные документы</strong></p>
+        <ol>
+          <li>Клинический протокол 1: постановление Министерства здравоохранения Республики Беларусь от 23 августа 2021 г. № 99, клинический протокол «Оказание медицинской помощи пациентам в критических для жизни состояниях».</li>
+          <li>Клинический протокол 2: постановление Министерства здравоохранения Республики Беларусь от 13 декабря 2018 г. № 94, клинический протокол «Диагностика и лечение пациентов (взрослое население) с инфекционными и паразитарными заболеваниями».</li>
+          <li>Методические рекомендации: приказ Министерства здравоохранения Республики Беларусь от 6 мая 2026 г. № 522 «Об утверждении методических рекомендаций по снижению резистентности микроорганизмов к антимикробным лекарственным препаратам».</li>
+          <li>Инструкция: постановление Министерства здравоохранения Республики Беларусь от 20 декабря 2008 г. № 224 «Об утверждении Инструкции о порядке проведения врачебных консультаций (консилиумов)».</li>
+        </ol>
       </div>
     </details>
   </div>
