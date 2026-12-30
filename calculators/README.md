@@ -105,7 +105,7 @@ node scripts/sync-calculator-readme.mjs
 - **`renal-function/`** — Калькулятор оценки функции почек: CKD-EPIcr 2021, CKD-EPIcr-cys 2021, eGFR(BSAadj), Cockcroft-Gault, KDIGO-матрица риска, BSA, BMI
 - **`score2/`** — SCORE2 / SCORE2-OP — оценка сердечно-сосудистого риска
 - **`score2-diabetes/`** — SCORE2-Diabetes — риск ССЗ при сахарном диабете 2 типа
-- **`sepsis-cdi-mortality/`** — Метод прогнозирования летального исхода у пациентов с сепсисом и инфекцией, вызванной Clostridioides difficile
+- **`sepsis-cdi-mortality/`** — Калькулятор оценки риска неблагоприятного исхода у пациентов с сепсисом и инфекцией, вызванной Clostridioides difficile
 - **`serum-osmolality/`** — Расчёт осмоляльности сыворотки
 - **`sodium-deficit/`** — Дефицит натрия при гипонатриемии
 - **`sodium-hyperglycemia/`** — Коррекция натрия при гипергликемии
@@ -115,6 +115,7 @@ node scripts/sync-calculator-readme.mjs
 - **`tyg-index/`** — Индекс TyG
 - **`urea-distribution-volume/`** — Расчёт объёма распределения мочевины
 - **`vitamin-d/`** — Витамин D, назначение по: уровню 25(OH)D и возрасту
+- **`vitamin-d-dose/`** — Витамин D: расчёт насыщающей дозы при дефиците и недостаточности у взрослых (РАЭ, van Groningen)
 - **`wells-pe/`** — Шкала Уэллса для оценки вероятности ТЭЛА
 - **`wells-scale/`** — Шкала Веллса
 - **`years-pe/`** — Алгоритм YEARS при подозрении на ТЭЛА
