@@ -50,7 +50,7 @@ const sofaCalcPanel = renderSofa2CalcPanel();
 
 const html = `<!--
   Публикация: скопировать ВЕСЬ файл в админку FarmConsilium → «HTML-код (виджет, калькулятор)».
-  Название: Метод медицинской профилактики неблагоприятного исхода у пациентов с сепсисом и инфекцией, вызванной Clostridioides difficile
+  Название: Калькулятор оценки риска неблагоприятного исхода у пациентов с сепсисом и инфекцией, вызванной Clostridioides difficile
 -->
 <div class="fc-calc" data-calculator="${slug}">
   <style>
@@ -61,7 +61,7 @@ ${extra.trim()}
   <div class="fc-calc__card">
     <div class="fc-calc__layout">
       <header class="fc-calc__head fc-calc__scdi-head">
-        <h2 class="fc-calc__title fc-calc__scdi-title">Метод медицинской профилактики неблагоприятного исхода у пациентов с сепсисом и инфекцией, вызванной Clostridioides difficile</h2>
+        <h2 class="fc-calc__title fc-calc__scdi-title">Калькулятор оценки риска неблагоприятного исхода у пациентов с сепсисом и инфекцией, вызванной Clostridioides difficile</h2>
       </header>
 
       <div class="fc-calc__body">
