@@ -1,0 +1,72 @@
+.fc-calc[data-calculator="phototherapy-neonatal"] .fc-calc__photo-grid {
+  display: grid;
+  gap: 14px;
+  align-items: stretch;
+}
+
+@media (min-width: 560px) {
+  .fc-calc[data-calculator="phototherapy-neonatal"] .fc-calc__photo-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.fc-calc[data-calculator="phototherapy-neonatal"] .fc-calc__photo-grid .fc-calc__field {
+  display: grid;
+  grid-template-rows: minmax(2.8em, auto) auto auto;
+  align-content: start;
+}
+
+.fc-calc[data-calculator="phototherapy-neonatal"] .fc-calc__photo-grid .fc-calc__field label {
+  display: flex;
+  align-items: flex-end;
+  line-height: 1.3;
+}
+
+.fc-calc[data-calculator="phototherapy-neonatal"] .fc-calc__photo-result-title {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.fc-calc[data-calculator="phototherapy-neonatal"] .fc-calc__photo-result-title--none {
+  color: #15803d;
+}
+
+.fc-calc[data-calculator="phototherapy-neonatal"] .fc-calc__photo-result-title--photo-risk,
+.fc-calc[data-calculator="phototherapy-neonatal"] .fc-calc__photo-result-title--photo {
+  color: #c2410c;
+}
+
+.fc-calc[data-calculator="phototherapy-neonatal"] .fc-calc__photo-result-title--opc-risk,
+.fc-calc[data-calculator="phototherapy-neonatal"] .fc-calc__photo-result-title--opc {
+  color: #b91c1c;
+}
+
+.fc-calc[data-calculator="phototherapy-neonatal"] .fc-calc__photo-result-number--none {
+  color: #15803d;
+}
+
+.fc-calc[data-calculator="phototherapy-neonatal"] .fc-calc__photo-result-number--photo-risk,
+.fc-calc[data-calculator="phototherapy-neonatal"] .fc-calc__photo-result-number--photo {
+  color: #c2410c;
+}
+
+.fc-calc[data-calculator="phototherapy-neonatal"] .fc-calc__photo-result-number--opc-risk,
+.fc-calc[data-calculator="phototherapy-neonatal"] .fc-calc__photo-result-number--opc {
+  color: #b91c1c;
+}
+
+.fc-calc[data-calculator="phototherapy-neonatal"] .fc-calc__photo-result-meta {
+  margin: 10px 0 0;
+  font-size: 0.92rem;
+  color: #475569;
+}
+
+.fc-calc[data-calculator="phototherapy-neonatal"] .fc-calc__notes-body table {
+  text-align: left;
+}
+
+.fc-calc[data-calculator="phototherapy-neonatal"] .fc-calc__notes-body ul {
+  text-align: left;
+}

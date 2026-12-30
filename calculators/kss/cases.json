@@ -1,0 +1,105 @@
+{
+  "slug": "kss",
+  "source": "Knee Society Score (KSS) — Insall; клиническая шкала оценки общества коленного сустава",
+  "cases": [
+    {
+      "name": "идеальный коленный и функциональный балл",
+      "input": {
+        "pain": "50::Нет",
+        "rom": "25::121–125°",
+        "extensionLag": "0::0°",
+        "flexionContracture": "0::Меньше 5°",
+        "alignment": "0::5–10°",
+        "stabilityAp": "0::Меньше 5 мм",
+        "stabilityMl": "0::Меньше 5°",
+        "walking": "50::Без ограничений",
+        "stairs": "50::Обычный подъем и спуск",
+        "support": "0::Не использую"
+      },
+      "expected": {
+        "status": "OK",
+        "kneeScore": 100,
+        "functionScore": 100,
+        "kneeCategory": "excellent",
+        "functionCategory": "excellent"
+      }
+    },
+    {
+      "name": "граница отличный/хороший коленный (85)",
+      "input": {
+        "pain": "50::Нет",
+        "rom": "25::121–125°",
+        "extensionLag": "0::0°",
+        "flexionContracture": "0::Меньше 5°",
+        "alignment": "0::5–10°",
+        "stabilityAp": "-5::5–10 мм",
+        "stabilityMl": "-10::10–14°",
+        "walking": "40::Меньше 10 кварталов",
+        "stairs": "35::Обычный подъем/спуск с перилами",
+        "support": "0::Не использую"
+      },
+      "expected": {
+        "status": "OK",
+        "kneeScore": 85,
+        "functionScore": 75,
+        "kneeCategory": "excellent",
+        "functionCategory": "good"
+      }
+    },
+    {
+      "name": "неудовлетворительный оба раздела",
+      "input": {
+        "pain": "0::Сильная",
+        "rom": "10::46–50°",
+        "extensionLag": "-15::Больше 20°",
+        "flexionContracture": "-15::Больше 20°",
+        "alignment": "-20::Больше 15°",
+        "stabilityAp": "-10::Больше 10 мм",
+        "stabilityMl": "-15::Больше 15°",
+        "walking": "0::Невозможно",
+        "stairs": "0::Невозможность использования лестницы",
+        "support": "-20::Передвижная опора (ходунки)"
+      },
+      "expected": {
+        "status": "OK",
+        "kneeScore": 0,
+        "functionScore": 0,
+        "kneeCategory": "poor",
+        "functionCategory": "poor"
+      }
+    },
+    {
+      "name": "удовлетворительный функциональный (60–69)",
+      "input": {
+        "pain": "30::Легкая (при ходьбе и использовании лестницы)",
+        "rom": "20::96–100°",
+        "extensionLag": "0::0°",
+        "flexionContracture": "0::Меньше 5°",
+        "alignment": "0::5–10°",
+        "stabilityAp": "0::Меньше 5 мм",
+        "stabilityMl": "0::Меньше 5°",
+        "walking": "20::Меньше 5 кварталов",
+        "stairs": "50::Обычный подъем и спуск",
+        "support": "-10::Две трости/костыли"
+      },
+      "expected": {
+        "status": "OK",
+        "kneeScore": 75,
+        "functionScore": 60,
+        "kneeCategory": "good",
+        "functionCategory": "fair"
+      }
+    },
+    {
+      "name": "неполный ввод",
+      "input": {
+        "pain": "50::Нет"
+      },
+      "expected": {
+        "status": "INCOMPLETE",
+        "kneeScore": null,
+        "functionScore": null
+      }
+    }
+  ]
+}

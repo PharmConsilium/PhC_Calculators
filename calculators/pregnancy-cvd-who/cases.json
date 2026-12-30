@@ -1,0 +1,44 @@
+{
+  "cases": [
+    {
+      "name": "пролапс МК → риск I",
+      "input": { "diagnosisId": "i-3" },
+      "expected": { "riskId": "I", "visits": "2 раза за период беременности" }
+    },
+    {
+      "name": "тетрада Фалло корригированная → риск II",
+      "input": { "diagnosisId": "ii-2" },
+      "expected": { "riskId": "II", "visits": "Каждый триместр" }
+    },
+    {
+      "name": "ГКМП → риск II или III",
+      "input": { "diagnosisId": "iiiii-2" },
+      "expected": { "riskId": "II_III", "visits": "1 раз в 2 месяца" }
+    },
+    {
+      "name": "механический протез → риск III",
+      "input": { "diagnosisId": "iii-4" },
+      "expected": { "riskId": "III", "visits": "1–2 раза в месяц" }
+    },
+    {
+      "name": "ЛАГ → риск IV",
+      "input": { "diagnosisId": "iv-1" },
+      "expected": { "riskId": "IV", "visits": "2 раза в месяц" }
+    },
+    {
+      "name": "ВТЭО 2 балла → НМГ 10 дней после родов",
+      "input": { "mode": "vte", "selectedIds": ["age_35", "smoking"] },
+      "expected": { "score": 2, "ruleId": "score2" }
+    },
+    {
+      "name": "ВТЭО предшествующее → НМГ всю беременность",
+      "input": { "mode": "vte", "selectedIds": ["vte_prev"] },
+      "expected": { "score": 4, "ruleId": "ge4" }
+    },
+    {
+      "name": "ВТЭО 3 балла без исключения → с 28 недели",
+      "input": { "mode": "vte", "selectedIds": ["temp_surgery"] },
+      "expected": { "score": 3, "ruleId": "score3" }
+    }
+  ]
+}

@@ -1,0 +1,289 @@
+{
+  "slug": "vitamin-d-dose",
+  "source": "Клинические рекомендации «Дефицит витамина D» (РАЭ, 2021), табл. 5; van Groningen L. et al. Eur J Endocrinol. 2010;162(4):805–811",
+  "cases": [
+    {
+      "name": "RAE: deficiency at 15 ng/ml",
+      "input": { "mode": "rae", "ohd": 15, "unit": "ng/ml" },
+      "expected": {
+        "statusId": "deficiency",
+        "statusLabel": "Дефицит витамина D",
+        "raeSaturatingDoseIu": 400000,
+        "raeSaturatingDoseLabel": "400 000 МЕ",
+        "raeSchemeCount": 4,
+        "maintenanceDaily": "1000–2000 МЕ/сут",
+        "value": "400 000 МЕ"
+      }
+    },
+    {
+      "name": "RAE: severe deficiency at 8 ng/ml",
+      "input": { "mode": "rae", "ohd": 8, "unit": "ng/ml" },
+      "expected": {
+        "statusId": "severe",
+        "raeSaturatingDoseIu": 400000,
+        "raeSchemeCount": 4
+      }
+    },
+    {
+      "name": "RAE: insufficiency at 20 ng/ml (lower bound)",
+      "input": { "mode": "rae", "ohd": 20, "unit": "ng/ml" },
+      "expected": {
+        "statusId": "insufficiency",
+        "raeSaturatingDoseIu": 200000,
+        "raeSaturatingDoseLabel": "200 000 МЕ",
+        "raeSchemeCount": 4,
+        "maintenanceDaily": "1000–2000 МЕ/сут"
+      }
+    },
+    {
+      "name": "RAE: insufficiency at 29.9 ng/ml",
+      "input": { "mode": "rae", "ohd": 29.9, "unit": "ng/ml" },
+      "expected": {
+        "statusId": "insufficiency",
+        "raeSaturatingDoseIu": 200000
+      }
+    },
+    {
+      "name": "RAE: target level at 30 ng/ml",
+      "input": { "mode": "rae", "ohd": 30, "unit": "ng/ml" },
+      "expected": {
+        "statusId": "target",
+        "raeSaturatingDoseIu": 0,
+        "raeSaturatingDoseLabel": "не требуется",
+        "raeSchemeCount": 0,
+        "value": "Не требуется"
+      }
+    },
+    {
+      "name": "RAE: target upper bound 60 ng/ml",
+      "input": { "mode": "rae", "ohd": 60, "unit": "ng/ml" },
+      "expected": { "statusId": "target", "raeSaturatingDoseIu": 0 }
+    },
+    {
+      "name": "RAE: adequate at 80 ng/ml",
+      "input": { "mode": "rae", "ohd": 80, "unit": "ng/ml" },
+      "expected": {
+        "statusId": "adequate",
+        "raeSaturatingDoseIu": 0,
+        "maintenanceDaily": "1000–2000 МЕ/сут"
+      }
+    },
+    {
+      "name": "RAE: high above 100 ng/ml",
+      "input": { "mode": "rae", "ohd": 101, "unit": "ng/ml" },
+      "expected": {
+        "statusId": "high",
+        "raeSaturatingDoseIu": 0,
+        "raeSchemeCount": 0,
+        "maintenanceDaily": null
+      }
+    },
+    {
+      "name": "RAE: nmol/l input 50 = 20 ng/ml insufficiency",
+      "input": { "mode": "rae", "ohd": 50, "unit": "nmol/l" },
+      "expected": {
+        "statusId": "insufficiency",
+        "ohdNgMl": 20,
+        "raeSaturatingDoseIu": 200000
+      }
+    },
+    {
+      "name": "RAE: risk factors increase deficiency dose",
+      "input": { "mode": "rae", "ohd": 15, "unit": "ng/ml", "risk": true },
+      "expected": {
+        "statusId": "deficiency",
+        "raeSaturatingDoseIu": null,
+        "raeSaturatingDoseLabel": "800 000–1 200 000 МЕ",
+        "raeSchemeCount": 4,
+        "maintenanceDaily": "не менее 3000–6000 МЕ/сут",
+        "comparisonDiverges": null
+      }
+    },
+    {
+      "name": "RAE: risk factors increase insufficiency dose",
+      "input": { "mode": "rae", "ohd": 25, "unit": "ng/ml", "risk": true },
+      "expected": {
+        "raeSaturatingDoseLabel": "400 000–600 000 МЕ",
+        "maintenanceDaily": "не менее 3000–6000 МЕ/сут"
+      }
+    },
+    {
+      "name": "van Groningen: example 75 kg, 20 ng/ml -> 30 ng/ml",
+      "input": {
+        "mode": "individual",
+        "ohd": 20,
+        "unit": "ng/ml",
+        "target": 30,
+        "targetUnit": "ng/ml",
+        "weightKg": 75
+      },
+      "expected": {
+        "statusId": "insufficiency",
+        "vanGroningenDoseIu": 75000,
+        "vanGroningenPortionCount": 3,
+        "vanGroningenTargetExtrapolated": false,
+        "comparisonDiverges": true,
+        "comparisonRatio": 2.7,
+        "value": "75 000 МЕ"
+      }
+    },
+    {
+      "name": "van Groningen: example 105 kg, 20 ng/ml -> 30 ng/ml",
+      "input": {
+        "mode": "individual",
+        "ohd": 20,
+        "unit": "ng/ml",
+        "target": 30,
+        "targetUnit": "ng/ml",
+        "weightKg": 105
+      },
+      "expected": {
+        "vanGroningenDoseIu": 105000,
+        "vanGroningenPortionCount": 4,
+        "comparisonDiverges": true,
+        "comparisonRatio": 1.9
+      }
+    },
+    {
+      "name": "van Groningen: nmol/l current 50, 75 kg, target default 30 ng/ml",
+      "input": {
+        "mode": "individual",
+        "ohd": 50,
+        "unit": "nmol/l",
+        "weightKg": 75
+      },
+      "expected": {
+        "vanGroningenDoseIu": 75000,
+        "vanGroningenPortionCount": 3
+      }
+    },
+    {
+      "name": "van Groningen: target 45 ng/ml, 75 kg — extrapolation",
+      "input": {
+        "mode": "individual",
+        "ohd": 20,
+        "unit": "ng/ml",
+        "target": 45,
+        "targetUnit": "ng/ml",
+        "weightKg": 75
+      },
+      "expected": {
+        "vanGroningenDoseIu": 187500,
+        "vanGroningenPortionCount": 8,
+        "vanGroningenTargetExtrapolated": true,
+        "comparisonDiverges": false,
+        "comparisonRatio": 1.1
+      }
+    },
+    {
+      "name": "van Groningen: target 45 ng/ml, 105 kg — extrapolation",
+      "input": {
+        "mode": "individual",
+        "ohd": 20,
+        "unit": "ng/ml",
+        "target": 45,
+        "targetUnit": "ng/ml",
+        "weightKg": 105
+      },
+      "expected": {
+        "vanGroningenDoseIu": 262500,
+        "vanGroningenPortionCount": 11,
+        "vanGroningenTargetExtrapolated": true,
+        "comparisonDiverges": true,
+        "comparisonRatio": 1.3
+      }
+    },
+    {
+      "name": "van Groningen: target in nmol/l 112.5",
+      "input": {
+        "mode": "individual",
+        "ohd": 50,
+        "unit": "nmol/l",
+        "target": 112.5,
+        "targetUnit": "nmol/l",
+        "weightKg": 75
+      },
+      "expected": {
+        "vanGroningenDoseIu": 187500,
+        "vanGroningenTargetExtrapolated": true
+      }
+    },
+    {
+      "name": "van Groningen: deficiency 10 ng/ml, 75 kg",
+      "input": {
+        "mode": "individual",
+        "ohd": 10,
+        "unit": "ng/ml",
+        "weightKg": 75
+      },
+      "expected": {
+        "statusId": "deficiency",
+        "vanGroningenDoseIu": 150000,
+        "vanGroningenPortionCount": 6,
+        "comparisonDiverges": true,
+        "comparisonRatio": 2.7
+      }
+    },
+    {
+      "name": "van Groningen: close to target 28 -> 30 ng/ml, 70 kg",
+      "input": {
+        "mode": "individual",
+        "ohd": 28,
+        "unit": "ng/ml",
+        "target": 30,
+        "targetUnit": "ng/ml",
+        "weightKg": 70
+      },
+      "expected": {
+        "vanGroningenDoseIu": 14000,
+        "vanGroningenPortionCount": 1,
+        "comparisonDiverges": true
+      }
+    },
+    {
+      "name": "van Groningen: target already reached (40 ng/ml -> 30 ng/ml)",
+      "input": {
+        "mode": "individual",
+        "ohd": 40,
+        "unit": "ng/ml",
+        "target": 30,
+        "targetUnit": "ng/ml",
+        "weightKg": 75
+      },
+      "expected": {
+        "statusId": "target",
+        "vanGroningenDoseIu": 0,
+        "vanGroningenPortionCount": 0,
+        "value": "Не требуется",
+        "comparisonDiverges": null
+      }
+    },
+    {
+      "name": "van Groningen: weight above validated 125 kg",
+      "input": {
+        "mode": "individual",
+        "ohd": 20,
+        "unit": "ng/ml",
+        "weightKg": 130
+      },
+      "expected": {
+        "vanGroningenDoseIu": 130000,
+        "vanGroningenPortionCount": 5
+      }
+    },
+    {
+      "name": "van Groningen: RAE and individual do not diverge near target",
+      "input": {
+        "mode": "individual",
+        "ohd": 20,
+        "unit": "ng/ml",
+        "target": 45,
+        "targetUnit": "ng/ml",
+        "weightKg": 75
+      },
+      "expected": {
+        "comparisonDiverges": false
+      }
+    }
+  ]
+}

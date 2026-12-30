@@ -1,0 +1,68 @@
+{
+  "slug": "coma-scales",
+  "source": "Aggregator of GCS + FOUR",
+  "cases": [
+    {
+      "name": "glasgow maximum",
+      "input": {
+        "mode": "glasgow-coma",
+        "eye": 4,
+        "verbal": 5,
+        "motor": 6
+      },
+      "expected": {
+        "mode": "glasgow-coma",
+        "total": 15,
+        "category": "normal",
+        "status": "OK"
+      }
+    },
+    {
+      "name": "glasgow severe",
+      "input": {
+        "mode": "glasgow-coma",
+        "eye": 1,
+        "verbal": 1,
+        "motor": 1
+      },
+      "expected": {
+        "mode": "glasgow-coma",
+        "total": 3,
+        "category": "severe",
+        "status": "OK"
+      }
+    },
+    {
+      "name": "four maximum",
+      "input": {
+        "mode": "mayo-coma",
+        "eye": 4,
+        "motor": 4,
+        "brainstem": 4,
+        "respiration": 4
+      },
+      "expected": {
+        "mode": "mayo-coma",
+        "total": 16,
+        "category": "clear",
+        "status": "OK"
+      }
+    },
+    {
+      "name": "four coma",
+      "input": {
+        "mode": "mayo-coma",
+        "eye": 2,
+        "motor": 2,
+        "brainstem": 1,
+        "respiration": 1
+      },
+      "expected": {
+        "mode": "mayo-coma",
+        "total": 6,
+        "category": "coma",
+        "status": "OK"
+      }
+    }
+  ]
+}

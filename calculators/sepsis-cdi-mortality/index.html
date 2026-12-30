@@ -1,0 +1,1767 @@
+<!--
+  Публикация: скопировать ВЕСЬ файл в админку FarmConsilium → «HTML-код (виджет, калькулятор)».
+  Название: Калькулятор оценки риска неблагоприятного исхода у пациентов с сепсисом и инфекцией, вызванной Clostridioides difficile
+-->
+<div class="fc-calc" data-calculator="sepsis-cdi-mortality">
+  <style>
+/* Единый вид всех калькуляторов. Только внутри .fc-calc */
+
+.fc-calc {
+  --fc-font-sans: 'SF Pro', ui-sans-serif, system-ui, sans-serif;
+  --fc-font-semibold: 'SF Pro Semibold', 'SF Pro', ui-sans-serif, system-ui, sans-serif;
+  --fc-font-bold: 'SF Pro Bold', 'SF Pro', ui-sans-serif, system-ui, sans-serif;
+  --fc-title-size: 36px;
+  --fc-text: #10384f;
+  --fc-muted: #10384f;
+  --fc-border: #d1d5db;
+  --fc-border-table: #d1d5db;
+  --fc-bg-page: #eff0f2;
+  --fc-bg-surface: #ffffff;
+  --fc-bg-card: #eff0f2;
+  --fc-bg-input: #f8f8f9;
+  --fc-muted-text: #b4b5c0;
+  --fc-blue: #005eec;
+  --fc-blue-hover: #0047c4;
+  --fc-error: #dc2626;
+  --fc-radius: 10px;
+  --fc-radius-card: 10px;
+  --fc-shadow: 0 5px 15px 0 rgba(47, 78, 155, 0.15);
+
+  font-family: var(--fc-font-sans);
+  color: var(--fc-text);
+  font-size: 16px;
+  line-height: 1.5;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 0 1rem 1rem;
+  background: transparent;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+
+@supports (font: -apple-system-body) {
+  .fc-calc {
+    font-family: var(--fc-font-sans), inherit;
+  }
+}
+
+.fc-calc *,
+.fc-calc *::before,
+.fc-calc *::after {
+  box-sizing: border-box;
+}
+
+.fc-calc .fc-calc__card {
+  background: var(--fc-bg-surface);
+  border-radius: var(--fc-radius-card);
+  padding: 1.5rem;
+  box-shadow: var(--fc-shadow);
+}
+
+@media (min-width: 768px) {
+  .fc-calc .fc-calc__card {
+    padding: 2rem;
+  }
+}
+
+.fc-calc .fc-calc__layout {
+  display: flex;
+  flex-direction: column;
+}
+
+.fc-calc .fc-calc__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.fc-calc .fc-calc__tab {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 10px 14px;
+  font-family: var(--fc-font-sans);
+  font-size: 16px;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--fc-text);
+  background: var(--fc-bg-card);
+  border: 1px solid var(--fc-border);
+  border-radius: var(--fc-radius);
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  .fc-calc .fc-calc__tab {
+    font-size: 16px;
+  }
+}
+
+.fc-calc .fc-calc__tab:hover:not(.fc-calc__tab--active) {
+  border-color: var(--fc-border);
+  opacity: 0.85;
+}
+
+.fc-calc .fc-calc__tab--active {
+  color: #fff;
+  background: var(--fc-blue);
+  border-color: var(--fc-blue);
+}
+
+.fc-calc .fc-calc__tab-panel {
+  display: none;
+}
+
+.fc-calc .fc-calc__tab-panel--active {
+  display: block;
+}
+
+.fc-calc .fc-calc__head {
+  flex: 0 0 auto;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.fc-calc .fc-calc__title {
+  font-family: var(--fc-font-sans);
+  font-weight: 400;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  margin: 0 0 8px;
+  color: oklch(0.278 0.033 256.848);
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .fc-calc .fc-calc__title {
+    font-size: var(--fc-title-size);
+  }
+}
+
+.fc-calc .fc-calc__notes-body strong,
+.fc-calc .fc-calc__formula strong {
+  font-family: var(--fc-font-bold);
+  font-weight: 700;
+}
+
+.fc-calc .fc-calc__head .fc-calc__hint {
+  font-size: 16px;
+  line-height: 1.45;
+  color: #263048;
+  opacity: 1;
+  margin: 0 auto;
+  max-width: 34rem;
+  text-align: center;
+}
+
+.fc-calc .fc-calc__hint {
+  font-size: 16px;
+  line-height: 1.4;
+  color: #263048;
+  opacity: 1;
+}
+
+.fc-calc .fc-calc__formula {
+  margin: 12px 0 0;
+  padding: 10px;
+  font-size: 16px;
+  color: var(--fc-text);
+  text-align: center;
+  background: var(--fc-bg-input);
+  border: 1px solid var(--fc-border);
+  border-radius: var(--fc-radius);
+}
+
+.fc-calc .fc-calc__body {
+  flex: 1 1 auto;
+}
+
+.fc-calc .fc-calc__actions {
+  flex: 0 0 auto;
+  margin-top: 8px;
+}
+
+.fc-calc .fc-calc__result-wrap {
+  flex: 0 0 auto;
+  min-height: 88px;
+  margin-top: 16px;
+  padding: 16px;
+  background: var(--fc-bg-page);
+  border-radius: var(--fc-radius);
+  border: 1px solid var(--fc-border);
+  text-align: center;
+}
+
+.fc-calc .fc-calc__result-wrap.fc-calc__result-wrap--hidden {
+  display: none;
+}
+
+.fc-calc .fc-calc__result-label {
+  font-family: var(--fc-font-semibold);
+  font-weight: 600;
+  font-size: 1.125rem;
+  color: var(--fc-text);
+  margin: 0 0 8px;
+}
+
+.fc-calc .fc-calc__result-sublabel {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--fc-text);
+  opacity: 0.7;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.fc-calc .fc-calc__result-number {
+  font-family: var(--fc-font-semibold);
+  font-weight: 600;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  color: var(--fc-blue);
+  margin: 0;
+}
+
+.fc-calc .fc-calc__result-desc {
+  font-size: 16px;
+  color: var(--fc-text);
+  opacity: 0.7;
+  margin: 8px 0 0;
+  line-height: 1.35;
+}
+
+.fc-calc .fc-calc__result--empty .fc-calc__result-number {
+  color: var(--fc-blue);
+}
+
+.fc-calc .fc-calc__result-placeholder {
+  margin: 0 0 8px;
+  font-size: 16px;
+  color: var(--fc-text);
+  opacity: 0.7;
+  line-height: 1.4;
+}
+
+.fc-calc .fc-calc__result:not(.fc-calc__result--empty) .fc-calc__result-placeholder {
+  display: none;
+}
+
+.fc-calc .fc-calc__result-value {
+  display: block;
+}
+
+.fc-calc .fc-calc__notes {
+  margin-top: 16px;
+  background: var(--fc-bg-page);
+  border: 1px solid var(--fc-border);
+  border-radius: var(--fc-radius);
+  padding: 0 1rem;
+}
+
+.fc-calc .fc-calc__notes-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.fc-calc .fc-calc__notes-title {
+  font-family: var(--fc-font-sans);
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--fc-text);
+  line-height: 1.25;
+}
+
+.fc-calc .fc-calc__notes-summary::-webkit-details-marker {
+  display: none;
+}
+
+.fc-calc .fc-calc__notes-chevron {
+  width: 8px;
+  height: 8px;
+  margin-right: 2px;
+  border-right: 2px solid var(--fc-text);
+  border-bottom: 2px solid var(--fc-text);
+  opacity: 0.5;
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.fc-calc .fc-calc__notes[open] .fc-calc__notes-chevron {
+  transform: rotate(-135deg);
+  margin-top: 4px;
+}
+
+.fc-calc .fc-calc__notes-body {
+  padding: 0 0 1rem;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--fc-text);
+}
+
+.fc-calc .fc-calc__notes-body > :first-child {
+  margin-top: 0;
+}
+
+.fc-calc .fc-calc__notes-body p {
+  margin: 8px 0 0;
+}
+
+.fc-calc .fc-calc__foot {
+  margin-top: 1rem;
+  padding: 0 0.25rem;
+  text-align: center;
+}
+
+.fc-calc .fc-calc__disclaimer {
+  margin: 0;
+  font-size: 16px;
+  color: var(--fc-muted-text);
+  line-height: 1.45;
+}
+
+.fc-calc .fc-calc__segmented {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.fc-calc .fc-calc__segment {
+  flex: 1;
+  padding: 12px 10px;
+  font-family: var(--fc-font-sans);
+  font-size: 16px;
+  text-align: center;
+  color: var(--fc-text);
+  background: var(--fc-bg-page);
+  border: none;
+  border-radius: var(--fc-radius);
+  cursor: pointer;
+}
+
+.fc-calc .fc-calc__segment--active {
+  color: #fff;
+  background: var(--fc-blue);
+}
+
+.fc-calc .fc-calc__section {
+  margin: 16px 0 8px;
+  font-family: var(--fc-font-sans);
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.25;
+  color: var(--fc-text);
+}
+
+.fc-calc .fc-calc__field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 1rem;
+}
+
+.fc-calc .fc-calc__field label {
+  font-family: var(--fc-font-sans), inherit;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--fc-text);
+}
+
+.fc-calc .fc-calc__field input,
+.fc-calc .fc-calc__field select,
+.fc-calc .fc-calc__field textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.25;
+  background: var(--fc-bg-input);
+  border: 1px solid var(--fc-border);
+  border-radius: var(--fc-radius);
+  padding: 0.75rem 1rem;
+  color: var(--fc-text);
+  caret-color: var(--fc-text);
+}
+
+.fc-calc .fc-calc__field input::placeholder {
+  color: var(--fc-text);
+  opacity: 0.55;
+}
+
+.fc-calc .fc-calc__field input::-webkit-outer-spin-button,
+.fc-calc .fc-calc__field input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.fc-calc .fc-calc__field input:focus,
+.fc-calc .fc-calc__field select:focus,
+.fc-calc .fc-calc__field textarea:focus {
+  outline: none;
+  border-color: var(--fc-blue);
+  box-shadow: none;
+}
+
+.fc-calc .fc-calc__field-row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.fc-calc .fc-calc__field-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.fc-calc .fc-calc__units {
+  display: flex;
+  flex-shrink: 0;
+  border-radius: var(--fc-radius);
+  overflow: hidden;
+  border: 1px solid var(--fc-border);
+}
+
+.fc-calc .fc-calc__unit {
+  padding: 12px 10px;
+  font-size: 16px;
+  background: var(--fc-bg-card);
+  border: none;
+  color: var(--fc-text);
+  cursor: pointer;
+}
+
+.fc-calc .fc-calc__unit--active {
+  color: var(--fc-blue);
+  box-shadow: inset 0 0 0 2px var(--fc-blue);
+  background: var(--fc-bg-card);
+}
+
+.fc-calc .fc-calc__choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 16px;
+  color: var(--fc-text);
+}
+
+.fc-calc .fc-calc__choice input {
+  margin-top: 3px;
+  accent-color: var(--fc-blue);
+}
+
+.fc-calc .fc-calc__error {
+  font-size: 16px;
+  color: var(--fc-error);
+  min-height: 1.25em;
+}
+
+.fc-calc .fc-calc__btn {
+  display: block;
+  width: 100%;
+  padding: 14px 40px;
+  font-family: var(--fc-font-semibold);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #fff;
+  background: var(--fc-blue);
+  border: none;
+  border-radius: var(--fc-radius);
+  cursor: pointer;
+  text-align: center;
+}
+
+.fc-calc .fc-calc__btn:hover:not(:disabled) {
+  background: var(--fc-blue-hover);
+}
+
+.fc-calc .fc-calc__btn:disabled,
+.fc-calc .fc-calc__btn.fc-calc__btn--inactive {
+  opacity: 0.55;
+  background: var(--fc-bg-page);
+  color: var(--fc-text);
+  border: 1px solid var(--fc-border);
+  cursor: not-allowed;
+}
+
+.fc-calc .fc-calc__btn.fc-calc__btn--inactive:hover {
+  background: var(--fc-bg-input);
+  transform: none;
+}
+
+/* Вторичная (светлая) кнопка, например "Очистить" */
+.fc-calc .fc-calc__btn.fc-calc__btn--secondary {
+  font-family: var(--fc-font-sans);
+  font-weight: 400;
+  background: var(--fc-bg-page);
+  color: var(--fc-text);
+  border: 1px solid var(--fc-border);
+}
+
+.fc-calc .fc-calc__btn.fc-calc__btn--secondary:hover:not(:disabled) {
+  background: var(--fc-bg-input);
+}
+
+.fc-calc .fc-calc__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+  margin-top: 8px;
+}
+
+.fc-calc .fc-calc__table th,
+.fc-calc .fc-calc__table td {
+  border: 1px solid var(--fc-border-table);
+  padding: 8px;
+  text-align: left;
+}
+
+/* Календарь (для date-diff и других календарных калькуляторов) */
+.fc-calc .fc-calc__calendar {
+  margin-top: 12px;
+  background: var(--fc-bg-input);
+  border: 1px solid var(--fc-border);
+  border-radius: var(--fc-radius);
+  padding: 10px;
+}
+
+.fc-calc .fc-calc__calendar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.fc-calc .fc-calc__calendar-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--fc-border);
+  border-radius: var(--fc-radius);
+  background: #fff;
+  color: var(--fc-text);
+  cursor: pointer;
+  user-select: none;
+}
+
+.fc-calc .fc-calc__calendar-nav:hover {
+  border-color: var(--fc-blue);
+}
+
+.fc-calc .fc-calc__calendar-month {
+  font-family: var(--fc-font-semibold);
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--fc-text);
+  text-align: center;
+  flex: 1;
+}
+
+.fc-calc .fc-calc__calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.fc-calc .fc-calc__calendar-dow {
+  font-family: var(--fc-font-semibold);
+  font-weight: 600;
+  font-size: 16px;
+  color: #263048;
+  text-align: center;
+  padding: 6px 0;
+}
+
+.fc-calc .fc-calc__calendar-day {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: var(--fc-radius);
+  background: #fff;
+  color: var(--fc-text);
+  font-family: var(--fc-font-sans);
+  font-size: 16px;
+  line-height: 1;
+  height: 36px;
+  cursor: pointer;
+}
+
+.fc-calc .fc-calc__calendar-day:hover {
+  border-color: var(--fc-blue);
+}
+
+.fc-calc .fc-calc__calendar-day[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.fc-calc .fc-calc__calendar-day[aria-disabled="true"]:hover {
+  border-color: transparent;
+}
+
+.fc-calc .fc-calc__calendar-day--today {
+  box-shadow: inset 0 0 0 2px var(--fc-blue);
+}
+
+.fc-calc .fc-calc__calendar-day--in-range {
+  background: rgba(0, 94, 236, 0.12);
+}
+
+.fc-calc .fc-calc__calendar-day--selected {
+  background: var(--fc-blue);
+  color: #fff;
+}
+
+.fc-calc .fc-calc__date-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  border: 1px solid var(--fc-border);
+  border-radius: var(--fc-radius);
+  padding: 0 12px;
+  background: var(--fc-bg-input);
+  color: var(--fc-text);
+  font-size: 16px;
+  width: 100%;
+  user-select: none;
+  cursor: pointer;
+}
+
+.fc-calc .fc-calc__date-pill--active {
+  border-color: var(--fc-blue);
+  box-shadow: inset 0 0 0 2px var(--fc-blue);
+}
+
+/* Секции-панели формы (эталон: hydro-balance, pregnancy-dating) */
+.fc-calc .fc-calc__panel-section {
+  margin-bottom: 14px;
+}
+
+.fc-calc .fc-calc__panel {
+  background: var(--fc-bg-input);
+  border: 1px solid var(--fc-border);
+  border-radius: var(--fc-radius);
+  padding: 16px;
+}
+
+.fc-calc .fc-calc__panel-heading {
+  margin: 0 0 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--fc-border);
+  font-family: var(--fc-font-semibold);
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.3;
+  color: var(--fc-text);
+  text-align: left;
+}
+
+.fc-calc .fc-calc__panel .fc-calc__field {
+  margin-bottom: 14px;
+}
+
+.fc-calc .fc-calc__panel .fc-calc__field:last-child {
+  margin-bottom: 0;
+}
+
+.fc-calc .fc-calc__panel .fc-calc__field label {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+}
+
+.fc-calc .fc-calc__panel .fc-calc__field input,
+.fc-calc .fc-calc__panel .fc-calc__field select,
+.fc-calc .fc-calc__panel .fc-calc__field textarea {
+  height: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  background: var(--fc-bg-surface);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.fc-calc .fc-calc__panel .fc-calc__field textarea {
+  height: auto;
+  min-height: 88px;
+  padding: 10px 12px;
+}
+
+.fc-calc .fc-calc__panel .fc-calc__field input:focus,
+.fc-calc .fc-calc__panel .fc-calc__field select:focus,
+.fc-calc .fc-calc__panel .fc-calc__field textarea:focus {
+  box-shadow: 0 0 0 3px rgba(0, 94, 236, 0.12);
+}
+
+.fc-calc .fc-calc__panel .fc-calc__field-row select {
+  flex: 0 0 5.5rem;
+  width: 5.5rem;
+  font-size: 14px;
+}
+
+@media (max-width: 479px) {
+  .fc-calc .fc-calc__panel {
+    padding: 14px;
+  }
+}
+/* sepsis-cdi-mortality */
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__notes-body ol,
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__notes-body ul {
+  margin: 8px 0 0;
+  margin-left: 0;
+  padding-left: 1.25rem;
+  text-align: left;
+  list-style-position: outside;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__notes-body li {
+  margin: 0 0 8px;
+  padding-left: 0.2rem;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__notes-body li:last-child {
+  margin-bottom: 0;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__scdi-head {
+  margin-bottom: 1rem;
+  text-align: left;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__scdi-title {
+  font-family: var(--fc-font-sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.4;
+  margin: 0;
+  color: var(--fc-text);
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__scdi-binaries {
+  margin: 8px 0 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-family: var(--fc-font-sans);
+  font-size: 16px;
+  line-height: 1.35;
+  color: #1a1a1a;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__scdi-binaries[hidden],
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__scdi-tcda-panel[hidden],
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__scdi-sofa-mode-panel[hidden] {
+  display: none !important;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__scdi-tcda-panel {
+  margin-top: 16px;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] #fc-calc-sepsis-cdi-mortality-result-desc,
+.fc-calc[data-calculator="sepsis-cdi-mortality"] #fc-calc-sepsis-cdi-mortality-tcda-desc {
+  color: #1a1a1a;
+  opacity: 1;
+  text-align: left;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__scdi-tcda-panel .fc-calc__result-desc {
+  margin: 12px 0 0;
+  color: #1a1a1a;
+  opacity: 1;
+  text-align: left;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__scdi-tcda-title {
+  display: block;
+  font-family: var(--fc-font-semibold);
+  font-weight: 600;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__scdi-tcda-body {
+  display: block;
+  margin-top: 6px;
+  color: #1a1a1a;
+  opacity: 1;
+  text-align: left;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__scdi-tcda-steps {
+  margin: 8px 0 0;
+  padding-left: 1.35rem;
+  color: #1a1a1a;
+  opacity: 1;
+  text-align: left;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__scdi-tcda-steps li {
+  margin: 0 0 6px;
+  line-height: 1.4;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__result-number--low {
+  color: #2e7d32;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__result-number--high {
+  color: #e65100;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__result-number--critical {
+  color: #c62828;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__scdi-meta {
+  margin: 8px 0 0;
+  font-family: var(--fc-font-sans);
+  font-size: 16px;
+  line-height: 1.35;
+  color: #1a1a1a;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__scdi-sofa-modes {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 10px;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__scdi-sofa-mode-panel {
+  margin: 0;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__scdi-sofa-mode {
+  flex: 1 1 0;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(16, 56, 79, 0.16);
+  border-radius: 999px;
+  background: #fff;
+  color: #10384f;
+  font-family: var(--fc-font-semibold);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.3;
+  text-align: center;
+  cursor: pointer;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__scdi-sofa-mode.is-active {
+  background: var(--fc-blue);
+  border-color: var(--fc-blue);
+  color: #fff;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__scdi-sofa-live {
+  margin: 0 0 12px;
+  font-family: var(--fc-font-semibold);
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--fc-blue);
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__sofa2-select {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 36px 10px 12px;
+  border: 1px solid var(--fc-border);
+  border-radius: var(--fc-radius);
+  background-color: var(--fc-bg-surface);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%2310384f' d='M1.4 1.2 6 5.8l4.6-4.6 1.4 1.4L6 8.6.0 2.6z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 12px 8px;
+  appearance: none;
+  -webkit-appearance: none;
+  font-family: var(--fc-font-sans);
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--fc-text);
+  cursor: pointer;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__sofa2-select:focus {
+  outline: none;
+  border-color: var(--fc-blue);
+  box-shadow: 0 0 0 3px rgba(0, 94, 236, 0.15);
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__sofa-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__sofa-fields .fc-calc__field {
+  margin-bottom: 0;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__sofa-input-row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+  width: 100%;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__sofa-input-row input[type="number"] {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__sofa-input-row select.fc-calc__sofa-unit {
+  flex: 0 0 5.75rem;
+  width: 5.75rem;
+  min-width: 5.75rem;
+  max-width: 5.75rem;
+  min-height: 44px;
+  padding: 0 1.75rem 0 0.5rem;
+  font-size: 13px;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__sofa-unit--fixed {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--fc-border);
+  border-radius: var(--fc-radius);
+  background: var(--fc-bg-input);
+  font-size: 13px;
+  line-height: 1.25;
+  color: var(--fc-text);
+  white-space: nowrap;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__sofa-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--fc-border);
+  border-radius: var(--fc-radius);
+  background: var(--fc-bg-surface);
+  overflow: hidden;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__sofa-radio-option {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--fc-border);
+  cursor: pointer;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__sofa-radio-option:last-child {
+  border-bottom: none;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__sofa-radio-option:hover:not(:has(input:checked)) {
+  background: rgba(0, 94, 236, 0.04);
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__sofa-radio-option:has(input:checked) {
+  background: rgba(0, 94, 236, 0.1);
+  box-shadow: inset 4px 0 0 var(--fc-blue);
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__sofa-radio-option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__sofa-radio-text {
+  display: block;
+  padding: 12px 14px;
+  font-size: 15px;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__sofa-segment {
+  display: flex;
+  width: 100%;
+  border: 1px solid var(--fc-border);
+  border-radius: var(--fc-radius);
+  overflow: hidden;
+  background: var(--fc-bg-surface);
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__sofa-segment-option {
+  flex: 1;
+  position: relative;
+  margin: 0;
+  cursor: pointer;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__sofa-segment-option input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  pointer-events: none;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__sofa-segment-option > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 9px 10px;
+  font-size: 14px;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--fc-text);
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__sofa-segment-option + .fc-calc__sofa-segment-option > span {
+  border-left: 1px solid var(--fc-border);
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__sofa-segment-option:has(input:checked) > span {
+  background: var(--fc-blue);
+  color: #fff;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__sofa-gcs-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__sofa-gcs-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__sofa-gcs-total {
+  margin: 0;
+  font-family: var(--fc-font-semibold);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--fc-blue);
+  white-space: nowrap;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__gcs-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__gcs-group {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__gcs-legend {
+  display: block;
+  margin: 0 0 8px;
+  padding: 0;
+  font-family: var(--fc-font-semibold);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--fc-text);
+  text-align: left;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__gcs-options {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--fc-border);
+  border-radius: var(--fc-radius);
+  background: var(--fc-bg-surface);
+  overflow: hidden;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__gcs-option {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-bottom: 1px solid var(--fc-border);
+  border-radius: 0;
+  background: var(--fc-bg-surface);
+  cursor: pointer;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__gcs-option:last-child {
+  border-bottom: none;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__gcs-option:hover:not(:has(input:checked)) {
+  background: rgba(0, 94, 236, 0.04);
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__gcs-option:has(input:checked) {
+  background: rgba(0, 94, 236, 0.1);
+  box-shadow: inset 4px 0 0 var(--fc-blue);
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__gcs-option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.fc-calc[data-calculator="sepsis-cdi-mortality"] .fc-calc__gcs-option-text {
+  display: block;
+  padding: 11px 14px;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--fc-text);
+  text-align: left;
+}
+  </style>
+
+  <div class="fc-calc__card">
+    <div class="fc-calc__layout">
+      <header class="fc-calc__head fc-calc__scdi-head">
+        <h2 class="fc-calc__title fc-calc__scdi-title">Калькулятор оценки риска неблагоприятного исхода у пациентов с сепсисом и инфекцией, вызванной Clostridioides difficile</h2>
+      </header>
+
+      <div class="fc-calc__body">
+        <form class="fc-calc__form" id="fc-calc-sepsis-cdi-mortality-form" novalidate>
+          <div class="fc-calc__panel-section">
+            <div class="fc-calc__panel">
+              <div class="fc-calc__field">
+                <label for="fc-calc-sepsis-cdi-mortality-sofa">SOFA, баллов</label>
+                <div class="fc-calc__scdi-sofa-modes" role="tablist" aria-label="Способ ввода SOFA">
+                  <button type="button" class="fc-calc__scdi-sofa-mode is-active" data-sofa-mode="points" role="tab" aria-selected="true">Указать баллы</button>
+                  <button type="button" class="fc-calc__scdi-sofa-mode" data-sofa-mode="calc" role="tab" aria-selected="false">Рассчитать SOFA</button>
+                </div>
+                <div class="fc-calc__scdi-sofa-mode-panel" id="fc-calc-sepsis-cdi-mortality-sofa-points">
+                  <input type="number" id="fc-calc-sepsis-cdi-mortality-sofa" name="sofa" inputmode="numeric" min="0" max="24" step="1" />
+                  <span class="fc-calc__error" id="fc-calc-sepsis-cdi-mortality-sofa-error" role="alert"></span>
+                </div>
+              <div class="fc-calc__scdi-sofa-mode-panel" id="fc-calc-sepsis-cdi-mortality-sofa-calc" hidden>
+                <p class="fc-calc__scdi-sofa-live" id="fc-calc-sepsis-cdi-mortality-sofa-live">SOFA: заполните все системы</p>
+                <div class="fc-calc__sofa-fields">
+                  <div class="fc-calc__field">
+                    <label for="fc-calc-sepsis-cdi-mortality-sofa2-brain">ЦНС (ШКГ)</label>
+                    <select
+                      class="fc-calc__sofa2-select"
+                      id="fc-calc-sepsis-cdi-mortality-sofa2-brain"
+                      name="sofa2-brain"
+                      required
+                    >
+                      <option value="" selected disabled>Выберите значение</option>
+                      <option value="0">0 — ШКГ 15 (или жест «большой палец вверх», сжатие кулака, моргание)</option>
+                      <option value="1">1 — ШКГ 13–14 (или локализация боли) или необходимость лечения делирия</option>
+                      <option value="2">2 — ШКГ 9–12 (или отдергивание от боли)</option>
+                      <option value="3">3 — ШКГ 6–8 (или сгибание на боль)</option>
+                      <option value="4">4 — ШКГ 3–5 (или разгибание на боль, отсутствие реакции, генерализованный миоклонус)</option>
+                    </select>
+                  </div>
+                  <div class="fc-calc__field">
+                    <label for="fc-calc-sepsis-cdi-mortality-sofa2-respiration">Дыхательная система (PaO₂/FiO₂)</label>
+                    <select
+                      class="fc-calc__sofa2-select"
+                      id="fc-calc-sepsis-cdi-mortality-sofa2-respiration"
+                      name="sofa2-respiration"
+                      required
+                    >
+                      <option value="" selected disabled>Выберите значение</option>
+                      <option value="0">0 — PaO₂/FiO₂ > 300 мм рт. ст. (> 40 кПа)</option>
+                      <option value="1">1 — PaO₂/FiO₂ ≤ 300 мм рт. ст. (≤ 40 кПа)</option>
+                      <option value="2">2 — PaO₂/FiO₂ ≤ 225 мм рт. ст. (≤ 30 кПа)</option>
+                      <option value="3">3 — PaO₂/FiO₂ ≤ 150 мм рт. ст. (≤ 20 кПа) и респираторная поддержка</option>
+                      <option value="4">4 — PaO₂/FiO₂ ≤ 75 мм рт. ст. (≤ 10 кПа) и расширенная респираторная поддержка или ЭКМО</option>
+                    </select>
+                  </div>
+                  <div class="fc-calc__field">
+                    <label for="fc-calc-sepsis-cdi-mortality-sofa2-cardiovascular">Сердечно-сосудистая система</label>
+                    <select
+                      class="fc-calc__sofa2-select"
+                      id="fc-calc-sepsis-cdi-mortality-sofa2-cardiovascular"
+                      name="sofa2-cardiovascular"
+                      required
+                    >
+                      <option value="" selected disabled>Выберите значение</option>
+                      <option value="0">0 — СрАД ≥ 70 мм рт. ст.; без вазопрессоров и инотропов</option>
+                      <option value="1">1 — СрАД < 70 мм рт. ст.; без вазопрессоров и инотропов</option>
+                      <option value="2">2 — Низкая доза: норадреналин + адреналин ≤ 0,2 мкг/кг/мин или любая доза другого вазопрессора/инотропа</option>
+                      <option value="3">3 — Средняя доза: норадреналин + адреналин > 0,2–0,4 мкг/кг/мин или низкая доза с любым другим вазопрессором/инотропом</option>
+                      <option value="4">4 — Высокая доза: норадреналин + адреналин > 0,4 мкг/кг/мин или средняя доза с другим вазопрессором/инотропом или механическая поддержка кровообращения</option>
+                    </select>
+                  </div>
+                  <div class="fc-calc__field">
+                    <label for="fc-calc-sepsis-cdi-mortality-sofa2-liver">Печень (билирубин)</label>
+                    <select
+                      class="fc-calc__sofa2-select"
+                      id="fc-calc-sepsis-cdi-mortality-sofa2-liver"
+                      name="sofa2-liver"
+                      required
+                    >
+                      <option value="" selected disabled>Выберите значение</option>
+                      <option value="0">0 — Билирубин ≤ 1,20 мг/дл (≤ 20,6 мкмоль/л)</option>
+                      <option value="1">1 — Билирубин ≤ 3,0 мг/дл (≤ 51,3 мкмоль/л)</option>
+                      <option value="2">2 — Билирубин ≤ 6,0 мг/дл (≤ 102,6 мкмоль/л)</option>
+                      <option value="3">3 — Билирубин ≤ 12,0 мг/дл (≤ 205 мкмоль/л)</option>
+                      <option value="4">4 — Билирубин > 12,0 мг/дл (> 205 мкмоль/л)</option>
+                    </select>
+                  </div>
+                  <div class="fc-calc__field">
+                    <label for="fc-calc-sepsis-cdi-mortality-sofa2-kidney">Почки (креатинин / диурез / ЗПТ)</label>
+                    <select
+                      class="fc-calc__sofa2-select"
+                      id="fc-calc-sepsis-cdi-mortality-sofa2-kidney"
+                      name="sofa2-kidney"
+                      required
+                    >
+                      <option value="" selected disabled>Выберите значение</option>
+                      <option value="0">0 — Креатинин ≤ 1,20 мг/дл (≤ 110 мкмоль/л)</option>
+                      <option value="1">1 — Креатинин ≤ 2,0 мг/дл (≤ 170 мкмоль/л) или диурез < 0,5 мл/кг/ч в течение 6–12 ч</option>
+                      <option value="2">2 — Креатинин ≤ 3,50 мг/дл (≤ 300 мкмоль/л) или диурез < 0,5 мл/кг/ч ≥ 12 ч</option>
+                      <option value="3">3 — Креатинин > 3,50 мг/дл (> 300 мкмоль/л) или диурез < 0,3 мл/кг/ч ≥ 24 ч, или анурия (0 мл) ≥ 12 ч</option>
+                      <option value="4">4 — Проводится ЗПТ или выполняются критерии для ЗПТ</option>
+                    </select>
+                  </div>
+                  <div class="fc-calc__field">
+                    <label for="fc-calc-sepsis-cdi-mortality-sofa2-hemostasis">Гемостаз (тромбоциты)</label>
+                    <select
+                      class="fc-calc__sofa2-select"
+                      id="fc-calc-sepsis-cdi-mortality-sofa2-hemostasis"
+                      name="sofa2-hemostasis"
+                      required
+                    >
+                      <option value="" selected disabled>Выберите значение</option>
+                      <option value="0">0 — Тромбоциты > 150 × 10³/мкл</option>
+                      <option value="1">1 — Тромбоциты ≤ 150 × 10³/мкл</option>
+                      <option value="2">2 — Тромбоциты ≤ 100 × 10³/мкл</option>
+                      <option value="3">3 — Тромбоциты ≤ 80 × 10³/мкл</option>
+                      <option value="4">4 — Тромбоциты ≤ 50 × 10³/мкл</option>
+                    </select>
+                  </div>
+                  <span class="fc-calc__error" id="fc-calc-sepsis-cdi-mortality-sofa-calc-error" role="alert"></span>
+                </div>
+              </div>
+              </div>
+
+              <div class="fc-calc__field">
+                <label>Жидкий стул за 24 часа</label>
+                <div class="fc-calc__sofa-segment" role="radiogroup" aria-label="Жидкий стул за 24 часа">
+                  <label class="fc-calc__sofa-segment-option">
+                    <input type="radio" name="stool" value="lt6" />
+                    <span>Меньше 6 раз</span>
+                  </label>
+                  <label class="fc-calc__sofa-segment-option">
+                    <input type="radio" name="stool" value="ge6" />
+                    <span>6 и более раз</span>
+                  </label>
+                </div>
+                <span class="fc-calc__error" id="fc-calc-sepsis-cdi-mortality-stool-error" role="alert"></span>
+              </div>
+              <div class="fc-calc__field">
+                <label>Концентрация интерлейкина-6 (IL-6) в сыворотке, пг/мл</label>
+                <div class="fc-calc__sofa-segment" role="radiogroup" aria-label="Концентрация IL-6">
+                  <label class="fc-calc__sofa-segment-option">
+                    <input type="radio" name="il6" value="lt43" />
+                    <span>Меньше 43,03 пг/мл</span>
+                  </label>
+                  <label class="fc-calc__sofa-segment-option">
+                    <input type="radio" name="il6" value="ge43" />
+                    <span>43,03 пг/мл и более</span>
+                  </label>
+                </div>
+                <span class="fc-calc__error" id="fc-calc-sepsis-cdi-mortality-il6-error" role="alert"></span>
+              </div>
+            </div>
+          </div>
+
+        </form>
+      </div>
+
+      <div class="fc-calc__actions">
+        <button type="submit" class="fc-calc__btn" form="fc-calc-sepsis-cdi-mortality-form">Рассчитать</button>
+      </div>
+
+      <div class="fc-calc__result-wrap" aria-live="polite">
+        <div class="fc-calc__result fc-calc__result--empty" id="fc-calc-sepsis-cdi-mortality-result">
+          <p class="fc-calc__result-placeholder">Заполните поля и нажмите «Рассчитать»</p>
+          <p class="fc-calc__result-label">Расчетная вероятность летального исхода</p>
+          <p class="fc-calc__result-number" id="fc-calc-sepsis-cdi-mortality-result-number">—</p>
+          <p class="fc-calc__scdi-meta" id="fc-calc-sepsis-cdi-mortality-result-meta"></p>
+          <p class="fc-calc__scdi-binaries" id="fc-calc-sepsis-cdi-mortality-binaries" hidden></p>
+          <p class="fc-calc__result-desc" id="fc-calc-sepsis-cdi-mortality-result-desc"></p>
+        </div>
+      </div>
+
+      <div class="fc-calc__panel-section fc-calc__scdi-tcda-panel" id="fc-calc-sepsis-cdi-mortality-tcda-panel" hidden>
+        <div class="fc-calc__panel">
+          <div class="fc-calc__field">
+            <label>Концентрация токсина A Clostridioides difficile (TcdA) в сыворотке, пг/мл</label>
+            <div class="fc-calc__sofa-segment" role="radiogroup" aria-label="Концентрация TcdA">
+              <label class="fc-calc__sofa-segment-option">
+                <input type="radio" name="tcda" value="lt764" />
+                <span>Меньше 764,18 пг/мл</span>
+              </label>
+              <label class="fc-calc__sofa-segment-option">
+                <input type="radio" name="tcda" value="ge764" />
+                <span>764,18 пг/мл и более</span>
+              </label>
+            </div>
+            <span class="fc-calc__error" id="fc-calc-sepsis-cdi-mortality-tcda-error" role="alert"></span>
+          </div>
+          <p class="fc-calc__result-desc" id="fc-calc-sepsis-cdi-mortality-tcda-desc" hidden></p>
+        </div>
+      </div>
+    </div>
+
+    <details class="fc-calc__notes">
+      <summary class="fc-calc__notes-summary">
+        <span class="fc-calc__notes-title">Примечание</span>
+        <span class="fc-calc__notes-chevron" aria-hidden="true"></span>
+      </summary>
+      <div class="fc-calc__notes-body">
+        <p><strong>Учреждения-разработчики:</strong> учреждение образования «Гродненский государственный медицинский университет», учреждение здравоохранения «Гродненская университетская клиника»</p>
+        <p><strong>Авторы:</strong> Лемеш А.В., д.м.н., профессор Якубцевич Р.Э.</p>
+
+        <p><strong>Описание технологии использования метода</strong></p>
+        <p>Метод выполняют в два этапа (алгоритм 1).</p>
+        <p><strong>1-й этап. Первичная оценка риска госпитального летального исхода.</strong></p>
+        <p>На первом этапе у пациента с сепсисом и подтвержденной ИКД проводят первичную оценку риска госпитального летального исхода на основании клинических и лабораторных показателей, полученных в первые сутки появления клинических проявлений ИКД. Оценивают выраженность органной дисфункции по шкале SOFA в соответствии с клиническим протоколом «Оказание медицинской помощи пациентам в критических для жизни состояниях», утвержденным постановлением Министерства здравоохранения Республики Беларусь от 23.08.2021 № 99, регистрируют число эпизодов жидкого стула за 24 часа и определяют концентрацию ИЛ-6 в сыворотке крови.</p>
+        <p>Каждому показателю присваивают бинарное значение:</p>
+        <ul>
+          <li>A = 1 при SOFA ≥ 4 баллов; A = 0 при SOFA &lt; 4 баллов.</li>
+          <li>B = 1 при частоте жидкого стула ≥ 6 раз за 24 часа; B = 0 при частоте жидкого стула &lt; 6 раз за 24 часа.</li>
+          <li>C = 1 при ИЛ-6 ≥ 43,03 пг/мл; C = 0 при ИЛ-6 &lt; 43,03 пг/мл.</li>
+        </ul>
+        <p>Полученные значения A, B и C подставляют в уравнение бинарной логистической регрессии:</p>
+        <p>Z = −2,8003 + 0,3453 × A + 1,8543 × B + 2,5889 × C</p>
+        <p>Индивидуальную расчетную вероятность летального исхода (P) вычисляют по формуле:</p>
+        <p>P = e<sup>Z</sup> / (1 + e<sup>Z</sup>)</p>
+        <p>где e — основание натурального логарифма (приблизительно 2,72); Z — значение, полученное по уравнению регрессии. Значение P выражают в долях единицы.</p>
+        <p>При P &lt; 0,354 пациента относят к группе низкого риска летального исхода. При P ≥ 0,354 пациента относят к группе повышенной расчетной вероятности летального исхода и переходят ко второму этапу.</p>
+        <p><strong>2-й этап. Дополнительная оценка риска неблагоприятного исхода.</strong></p>
+        <p>При P ≥ 0,354 проводят взятие венозной крови для получения образца сыворотки и количественного определения TcdA методом иммуноферментного анализа в соответствии с инструкцией к применяемой тест-системе.</p>
+        <p>При TcdA &lt; 764,18 пг/мл дополнительный неблагоприятный прогностический признак не выявляют.</p>
+        <p>При TcdA ≥ 764,18 пг/мл выявляют дополнительный неблагоприятный прогностический признак, связанный с повышенной вероятностью летального исхода.</p>
+        <p>Результат определения TcdA не изменяет расчетное значение P и группу риска, установленную на первом этапе.</p>
+
+        <p><strong>Принятие управленческого решения</strong></p>
+        <p>При P &lt; 0,354 лечение сепсиса и ИКД продолжают в соответствии с действующими клиническими протоколами. Контроль клинического состояния, органной дисфункции и эффективности лечения проводят с учетом состояния пациента.</p>
+        <p>При P ≥ 0,354 оценивают эффективность лечения сепсиса и ИКД. Проверяют соответствие антибактериальной терапии сепсиса клиническому состоянию пациента и результатам микробиологических исследований, эффективность контроля источника инфекции и возможные причины прогрессирования органной дисфункции. По результатам оценки определяют необходимость коррекции лечения в соответствии с действующими клиническими протоколами.</p>
+        <p>При P ≥ 0,354 и TcdA &lt; 764,18 пг/мл дополнительный неблагоприятный прогностический признак не выявляют. Проводят мероприятия, предусмотренные для пациентов с P ≥ 0,354, без дополнительных мероприятий, обусловленных повышенной концентрацией TcdA.</p>
+        <p>При P ≥ 0,354 и TcdA ≥ 764,18 пг/мл в день получения результата дополнительно проводят оценку состояния пациента, включающую:</p>
+        <ol>
+          <li>Оценку выраженности органной дисфункции по шкале SOFA проводят в соответствии с Клиническим протоколом «Оказание медицинской помощи пациентам в критических для жизни состояниях», утвержденным постановлением Министерства здравоохранения Республики Беларусь от 23 августа 2021 г. № 99.</li>
+          <li>Проводят внеплановую оценку признаков осложненного течения ИКД, включая кишечную непроходимость, токсический мегаколон и перфорацию кишечника, с определением необходимости консультации врача-хирурга в соответствии с Клиническим протоколом «Диагностика и лечение пациентов (взрослое население) с инфекционными и паразитарными заболеваниями», утвержденным постановлением Министерства здравоохранения Республики Беларусь от 13 декабря 2018 г. № 94.</li>
+          <li>В день получения результата TcdA проводят внеплановую повторную оценку эффективности этиотропной терапии ИКД и ее соответствия тяжести заболевания с определением необходимости коррекции лечения в соответствии с Клиническим протоколом «Диагностика и лечение пациентов (взрослое население) с инфекционными и паразитарными заболеваниями», утвержденным постановлением Министерства здравоохранения Республики Беларусь от 13 декабря 2018 г. № 94, и методическими рекомендациями по снижению резистентности микроорганизмов к антимикробным лекарственным препаратам, утвержденными приказом Министерства здравоохранения Республики Беларусь от 6 мая 2026 г. № 522.</li>
+          <li>Выявляют антибактериальные препараты, способствующие развитию ИКД. Оценивают возможность оптимизации схемы лечения с учетом результатов микробиологических исследований и необходимости продолжения антибактериальной терапии сепсиса в соответствии с методическими рекомендациями по снижению резистентности микроорганизмов к антимикробным лекарственным препаратам, утвержденными приказом Министерства здравоохранения Республики Беларусь от 6 мая 2026 г. № 522.</li>
+          <li>Определяют необходимость внеплановой консультации врача-инфекциониста и (или) врача-клинического фармаколога для оценки и оптимизации антибактериальной терапии в соответствии с Инструкцией о порядке проведения врачебных консультаций (консилиумов), утвержденной постановлением Министерства здравоохранения Республики Беларусь от 20 декабря 2008 г. № 224.</li>
+        </ol>
+        <p><strong>Алгоритм применения метода медицинской профилактики неблагоприятного исхода у пациентов с сепсисом и ИКД</strong></p>
+        <p>Взрослый пациент с сепсисом и подтвержденной ИКД.</p>
+        <p><strong>1-й этап. Первичная оценка риска госпитального летального исхода</strong></p>
+        <p>Оценка SOFA, число эпизодов жидкого стула за 24 часа, концентрация ИЛ-6 в сыворотке крови.</p>
+        <p>Расчёт индивидуальной вероятности госпитального летального исхода P.</p>
+        <p><strong>P &lt; 0,354:</strong> продолжают лечение сепсиса и ИКД по действующим клиническим протоколам. Ко 2-му этапу метода не переходят.</p>
+        <p><strong>P ≥ 0,354:</strong> оценивают эффективность лечения сепсиса и ИКД, адекватность антибактериальной терапии, эффективность контроля источника инфекции и возможные причины прогрессирования органной дисфункции. По результатам определяют необходимость коррекции лечения.</p>
+        <p><strong>2-й этап. Дополнительная оценка риска неблагоприятного исхода</strong></p>
+        <p>Количественное определение TcdA методом ИФА.</p>
+        <p><strong>TcdA &lt; 764,18 пг/мл:</strong> дополнительный неблагоприятный прогностический признак не выявлен. Продолжают мероприятия, предусмотренные при P ≥ 0,354.</p>
+        <p><strong>TcdA ≥ 764,18 пг/мл:</strong> в день получения результата дополнительно:</p>
+        <ol>
+          <li>Оценивают органную дисфункцию по SOFA в динамике (клинический протокол 1).</li>
+          <li>Оценивают признаки осложнений ИКД (кишечная непроходимость, токсический мегаколон, перфорация); по показаниям привлекают врача-хирурга (клинический протокол 2).</li>
+          <li>Внепланово оценивают эффективность этиотропной терапии ИКД и необходимость её коррекции (клинический протокол 2 и методические рекомендации).</li>
+          <li>Повторно оценивают антибактериальную терапию сепсиса, выявляют препараты, способствующие развитию ИКД, и возможность оптимизации лечения (методические рекомендации).</li>
+          <li>Определяют необходимость внеплановой консультации врача-инфекциониста и (или) врача-клинического фармаколога (инструкция).</li>
+        </ol>
+
+        <p><strong>Сокращения</strong></p>
+        <ul>
+          <li>TcdA — токсин A Clostridioides difficile</li>
+          <li>ИКД — инфекция, вызванная Clostridioides difficile</li>
+          <li>SOFA (Sequential Organ Failure Assessment) — шкала оценки органной дисфункции</li>
+          <li>ИЛ-6 — интерлейкин-6</li>
+          <li>P — расчетная вероятность госпитального летального исхода</li>
+          <li>ИФА — иммуноферментный анализ</li>
+        </ul>
+
+        <p><strong>Нормативные документы</strong></p>
+        <ol>
+          <li>Клинический протокол 1: постановление Министерства здравоохранения Республики Беларусь от 23 августа 2021 г. № 99, клинический протокол «Оказание медицинской помощи пациентам в критических для жизни состояниях».</li>
+          <li>Клинический протокол 2: постановление Министерства здравоохранения Республики Беларусь от 13 декабря 2018 г. № 94, клинический протокол «Диагностика и лечение пациентов (взрослое население) с инфекционными и паразитарными заболеваниями».</li>
+          <li>Методические рекомендации: приказ Министерства здравоохранения Республики Беларусь от 6 мая 2026 г. № 522 «Об утверждении методических рекомендаций по снижению резистентности микроорганизмов к антимикробным лекарственным препаратам».</li>
+          <li>Инструкция: постановление Министерства здравоохранения Республики Беларусь от 20 декабря 2008 г. № 224 «Об утверждении Инструкции о порядке проведения врачебных консультаций (консилиумов)».</li>
+        </ol>
+      </div>
+    </details>
+  </div>
+
+  <footer class="fc-calc__foot">
+    <p class="fc-calc__disclaimer">
+      Справочно-информационный характер. Не заменяет консультацию врача и не служит основанием для самостоятельного назначения лечения.
+    </p>
+  </footer>
+
+  <script>
+(function () {
+  var root = document.querySelector('.fc-calc[data-calculator="sepsis-cdi-mortality"]');
+  if (!root) return;
+
+  var form = root.querySelector('#fc-calc-sepsis-cdi-mortality-form');
+  var resultBox = root.querySelector('#fc-calc-sepsis-cdi-mortality-result');
+  var numberEl = root.querySelector('#fc-calc-sepsis-cdi-mortality-result-number');
+  var descEl = root.querySelector('#fc-calc-sepsis-cdi-mortality-result-desc');
+  var metaEl = root.querySelector('#fc-calc-sepsis-cdi-mortality-result-meta');
+  var binariesEl = root.querySelector('#fc-calc-sepsis-cdi-mortality-binaries');
+  var tcdaPanel = root.querySelector('#fc-calc-sepsis-cdi-mortality-tcda-panel');
+  var tcdaDescEl = root.querySelector('#fc-calc-sepsis-cdi-mortality-tcda-desc');
+  var pointsPanel = root.querySelector('#fc-calc-sepsis-cdi-mortality-sofa-points');
+  var calcPanel = root.querySelector('#fc-calc-sepsis-cdi-mortality-sofa-calc');
+  var sofaModeBtns = root.querySelectorAll('.fc-calc__scdi-sofa-mode');
+  var sofaLiveEl = root.querySelector('#fc-calc-sepsis-cdi-mortality-sofa-live');
+  var sofaMode = 'points';
+  var lastPrimary = null;
+
+  var fields = {
+    sofa: root.querySelector('#fc-calc-sepsis-cdi-mortality-sofa')
+  };
+  var errors = {
+    sofa: root.querySelector('#fc-calc-sepsis-cdi-mortality-sofa-error'),
+    stool: root.querySelector('#fc-calc-sepsis-cdi-mortality-stool-error'),
+    il6: root.querySelector('#fc-calc-sepsis-cdi-mortality-il6-error'),
+    sofaCalc: root.querySelector('#fc-calc-sepsis-cdi-mortality-sofa-calc-error')
+  };
+
+  var THRESHOLDS = { sofa: 4, stool: 6, il6: 43.03, pCutoff: 0.354, tcda: 764.18 };
+  var COEF = { intercept: -2.8003, a: 0.3453, b: 1.8543, c: 2.5889 };
+  var SOFA2_SYSTEMS = ['brain', 'respiration', 'cardiovascular', 'liver', 'kidney', 'hemostasis'];
+
+  function clearErrors() {
+    Object.keys(errors).forEach(function (k) {
+      if (errors[k]) errors[k].textContent = '';
+    });
+  }
+
+  function parseNumber(raw) {
+    if (raw === undefined || raw === null || String(raw).trim() === '') return null;
+    var n = Number(String(raw).replace(',', '.'));
+    return Number.isFinite(n) ? n : null;
+  }
+
+  function parseRequired(raw, label) {
+    if (raw === undefined || raw === null || String(raw).trim() === '') {
+      return { error: 'Укажите ' + label };
+    }
+    var n = parseNumber(raw);
+    if (n == null) return { error: label + ': введите число' };
+    return { value: n };
+  }
+
+  function getSofa2Points(systemId) {
+    var select = root.querySelector('#fc-calc-sepsis-cdi-mortality-sofa2-' + systemId);
+    if (!select || select.value === '') return null;
+    var points = Number(select.value);
+    return Number.isInteger(points) ? points : null;
+  }
+
+  function computeSofa2Total() {
+    var total = 0;
+    for (var i = 0; i < SOFA2_SYSTEMS.length; i++) {
+      var points = getSofa2Points(SOFA2_SYSTEMS[i]);
+      if (points == null) return { status: 'INVALID' };
+      total += points;
+    }
+    return { status: 'OK', total: total };
+  }
+
+  function updateSofaLive() {
+    if (sofaMode !== 'calc' || !sofaLiveEl) return;
+    var out = computeSofa2Total();
+    sofaLiveEl.textContent =
+      out.status === 'OK'
+        ? 'SOFA сейчас: ' + out.total + ' баллов'
+        : 'SOFA: заполните все системы';
+  }
+
+  function setSofaMode(mode) {
+    sofaMode = mode;
+    for (var i = 0; i < sofaModeBtns.length; i++) {
+      var on = sofaModeBtns[i].getAttribute('data-sofa-mode') === mode;
+      sofaModeBtns[i].classList.toggle('is-active', on);
+      sofaModeBtns[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    if (pointsPanel) pointsPanel.hidden = mode !== 'points';
+    if (calcPanel) calcPanel.hidden = mode !== 'calc';
+    clearErrors();
+    clearResult();
+    updateSofaLive();
+  }
+
+  function calculate(input) {
+    var sofaValue = null;
+    var err = {};
+
+    if (sofaMode === 'calc') {
+      var sofaOut = computeSofa2Total();
+      if (sofaOut.status !== 'OK') {
+        err.sofaCalc = 'Заполните все компоненты шкалы SOFA';
+      } else {
+        sofaValue = sofaOut.total;
+      }
+    } else {
+      var sofaParsed = parseRequired(input.sofa, 'SOFA');
+      if (sofaParsed.error) err.sofa = sofaParsed.error;
+      else if (sofaParsed.value < 0 || sofaParsed.value > 24) err.sofa = 'SOFA: допустимо 0–24';
+      else sofaValue = sofaParsed.value;
+    }
+
+    var stoolValue = null;
+    if (!input.stool) err.stool = 'Укажите частоту жидкого стула';
+    else if (input.stool === 'lt6') stoolValue = 5;
+    else if (input.stool === 'ge6') stoolValue = 6;
+    else err.stool = 'Укажите частоту жидкого стула';
+
+    var il6Value = null;
+    if (!input.il6) err.il6 = 'Укажите концентрацию IL-6';
+    else if (input.il6 === 'lt43') il6Value = 43.02;
+    else if (input.il6 === 'ge43') il6Value = 43.03;
+    else err.il6 = 'Укажите концентрацию IL-6';
+
+    if (Object.keys(err).length) return { status: 'ERROR', errors: err };
+
+    var a = sofaValue >= THRESHOLDS.sofa ? 1 : 0;
+    var b = stoolValue >= THRESHOLDS.stool ? 1 : 0;
+    var c = il6Value >= THRESHOLDS.il6 ? 1 : 0;
+    var z = COEF.intercept + COEF.a * a + COEF.b * b + COEF.c * c;
+    var ez = Math.exp(z);
+    var p = ez / (1 + ez);
+    var needTcda = p >= THRESHOLDS.pCutoff;
+    var category = needTcda ? 'high' : 'low';
+    var interpretation = needTcda
+      ? 'P ≥ 0,354. Оценивают эффективность лечения сепсиса и ИКД, адекватность антибактериальной терапии, эффективность контроля источника инфекции и возможные причины прогрессирования органной дисфункции. По результатам определяют необходимость коррекции лечения. Для уточнения прогноза укажите концентрацию TcdA в сыворотке крови.'
+      : 'P < 0,354. Продолжают лечение сепсиса и ИКД по действующим клиническим протоколам. Ко 2-му этапу метода не переходят.';
+
+    return {
+      status: 'OK',
+      sofa: sofaValue,
+      sofaMode: sofaMode,
+      a: a,
+      b: b,
+      c: c,
+      z: Math.round(z * 1e6) / 1e6,
+      p: Math.round(p * 1e6) / 1e6,
+      pPercent: Math.round(p * 1000) / 10,
+      needTcda: needTcda,
+      category: category,
+      interpretation: interpretation
+    };
+  }
+
+  function interpretTcdaChoice(value) {
+    if (value === 'lt764') {
+      return {
+        category: 'high',
+        title: 'Дополнительный неблагоприятный прогностический признак не выявлен.',
+        body: 'Продолжают мероприятия, предусмотренные при P ≥ 0,354.'
+      };
+    }
+    if (value === 'ge764') {
+      return {
+        category: 'critical',
+        title: 'Дополнительный неблагоприятный прогностический признак.',
+        body: 'В день получения результата дополнительно:',
+        steps: [
+          'Оценивают органную дисфункцию по SOFA в динамике (клинический протокол 1).',
+          'Оценивают признаки осложнений ИКД (кишечная непроходимость, токсический мегаколон, перфорация); по показаниям привлекают врача-хирурга (клинический протокол 2).',
+          'Внепланово оценивают эффективность этиотропной терапии ИКД и необходимость её коррекции (клинический протокол 2 и методические рекомендации).',
+          'Повторно оценивают антибактериальную терапию сепсиса, выявляют препараты, способствующие развитию ИКД, и возможность оптимизации лечения (методические рекомендации).',
+          'Определяют необходимость внеплановой консультации врача-инфекциониста и (или) врача-клинического фармаколога (инструкция).'
+        ]
+      };
+    }
+    return null;
+  }
+
+  function renderTcdaDesc(info) {
+    if (!tcdaDescEl) return;
+    tcdaDescEl.hidden = false;
+    tcdaDescEl.className = 'fc-calc__result-desc';
+    tcdaDescEl.textContent = '';
+    var title = document.createElement('span');
+    title.className = 'fc-calc__scdi-tcda-title fc-calc__result-number--' + info.category;
+    title.textContent = info.title;
+    tcdaDescEl.appendChild(title);
+    if (info.body) {
+      tcdaDescEl.appendChild(document.createElement('br'));
+      var body = document.createElement('span');
+      body.className = 'fc-calc__scdi-tcda-body';
+      body.textContent = info.body;
+      tcdaDescEl.appendChild(body);
+    }
+    if (info.steps && info.steps.length) {
+      var list = document.createElement('ol');
+      list.className = 'fc-calc__scdi-tcda-steps';
+      for (var i = 0; i < info.steps.length; i++) {
+        var item = document.createElement('li');
+        item.textContent = info.steps[i];
+        list.appendChild(item);
+      }
+      tcdaDescEl.appendChild(list);
+    }
+  }
+
+  function resetTcdaUi() {
+    if (!tcdaPanel) return;
+    tcdaPanel.hidden = true;
+    var radios = root.querySelectorAll('input[name="tcda"]');
+    for (var i = 0; i < radios.length; i++) radios[i].checked = false;
+    if (tcdaDescEl) {
+      tcdaDescEl.hidden = true;
+      tcdaDescEl.textContent = '';
+      tcdaDescEl.className = 'fc-calc__result-desc';
+    }
+  }
+
+  function applyTcdaChoice() {
+    if (!lastPrimary || !lastPrimary.needTcda) return;
+    var checked = root.querySelector('input[name="tcda"]:checked');
+    var info = checked ? interpretTcdaChoice(checked.value) : null;
+    if (!info) {
+      if (tcdaDescEl) {
+        tcdaDescEl.hidden = true;
+        tcdaDescEl.textContent = '';
+      }
+      numberEl.className = 'fc-calc__result-number fc-calc__result-number--' + lastPrimary.category;
+      descEl.textContent = lastPrimary.interpretation;
+      return;
+    }
+    numberEl.className = 'fc-calc__result-number fc-calc__result-number--' + info.category;
+    descEl.textContent = lastPrimary.interpretation;
+    renderTcdaDesc(info);
+  }
+
+  function showErrors(map) {
+    clearErrors();
+    Object.keys(map || {}).forEach(function (k) {
+      if (errors[k]) errors[k].textContent = map[k];
+    });
+  }
+
+  function clearResult() {
+    lastPrimary = null;
+    resultBox.classList.add('fc-calc__result--empty');
+    numberEl.textContent = '—';
+    numberEl.className = 'fc-calc__result-number';
+    descEl.textContent = '';
+    if (metaEl) {
+      metaEl.hidden = true;
+      metaEl.textContent = '';
+    }
+    if (binariesEl) {
+      binariesEl.hidden = true;
+      binariesEl.textContent = '';
+    }
+    resetTcdaUi();
+  }
+
+  function showResult(out) {
+    lastPrimary = out;
+    resultBox.classList.remove('fc-calc__result--empty');
+    numberEl.textContent = 'P = ' + String(out.p).replace('.', ',');
+    numberEl.className = 'fc-calc__result-number fc-calc__result-number--' + out.category;
+    descEl.textContent = out.interpretation;
+    if (metaEl) {
+      metaEl.hidden = true;
+      metaEl.textContent = '';
+    }
+    if (binariesEl) {
+      binariesEl.hidden = true;
+      binariesEl.textContent = '';
+    }
+    if (out.sofaMode === 'calc' && fields.sofa) {
+      fields.sofa.value = String(out.sofa);
+    }
+    if (tcdaPanel) {
+      if (out.needTcda) {
+        tcdaPanel.hidden = false;
+        applyTcdaChoice();
+      } else {
+        resetTcdaUi();
+      }
+    }
+  }
+
+  function readInput() {
+    var stoolChecked = form.querySelector('input[name="stool"]:checked');
+    var il6Checked = form.querySelector('input[name="il6"]:checked');
+    return {
+      sofa: fields.sofa.value,
+      stool: stoolChecked ? stoolChecked.value : '',
+      il6: il6Checked ? il6Checked.value : ''
+    };
+  }
+
+  for (var mi = 0; mi < sofaModeBtns.length; mi++) {
+    sofaModeBtns[mi].addEventListener('click', function (e) {
+      setSofaMode(e.currentTarget.getAttribute('data-sofa-mode'));
+    });
+  }
+
+  form.addEventListener('input', function () {
+    clearErrors();
+    clearResult();
+    updateSofaLive();
+  });
+  form.addEventListener('change', function () {
+    clearErrors();
+    clearResult();
+    updateSofaLive();
+  });
+
+  if (tcdaPanel) {
+    tcdaPanel.addEventListener('change', function (e) {
+      if (!e.target || e.target.name !== 'tcda') return;
+      applyTcdaChoice();
+    });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var out = calculate(readInput());
+    if (out.status === 'ERROR') {
+      showErrors(out.errors);
+      clearResult();
+      return;
+    }
+    clearErrors();
+    showResult(out);
+  });
+
+  setSofaMode('points');
+  clearResult();
+})();
+  </script>
+</div>

@@ -1,6 +1,6 @@
 <!--
   Публикация: скопировать ВЕСЬ файл в админку FarmConsilium → «HTML-код (виджет, калькулятор)».
-  Название: Расчёт ХС ЛПНП
+  Название: Расчёт ХС ЛНП (Холестерин липопротеиды низкой плотности)
   Сборка: 2026-06-09m
 -->
 <div class="fc-calc" data-calculator="martin-ldl" data-build="2026-06-09m">
@@ -833,6 +833,13 @@
   color: var(--fc-text);
 }
 
+.fc-calc[data-calculator="martin-ldl"] #fc-calc-martin-ldl-aip-risk {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--fc-text);
+}
+
 .fc-calc[data-calculator="martin-ldl"] #fc-calc-martin-ldl-warning {
   margin: 14px 0 0;
   font-size: 14px;
@@ -855,8 +862,8 @@
   <div class="fc-calc__card">
     <div class="fc-calc__layout">
       <header class="fc-calc__head">
-        <h2 class="fc-calc__title">Расчёт ХС ЛПНП</h2>
-        <p class="fc-calc__hint">Формулы Мартина-Хопкинса, Сэмпсона и Фридвальда (ммоль/л)</p>
+        <h2 class="fc-calc__title">Расчёт ХС ЛНП (Холестерин липопротеиды низкой плотности)</h2>
+        <p class="fc-calc__hint">Формулы Мартина-Хопкинса, Сэмпсона, Фридвальда и атерогенный индекс плазмы (AIP)</p>
       </header>
 
       <div class="fc-calc__body">
@@ -870,7 +877,7 @@
                 <span class="fc-calc__error" id="fc-calc-martin-ldl-total-error" role="alert"></span>
               </div>
               <div class="fc-calc__noa-field">
-                <label class="fc-calc__noa-field-label" for="fc-calc-martin-ldl-hdl">ХС ЛПВП</label>
+                <label class="fc-calc__noa-field-label" for="fc-calc-martin-ldl-hdl">ХС ЛВП</label>
                 <input type="number" class="fc-calc__noa-field-input" id="fc-calc-martin-ldl-hdl" name="hdl" inputmode="decimal" min="0" step="any" placeholder="ммоль/л" required />
                 <span class="fc-calc__error" id="fc-calc-martin-ldl-hdl-error" role="alert"></span>
               </div>
@@ -886,7 +893,7 @@
             <div class="fc-calc__panel fc-calc__noa-panel">
               <h3 class="fc-calc__panel-heading">Результат:</h3>
           <div class="fc-calc__noa-ldl">
-            <p class="fc-calc__noa-ldl-title">ХС ЛПНП (1)</p>
+            <p class="fc-calc__noa-ldl-title">ХС ЛНП (1)</p>
             <div class="fc-calc__noa-ldl-value-row">
               <span class="fc-calc__noa-ldl-value" id="fc-calc-martin-ldl-martin">—</span>
               <span class="fc-calc__noa-ldl-unit">ммоль/л</span>
@@ -894,7 +901,7 @@
             <p class="fc-calc__noa-ldl-formula">Формула Мартина-Хопкинса</p>
           </div>
           <div class="fc-calc__noa-ldl">
-            <p class="fc-calc__noa-ldl-title">ХС ЛПНП (2)</p>
+            <p class="fc-calc__noa-ldl-title">ХС ЛНП (2)</p>
             <div class="fc-calc__noa-ldl-value-row">
               <span class="fc-calc__noa-ldl-value" id="fc-calc-martin-ldl-sampson">—</span>
               <span class="fc-calc__noa-ldl-unit">ммоль/л</span>
@@ -902,13 +909,20 @@
             <p class="fc-calc__noa-ldl-formula">Формула Сэмпсона</p>
           </div>
           <div class="fc-calc__noa-ldl">
-            <p class="fc-calc__noa-ldl-title">ХС ЛПНП (3)</p>
+            <p class="fc-calc__noa-ldl-title">ХС ЛНП (3)</p>
             <div class="fc-calc__noa-ldl-value-row">
               <span class="fc-calc__noa-ldl-value" id="fc-calc-martin-ldl-friedewald">—</span>
               <span class="fc-calc__noa-ldl-unit">ммоль/л</span>
             </div>
             <p class="fc-calc__noa-ldl-formula">Формула Фридвальда</p>
           </div>
+              <div class="fc-calc__noa-ldl">
+                <p class="fc-calc__noa-ldl-title">Атерогенный индекс плазмы (AIP)</p>
+                <div class="fc-calc__noa-ldl-value-row">
+                  <span class="fc-calc__noa-ldl-value" id="fc-calc-martin-ldl-aip">—</span>
+                </div>
+                <p class="fc-calc__result-desc" id="fc-calc-martin-ldl-aip-risk"></p>
+              </div>
               <p class="fc-calc__result-desc" id="fc-calc-martin-ldl-warning"></p>
             </div>
           </div>
@@ -929,14 +943,17 @@
       </summary>
       <div class="fc-calc__notes-body">
         <p>Все значения вводятся и рассчитываются в ммоль/л.</p>
-        <p><strong>Формула Мартина-Хопкинса (NOA):</strong> ХС ЛПНП = неЛПВП − ТГ / (K × 0,43658), неЛПВП = ОХ − ЛПВП. K — из таблицы по триглицеридам (мг/дл).</p>
-        <p>Формула Мартина-Хопкинса повышает точность определения уровня ХС ЛПНП при его низкой концентрации, но не может быть применима при концентрации триглицеридов ≥4,5 ммоль/л.</p>
-        <p><strong>Формула Сэмпсона (NOA):</strong> ХС ЛПНП = ОХ / 0,948 − ЛПВП / 0,971 − (ТГ / 3,74 + ТГ × неЛПВП / 24,16 − ТГ² / 79,36) − 0,244 (ммоль/л).</p>
-        <p>Формула Сэмпсона может быть использована для расчёта ХС ЛПНП как при нормальном, так и при повышенном уровне триглицеридов.</p>
-        <p><strong>Формула Фридвальда:</strong> ХС ЛПНП = ОХС − ЛПВП − ТГ / 2,2.</p>
-        <p>Формула Фридвальда позволяет получить значения ХС ЛПНП, сопоставимые с прямым измерением, при уровне триглицеридов до 4,5 ммоль/л.</p>
+        <p><strong>Формула Мартина-Хопкинса (NOA):</strong> ХС ЛНП = неЛВП − ТГ / (K × 0,43658), неЛВП = ОХ − ЛВП. K — из таблицы по триглицеридам (мг/дл).</p>
+        <p>Формула Мартина-Хопкинса повышает точность определения уровня ХС ЛНП при его низкой концентрации, но не может быть применима при концентрации триглицеридов ≥4,5 ммоль/л.</p>
+        <p><strong>Формула Сэмпсона (NOA):</strong> ХС ЛНП = ОХ / 0,948 − ЛВП / 0,971 − (ТГ / 3,74 + ТГ × неЛВП / 24,16 − ТГ² / 79,36) − 0,244 (ммоль/л).</p>
+        <p>Формула Сэмпсона может быть использована для расчёта ХС ЛНП как при нормальном, так и при повышенном уровне триглицеридов.</p>
+        <p><strong>Формула Фридвальда:</strong> ХС ЛНП = ОХС − ЛВП − ТГ / 2,2.</p>
+        <p>Формула Фридвальда позволяет получить значения ХС ЛНП, сопоставимые с прямым измерением, при уровне триглицеридов до 4,5 ммоль/л.</p>
+        <p><strong>Атерогенный индекс плазмы (AIP):</strong> AIP = log<sub>10</sub>(ТГ / ЛВП), где ТГ и ЛВП в ммоль/л. Отражает баланс между триглицеридами и ХС ЛВП.</p>
+        <p>Интерпретация риска: низкий — AIP от −0,3 до 0,1; средний — от 0,1 до 0,24; высокий — выше 0,24.</p>
         <p>Результаты выводятся с точностью до 2 знаков после запятой (без округления в большую сторону).</p>
-        <p class="fc-calc__hint">Калькулятор для медицинских специалистов. Не заменяет клиническое решение врача.</p>
+        <p><strong>Источники:</strong></p>
+        <p>1. Dobiásová M, Frohlich J. The plasma parameter log (TG/HDL-C) as an atherogenic index: correlation with lipoprotein particle size and esterification rate in apoB-lipoprotein-depleted plasma (FER(HDL)). Clin Biochem. 2001 Oct;34(7):583-8. doi: 10.1016/s0009-9120(01)00263-6. PMID: 11738396.</p>
       </div>
     </details>
   </div>
@@ -1010,6 +1027,8 @@
       var martinOut = root.querySelector('#fc-calc-martin-ldl-martin');
       var sampsonOut = root.querySelector('#fc-calc-martin-ldl-sampson');
       var friedewaldOut = root.querySelector('#fc-calc-martin-ldl-friedewald');
+      var aipOut = root.querySelector('#fc-calc-martin-ldl-aip');
+      var aipRiskOut = root.querySelector('#fc-calc-martin-ldl-aip-risk');
       var warningOut = root.querySelector('#fc-calc-martin-ldl-warning');
 
       function parsePositive(value) {
@@ -1064,6 +1083,32 @@
         return tcMmol - hdlMmol - tgMmol / 2.2;
       }
 
+      function aipIndex(tgMmol, hdlMmol) {
+        return Math.log10(tgMmol / hdlMmol);
+      }
+
+      function aipRisk(aip) {
+        if (aip < 0.1) {
+          return {
+            category: 'low',
+            label: 'Низкий риск',
+            text: 'Низкий риск (AIP от −0,3 до 0,1): благоприятный липидный профиль.',
+          };
+        }
+        if (aip <= 0.24) {
+          return {
+            category: 'medium',
+            label: 'Средний риск',
+            text: 'Средний риск (AIP от 0,1 до 0,24): умеренный риск сердечно-сосудистых заболеваний.',
+          };
+        }
+        return {
+          category: 'high',
+          label: 'Высокий риск',
+          text: 'Высокий риск (AIP выше 0,24): повышенный риск атеросклероза и связанных осложнений.',
+        };
+      }
+
       function hideResult() {
         resultWrap.classList.add('fc-calc__result-wrap--hidden');
       }
@@ -1102,10 +1147,16 @@
           warnings.push('При триглицеридах > 9 ммоль/л формула Сэмпсона не применима');
         }
 
+        var aip = truncTo2(aipIndex(tgMmol, hdlMmol));
+        var risk = aipRisk(aip);
+
         return {
           martinLdl: truncTo2(martinLdlMmol(tcMmol, hdlMmol, tgMmol)),
           sampsonLdl: truncTo2(sampsonLdlMmol(tcMmol, hdlMmol, tgMmol)),
           friedewaldLdl: truncTo2(friedewaldLdlMmol(tcMmol, hdlMmol, tgMmol)),
+          aip: aip,
+          aipLabel: risk.label,
+          aipInterpretation: risk.text,
           warnings: warnings,
         };
       }
@@ -1133,7 +1184,7 @@
             totalError.textContent = 'Укажите холестерин';
           }
           if (!parsePositive(hdlInput.value)) {
-            hdlError.textContent = 'Укажите ХС ЛПВП';
+            hdlError.textContent = 'Укажите ХС ЛВП';
           }
           if (!parsePositive(tgInput.value)) {
             tgError.textContent = 'Укажите триглицериды';
@@ -1146,6 +1197,8 @@
           martinOut.textContent = formatNum(out.martinLdl);
           sampsonOut.textContent = formatNum(out.sampsonLdl);
           friedewaldOut.textContent = formatNum(out.friedewaldLdl);
+          if (aipOut) aipOut.textContent = formatNum(out.aip);
+          if (aipRiskOut) aipRiskOut.textContent = out.aipInterpretation;
           if (warningOut) {
             warningOut.textContent = out.warnings.join(' ');
           }

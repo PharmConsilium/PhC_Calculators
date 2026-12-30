@@ -1,0 +1,36 @@
+{
+  "slug": "phototherapy-neonatal",
+  "source": "Birth-weight bilirubin thresholds for phototherapy and exchange transfusion",
+  "cases": [
+    {
+      "name": "lt1500 below photo",
+      "input": { "weightG": 1200, "bilirubinUmol": 70 },
+      "expected": { "status": "OK", "bandId": "lt1500", "category": "none" }
+    },
+    {
+      "name": "lt1500 photo risk zone",
+      "input": { "weightG": 1400, "bilirubinUmol": 100 },
+      "expected": { "status": "OK", "category": "photo-risk", "title": "Рассмотреть фототерапию" }
+    },
+    {
+      "name": "1500-1999 photo indicated",
+      "input": { "weightG": 1800, "bilirubinUmol": 210 },
+      "expected": { "status": "OK", "bandId": "1500-1999", "category": "photo" }
+    },
+    {
+      "name": "2000-2500 opc risk",
+      "input": { "weightG": 2500, "bilirubinUmol": 320 },
+      "expected": { "status": "OK", "bandId": "2000-2500", "category": "opc-risk" }
+    },
+    {
+      "name": "gt2500 opc indicated",
+      "input": { "weightG": 3200, "bilirubinUmol": 380 },
+      "expected": { "status": "OK", "bandId": "gt2500", "category": "opc" }
+    },
+    {
+      "name": "boundary 1500 starts second band",
+      "input": { "weightG": 1500, "bilirubinUmol": 150 },
+      "expected": { "status": "OK", "bandId": "1500-1999", "category": "photo-risk" }
+    }
+  ]
+}

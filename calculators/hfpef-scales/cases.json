@@ -1,0 +1,122 @@
+{
+  "slug": "hfpef-scales",
+  "source": "КП МЗ РБ 28.04.2026 № 46",
+  "cases": [
+    {
+      "name": "H2FPEF score 0 low",
+      "input": {
+        "version": "h2fpef",
+        "heavy": "no",
+        "hypertensive": "no",
+        "fibrillation": "no",
+        "pulmonary": "no",
+        "elder": "no",
+        "filling": "no"
+      },
+      "expected": {
+        "total": 0,
+        "category": "low"
+      }
+    },
+    {
+      "name": "H2FPEF score 1 low",
+      "input": {
+        "version": "h2fpef",
+        "heavy": "no",
+        "hypertensive": "yes",
+        "fibrillation": "no",
+        "pulmonary": "no",
+        "elder": "no",
+        "filling": "no"
+      },
+      "expected": {
+        "total": 1,
+        "category": "low"
+      }
+    },
+    {
+      "name": "H2FPEF score 5 intermediate",
+      "input": {
+        "version": "h2fpef",
+        "heavy": "yes",
+        "hypertensive": "no",
+        "fibrillation": "yes",
+        "pulmonary": "no",
+        "elder": "no",
+        "filling": "no"
+      },
+      "expected": {
+        "total": 5,
+        "category": "intermediate"
+      }
+    },
+    {
+      "name": "H2FPEF score 9 high",
+      "input": {
+        "version": "h2fpef",
+        "heavy": "yes",
+        "hypertensive": "yes",
+        "fibrillation": "yes",
+        "pulmonary": "yes",
+        "elder": "yes",
+        "filling": "yes"
+      },
+      "expected": {
+        "total": 9,
+        "category": "high"
+      }
+    },
+    {
+      "name": "HFA-PEFF all none low",
+      "input": {
+        "version": "hfa-peff",
+        "functional": "none",
+        "morphological": "none",
+        "biomarkers": "none"
+      },
+      "expected": {
+        "total": 0,
+        "category": "low"
+      }
+    },
+    {
+      "name": "HFA-PEFF three minor intermediate",
+      "input": {
+        "version": "hfa-peff",
+        "functional": "minor",
+        "morphological": "minor",
+        "biomarkers": "minor"
+      },
+      "expected": {
+        "total": 3,
+        "category": "intermediate"
+      }
+    },
+    {
+      "name": "HFA-PEFF two major one minor high",
+      "input": {
+        "version": "hfa-peff",
+        "functional": "major",
+        "morphological": "major",
+        "biomarkers": "minor"
+      },
+      "expected": {
+        "total": 5,
+        "category": "high"
+      }
+    },
+    {
+      "name": "HFA-PEFF max 6 high",
+      "input": {
+        "version": "hfa-peff",
+        "functional": "major",
+        "morphological": "major",
+        "biomarkers": "major"
+      },
+      "expected": {
+        "total": 6,
+        "category": "high"
+      }
+    }
+  ]
+}

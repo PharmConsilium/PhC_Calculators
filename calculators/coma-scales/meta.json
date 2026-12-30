@@ -1,0 +1,8 @@
+{
+  "slug": "coma-scales",
+  "title": "Шкала комы Глазго и шкала FOUR — в одном калькуляторе",
+  "sitePath": "/calculator/coma-scales",
+  "description": "Мульти-калькулятор шкал комы: Глазго (GCS) и FOUR. Оценка уровня сознания у пациентов, в том числе интубированных.",
+  "source": "Агрегатор: glasgow-coma, mayo-coma",
+  "complexity": "B"
+}

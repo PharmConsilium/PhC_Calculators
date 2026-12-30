@@ -65,13 +65,10 @@
     return 'Число не в корректном интервале ' + limits.min + ' - ' + limits.max;
   }
 
-  function formatNum(n) {
-    return String(n).replace('.', ',');
-  }
-
   function hideResult(mode) {
     var wrap = root.querySelector('#fc-calc-sofa-result-' + mode);
     if (wrap) wrap.classList.add('fc-calc__result-wrap--hidden');
+    if (mode === 'sofa') hideSofaMortality();
   }
 
   function isFieldValid(input, limits, allowZero) {
@@ -167,14 +164,53 @@
   }
 
   function interpretSofa(total) {
-    if (total >= 10) return 'Тяжёлая органная недостаточность';
-    if (total >= 6) return 'Умеренная органная дисфункция';
-    if (total >= 2) return 'Лёгкая органная дисфункция';
-    return 'Минимальная органная дисфункция';
+    if (total >= 10) {
+      return { category: 'severe', interpretation: 'Тяжёлая органная недостаточность' };
+    }
+    if (total >= 6) {
+      return { category: 'moderate', interpretation: 'Умеренная органная дисфункция' };
+    }
+    if (total >= 2) {
+      return { category: 'mild', interpretation: 'Лёгкая органная дисфункция' };
+    }
+    return { category: 'minimal', interpretation: 'Минимальная органная дисфункция' };
+  }
+
+  var SOFA_MORTALITY = [
+    { max: 1, band: '0–1,0', rate: '1,2%' },
+    { max: 2, band: '1,1–2,0', rate: '5,4%' },
+    { max: 3, band: '2,1–3,0', rate: '20,0%' },
+    { max: 4, band: '3,1–4,0', rate: '36,1%' },
+    { max: 5, band: '4,1–5,0', rate: '73,1%' },
+    { max: Infinity, band: '> 5,1', rate: '84,4%' },
+  ];
+
+  function sofaMortality(total) {
+    for (var i = 0; i < SOFA_MORTALITY.length; i++) {
+      if (total <= SOFA_MORTALITY[i].max) return SOFA_MORTALITY[i];
+    }
+    return SOFA_MORTALITY[SOFA_MORTALITY.length - 1];
+  }
+
+  function showSofaMortality(total) {
+    var wrap = root.querySelector('#fc-calc-sofa-mortality-hint');
+    var body = root.querySelector('#fc-calc-sofa-mortality-body');
+    if (!wrap || !body) return;
+    var row = sofaMortality(total);
+    body.innerHTML = '<tr><td>' + row.band + '</td><td>' + row.rate + '</td></tr>';
+    wrap.hidden = false;
+  }
+
+  function hideSofaMortality() {
+    var wrap = root.querySelector('#fc-calc-sofa-mortality-hint');
+    var body = root.querySelector('#fc-calc-sofa-mortality-body');
+    if (body) body.innerHTML = '';
+    if (wrap) wrap.hidden = true;
   }
 
   function interpretQsofa(total) {
-    return total >= 2 ? 'Высокий риск' : 'Невысокий риск';
+    if (total >= 2) return { category: 'high', interpretation: 'Высокий риск' };
+    return { category: 'low', interpretation: 'Невысокий риск' };
   }
 
   function getGcsFromForm(form, prefix) {
@@ -224,14 +260,20 @@
     if (errorEl) errorEl.textContent = message || '';
   }
 
-  function showResult(mode, numberText, interpretation, secondaryHtml) {
+  function showResult(mode, numberText, interpretation, secondaryHtml, category) {
     var wrap = root.querySelector('#fc-calc-sofa-result-' + mode);
     var numberEl = root.querySelector('#fc-calc-sofa-result-number-' + mode);
     var descEl = root.querySelector('#fc-calc-sofa-result-desc-' + mode);
     var secondaryEl = root.querySelector('#fc-calc-sofa-result-secondary-' + mode);
     if (!wrap || !numberEl) return;
     numberEl.textContent = numberText;
-    if (descEl) descEl.textContent = interpretation;
+    numberEl.className =
+      'fc-calc__result-number' + (category ? ' fc-calc__result-number--' + category : '');
+    if (descEl) {
+      descEl.textContent = interpretation;
+      descEl.className =
+        'fc-calc__result-desc' + (category ? ' fc-calc__result-desc--' + category : '');
+    }
     if (secondaryEl) {
       secondaryEl.innerHTML = secondaryHtml || '';
       secondaryEl.hidden = !secondaryHtml;
@@ -263,15 +305,6 @@
       { id: 'platelets', limits: LIMITS.platelets, msg: 'Укажите тромбоциты', allowZero: false },
       { id: 'bilirubin', limits: LIMITS.bilirubin, msg: 'Укажите билирубин', allowZero: false },
     ];
-    var renalFields = [
-      { id: 'creatinine', limits: LIMITS.creatinine, msg: 'Укажите креатинин', allowZero: false },
-      {
-        id: 'urine-output',
-        limits: LIMITS.urineOutput,
-        msg: 'Укажите суточный диурез',
-        allowZero: true,
-      },
-    ];
 
     function getUnit(name) {
       var el = sofaForm.querySelector('[name="' + name + 'Unit"]');
@@ -287,14 +320,7 @@
       }
       if (!isGcsReady(sofaForm, 'sofa')) return false;
       if (!sofaForm.querySelector('input[name="cardiovascular"]:checked')) return false;
-
-      var cr = root.querySelector('#fc-calc-sofa-creatinine');
-      var uop = root.querySelector('#fc-calc-sofa-urine-output');
-      var hasCr = hasValue(cr.value);
-      var hasUop = hasValue(uop.value);
-      if (!hasCr && !hasUop) return false;
-      if (hasCr && !isFieldValid(cr, LIMITS.creatinine, false)) return false;
-      if (hasUop && !isFieldValid(uop, LIMITS.urineOutput, true)) return false;
+      if (!sofaForm.querySelector('input[name="renal"]:checked')) return false;
       return true;
     }
 
@@ -310,29 +336,12 @@
         );
       });
 
-      renalFields.forEach(function (f) {
-        var input = root.querySelector('#fc-calc-sofa-' + f.id);
-        if (!hasValue(input.value)) {
-          root.querySelector('#fc-calc-sofa-' + f.id + '-error').textContent = '';
-          return;
-        }
-        updateFieldError(
-          input,
-          root.querySelector('#fc-calc-sofa-' + f.id + '-error'),
-          f.limits,
-          f.msg,
-          f.allowZero,
-          showEmptyError
-        );
-      });
-
-      var cr = root.querySelector('#fc-calc-sofa-creatinine');
-      var uop = root.querySelector('#fc-calc-sofa-urine-output');
       var renalError = root.querySelector('#fc-calc-sofa-renal-error');
-      if (renalError && showEmptyError && !hasValue(cr.value) && !hasValue(uop.value)) {
-        renalError.textContent = 'Укажите креатинин и/или суточный диурез';
-      } else if (renalError) {
-        renalError.textContent = '';
+      if (renalError) {
+        renalError.textContent =
+          showEmptyError && !sofaForm.querySelector('input[name="renal"]:checked')
+            ? 'Выберите почечный компонент'
+            : '';
       }
 
       if (sofaBtn) {
@@ -342,7 +351,7 @@
       }
     }
 
-    sofaFields.concat(renalFields).forEach(function (f) {
+    sofaFields.forEach(function (f) {
       bindNumericField(sofaForm, f, function () {
         hideResult('sofa');
         refreshSofaFields(false);
@@ -374,30 +383,16 @@
       var platelets = parseNumber(root.querySelector('#fc-calc-sofa-platelets').value);
       var bilirubin = parseNumber(root.querySelector('#fc-calc-sofa-bilirubin').value);
       var gcs = getGcsFromForm(sofaForm, 'sofa');
-      var crInput = root.querySelector('#fc-calc-sofa-creatinine');
-      var uopInput = root.querySelector('#fc-calc-sofa-urine-output');
-      var hasCr = hasValue(crInput.value);
-      var hasUop = hasValue(uopInput.value);
-      var creatinine = hasCr ? parseNumber(crInput.value) : null;
-      var urineOutput = hasUop ? parseNumber(uopInput.value) : null;
       var ventilator = sofaForm.querySelector('input[name="ventilation"]:checked');
       var vent = ventilator ? ventilator.value === '1' : false;
       var cv = sofaForm.querySelector('input[name="cardiovascular"]:checked');
+      var renalEl = sofaForm.querySelector('input[name="renal"]:checked');
 
       var pao2MmHg = pao2ToMmHg(pao2, getUnit('pao2'));
       var fio2Fraction = fio2ToFraction(fio2, getUnit('fio2'));
       var ratio = Math.round(pao2MmHg / fio2Fraction);
       var bilirubinMgDl = bilirubinToMgDl(bilirubin, getUnit('bilirubin'));
-      var creatinineMgDl = hasCr ? creatinineToMgDl(creatinine, getUnit('creatinine')) : null;
-
-      var renal = 0;
-      if (hasCr && hasUop) {
-        renal = Math.max(scoreRenalFromCreatinine(creatinineMgDl), scoreRenalFromUop(urineOutput));
-      } else if (hasCr) {
-        renal = scoreRenalFromCreatinine(creatinineMgDl);
-      } else {
-        renal = scoreRenalFromUop(urineOutput);
-      }
+      var renal = Number(renalEl.value);
 
       var total =
         scoreRespiration(ratio, vent) +
@@ -407,15 +402,81 @@
         scoreCns(gcs) +
         renal;
 
-      showResult(
-        'sofa',
-        String(total),
-        interpretSofa(total),
-        '<p><strong>PaO₂/FiO₂:</strong> ' + formatNum(ratio) + '</p>'
-      );
+      var sofaInfo = interpretSofa(total);
+      showResult('sofa', String(total), sofaInfo.interpretation, '', sofaInfo.category);
+      showSofaMortality(total);
     });
 
     refreshSofaFields(false);
+  }
+
+  var sofa2Form = root.querySelector('#fc-calc-sofa-form-sofa2');
+  if (sofa2Form) {
+    var sofa2Btn = root.querySelector('#fc-calc-sofa-btn-sofa2');
+    var sofa2Systems = ['brain', 'respiration', 'cardiovascular', 'liver', 'kidney', 'hemostasis'];
+    var sofa2Labels = {
+      brain: 'ЦНС (ШКГ)',
+      respiration: 'Дыхательная система (PaO₂/FiO₂)',
+      cardiovascular: 'Сердечно-сосудистая система',
+      liver: 'Печень (билирубин)',
+      kidney: 'Почки (креатинин / диурез / ЗПТ)',
+      hemostasis: 'Гемостаз (тромбоциты)',
+    };
+
+    function getSofa2Points(systemId) {
+      var select = root.querySelector('#fc-calc-sofa-sofa2-' + systemId);
+      if (!select || select.value === '') return null;
+      var points = Number(select.value);
+      return Number.isInteger(points) ? points : null;
+    }
+
+    function isSofa2Ready() {
+      for (var i = 0; i < sofa2Systems.length; i++) {
+        if (getSofa2Points(sofa2Systems[i]) == null) return false;
+      }
+      return true;
+    }
+
+    function refreshSofa2Fields(showEmptyError) {
+      sofa2Systems.forEach(function (systemId) {
+        var errorEl = root.querySelector('#fc-calc-sofa-sofa2-' + systemId + '-error');
+        if (!errorEl) return;
+        if (getSofa2Points(systemId) == null) {
+          errorEl.textContent = showEmptyError
+            ? 'Выберите значение: ' + (sofa2Labels[systemId] || systemId)
+            : '';
+          return;
+        }
+        errorEl.textContent = '';
+      });
+      if (sofa2Btn) {
+        var ok = isSofa2Ready();
+        sofa2Btn.disabled = !ok;
+        sofa2Btn.classList.toggle('fc-calc__btn--inactive', !ok);
+      }
+    }
+
+    sofa2Form.addEventListener('change', function () {
+      hideResult('sofa2');
+      refreshSofa2Fields(false);
+    });
+
+    sofa2Form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      hideResult('sofa2');
+      refreshSofa2Fields(true);
+      if (!isSofa2Ready()) return;
+
+      var total = 0;
+      sofa2Systems.forEach(function (systemId) {
+        total += getSofa2Points(systemId);
+      });
+
+      var sofa2Info = interpretSofa(total);
+      showResult('sofa2', String(total), sofa2Info.interpretation, '', sofa2Info.category);
+    });
+
+    refreshSofa2Fields(false);
   }
 
   var qsofaForm = root.querySelector('#fc-calc-sofa-form-qsofa');
@@ -496,7 +557,8 @@
       if (sbpMmHg <= 100) total += 1;
       if (rr >= 22) total += 1;
 
-      showResult('qsofa', String(total), interpretQsofa(total), '');
+      var qsofaInfo = interpretQsofa(total);
+      showResult('qsofa', String(total), qsofaInfo.interpretation, '', qsofaInfo.category);
     });
 
     refreshQsofaFields(false);

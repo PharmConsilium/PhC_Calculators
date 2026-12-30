@@ -151,8 +151,10 @@ ${renderGroups()}
           </table>
         </div>
         <p>* Сумма баллов ≤ 8 обычно расценивается как кома.</p>
-        <p class="fc-calc__hint">Adapted from Teasdale G, Jennett B: Assessment of coma and impaired consciousness. A practical scale. <em>Lancet</em> 2:81–84; 1974.</p>
-        <p class="fc-calc__hint">Калькулятор для медицинских специалистов. Не заменяет клиническое решение врача.</p>
+        <p><strong>Источники:</strong></p>
+        <ol>
+          <li>Adapted from Teasdale G, Jennett B: Assessment of coma and impaired consciousness. A practical scale. <em>Lancet</em> 2:81–84; 1974.</li>
+        </ol>
       </div>
     </details>
   </div>

@@ -1,0 +1,1107 @@
+<!--
+  Публикация: скопировать ВЕСЬ файл в админку FarmConsilium → «HTML-код (виджет, калькулятор)».
+  Название: Расчет количества гидрокарбоната для коррекции метаболического ацидоза
+-->
+<div class="fc-calc" data-calculator="bicarbonate-astrup">
+  <style>
+/* Единый вид всех калькуляторов. Только внутри .fc-calc */
+
+.fc-calc {
+  --fc-font-sans: 'SF Pro', ui-sans-serif, system-ui, sans-serif;
+  --fc-font-semibold: 'SF Pro Semibold', 'SF Pro', ui-sans-serif, system-ui, sans-serif;
+  --fc-font-bold: 'SF Pro Bold', 'SF Pro', ui-sans-serif, system-ui, sans-serif;
+  --fc-title-size: 36px;
+  --fc-text: #10384f;
+  --fc-muted: #10384f;
+  --fc-border: #d1d5db;
+  --fc-border-table: #d1d5db;
+  --fc-bg-page: #eff0f2;
+  --fc-bg-surface: #ffffff;
+  --fc-bg-card: #eff0f2;
+  --fc-bg-input: #f8f8f9;
+  --fc-muted-text: #b4b5c0;
+  --fc-blue: #005eec;
+  --fc-blue-hover: #0047c4;
+  --fc-error: #dc2626;
+  --fc-radius: 10px;
+  --fc-radius-card: 10px;
+  --fc-shadow: 0 5px 15px 0 rgba(47, 78, 155, 0.15);
+
+  font-family: var(--fc-font-sans);
+  color: var(--fc-text);
+  font-size: 16px;
+  line-height: 1.5;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 0 1rem 1rem;
+  background: transparent;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+
+@supports (font: -apple-system-body) {
+  .fc-calc {
+    font-family: var(--fc-font-sans), inherit;
+  }
+}
+
+.fc-calc *,
+.fc-calc *::before,
+.fc-calc *::after {
+  box-sizing: border-box;
+}
+
+.fc-calc .fc-calc__card {
+  background: var(--fc-bg-surface);
+  border-radius: var(--fc-radius-card);
+  padding: 1.5rem;
+  box-shadow: var(--fc-shadow);
+}
+
+@media (min-width: 768px) {
+  .fc-calc .fc-calc__card {
+    padding: 2rem;
+  }
+}
+
+.fc-calc .fc-calc__layout {
+  display: flex;
+  flex-direction: column;
+}
+
+.fc-calc .fc-calc__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.fc-calc .fc-calc__tab {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 10px 14px;
+  font-family: var(--fc-font-sans);
+  font-size: 16px;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--fc-text);
+  background: var(--fc-bg-card);
+  border: 1px solid var(--fc-border);
+  border-radius: var(--fc-radius);
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  .fc-calc .fc-calc__tab {
+    font-size: 16px;
+  }
+}
+
+.fc-calc .fc-calc__tab:hover:not(.fc-calc__tab--active) {
+  border-color: var(--fc-border);
+  opacity: 0.85;
+}
+
+.fc-calc .fc-calc__tab--active {
+  color: #fff;
+  background: var(--fc-blue);
+  border-color: var(--fc-blue);
+}
+
+.fc-calc .fc-calc__tab-panel {
+  display: none;
+}
+
+.fc-calc .fc-calc__tab-panel--active {
+  display: block;
+}
+
+.fc-calc .fc-calc__head {
+  flex: 0 0 auto;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.fc-calc .fc-calc__title {
+  font-family: var(--fc-font-sans);
+  font-weight: 400;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  margin: 0 0 8px;
+  color: oklch(0.278 0.033 256.848);
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .fc-calc .fc-calc__title {
+    font-size: var(--fc-title-size);
+  }
+}
+
+.fc-calc .fc-calc__notes-body strong,
+.fc-calc .fc-calc__formula strong {
+  font-family: var(--fc-font-bold);
+  font-weight: 700;
+}
+
+.fc-calc .fc-calc__head .fc-calc__hint {
+  font-size: 16px;
+  line-height: 1.45;
+  color: #263048;
+  opacity: 1;
+  margin: 0 auto;
+  max-width: 34rem;
+  text-align: center;
+}
+
+.fc-calc .fc-calc__hint {
+  font-size: 16px;
+  line-height: 1.4;
+  color: #263048;
+  opacity: 1;
+}
+
+.fc-calc .fc-calc__formula {
+  margin: 12px 0 0;
+  padding: 10px;
+  font-size: 16px;
+  color: var(--fc-text);
+  text-align: center;
+  background: var(--fc-bg-input);
+  border: 1px solid var(--fc-border);
+  border-radius: var(--fc-radius);
+}
+
+.fc-calc .fc-calc__body {
+  flex: 1 1 auto;
+}
+
+.fc-calc .fc-calc__actions {
+  flex: 0 0 auto;
+  margin-top: 8px;
+}
+
+.fc-calc .fc-calc__result-wrap {
+  flex: 0 0 auto;
+  min-height: 88px;
+  margin-top: 16px;
+  padding: 16px;
+  background: var(--fc-bg-page);
+  border-radius: var(--fc-radius);
+  border: 1px solid var(--fc-border);
+  text-align: center;
+}
+
+.fc-calc .fc-calc__result-wrap.fc-calc__result-wrap--hidden {
+  display: none;
+}
+
+.fc-calc .fc-calc__result-label {
+  font-family: var(--fc-font-semibold);
+  font-weight: 600;
+  font-size: 1.125rem;
+  color: var(--fc-text);
+  margin: 0 0 8px;
+}
+
+.fc-calc .fc-calc__result-sublabel {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--fc-text);
+  opacity: 0.7;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.fc-calc .fc-calc__result-number {
+  font-family: var(--fc-font-semibold);
+  font-weight: 600;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  color: var(--fc-blue);
+  margin: 0;
+}
+
+.fc-calc .fc-calc__result-desc {
+  font-size: 16px;
+  color: var(--fc-text);
+  opacity: 0.7;
+  margin: 8px 0 0;
+  line-height: 1.35;
+}
+
+.fc-calc .fc-calc__result--empty .fc-calc__result-number {
+  color: var(--fc-blue);
+}
+
+.fc-calc .fc-calc__result-placeholder {
+  margin: 0 0 8px;
+  font-size: 16px;
+  color: var(--fc-text);
+  opacity: 0.7;
+  line-height: 1.4;
+}
+
+.fc-calc .fc-calc__result:not(.fc-calc__result--empty) .fc-calc__result-placeholder {
+  display: none;
+}
+
+.fc-calc .fc-calc__result-value {
+  display: block;
+}
+
+.fc-calc .fc-calc__notes {
+  margin-top: 16px;
+  background: var(--fc-bg-page);
+  border: 1px solid var(--fc-border);
+  border-radius: var(--fc-radius);
+  padding: 0 1rem;
+}
+
+.fc-calc .fc-calc__notes-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.fc-calc .fc-calc__notes-title {
+  font-family: var(--fc-font-sans);
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--fc-text);
+  line-height: 1.25;
+}
+
+.fc-calc .fc-calc__notes-summary::-webkit-details-marker {
+  display: none;
+}
+
+.fc-calc .fc-calc__notes-chevron {
+  width: 8px;
+  height: 8px;
+  margin-right: 2px;
+  border-right: 2px solid var(--fc-text);
+  border-bottom: 2px solid var(--fc-text);
+  opacity: 0.5;
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.fc-calc .fc-calc__notes[open] .fc-calc__notes-chevron {
+  transform: rotate(-135deg);
+  margin-top: 4px;
+}
+
+.fc-calc .fc-calc__notes-body {
+  padding: 0 0 1rem;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--fc-text);
+}
+
+.fc-calc .fc-calc__notes-body > :first-child {
+  margin-top: 0;
+}
+
+.fc-calc .fc-calc__notes-body p {
+  margin: 8px 0 0;
+}
+
+.fc-calc[data-calculator="bicarbonate-astrup"] .fc-calc__notes-body ul,
+.fc-calc[data-calculator="bicarbonate-astrup"] .fc-calc__notes-body ol {
+  margin: 0 0 10px;
+  padding-left: 1.25rem;
+}
+
+.fc-calc[data-calculator="bicarbonate-astrup"] .fc-calc__notes-body ol {
+  list-style: decimal;
+  list-style-position: outside;
+}
+
+.fc-calc[data-calculator="bicarbonate-astrup"] .fc-calc__notes-body ul {
+  list-style: disc;
+  list-style-position: outside;
+}
+
+.fc-calc[data-calculator="bicarbonate-astrup"] .fc-calc__notes-body li {
+  margin: 0 0 5px;
+}
+
+.fc-calc .fc-calc__foot {
+  margin-top: 1rem;
+  padding: 0 0.25rem;
+  text-align: center;
+}
+
+.fc-calc .fc-calc__disclaimer {
+  margin: 0;
+  font-size: 16px;
+  color: var(--fc-muted-text);
+  line-height: 1.45;
+}
+
+.fc-calc .fc-calc__segmented {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.fc-calc .fc-calc__segment {
+  flex: 1;
+  padding: 12px 10px;
+  font-family: var(--fc-font-sans);
+  font-size: 16px;
+  text-align: center;
+  color: var(--fc-text);
+  background: var(--fc-bg-page);
+  border: none;
+  border-radius: var(--fc-radius);
+  cursor: pointer;
+}
+
+.fc-calc .fc-calc__segment--active {
+  color: #fff;
+  background: var(--fc-blue);
+}
+
+.fc-calc .fc-calc__section {
+  margin: 16px 0 8px;
+  font-family: var(--fc-font-sans);
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.25;
+  color: var(--fc-text);
+}
+
+.fc-calc .fc-calc__field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 1rem;
+}
+
+.fc-calc .fc-calc__field label {
+  font-family: var(--fc-font-sans), inherit;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--fc-text);
+}
+
+.fc-calc .fc-calc__field input,
+.fc-calc .fc-calc__field select,
+.fc-calc .fc-calc__field textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.25;
+  background: var(--fc-bg-input);
+  border: 1px solid var(--fc-border);
+  border-radius: var(--fc-radius);
+  padding: 0.75rem 1rem;
+  color: var(--fc-text);
+  caret-color: var(--fc-text);
+}
+
+.fc-calc .fc-calc__field input::placeholder {
+  color: var(--fc-text);
+  opacity: 0.55;
+}
+
+.fc-calc .fc-calc__field input::-webkit-outer-spin-button,
+.fc-calc .fc-calc__field input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.fc-calc .fc-calc__field input:focus,
+.fc-calc .fc-calc__field select:focus,
+.fc-calc .fc-calc__field textarea:focus {
+  outline: none;
+  border-color: var(--fc-blue);
+  box-shadow: none;
+}
+
+.fc-calc .fc-calc__field-row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.fc-calc .fc-calc__field-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.fc-calc .fc-calc__units {
+  display: flex;
+  flex-shrink: 0;
+  border-radius: var(--fc-radius);
+  overflow: hidden;
+  border: 1px solid var(--fc-border);
+}
+
+.fc-calc .fc-calc__unit {
+  padding: 12px 10px;
+  font-size: 16px;
+  background: var(--fc-bg-card);
+  border: none;
+  color: var(--fc-text);
+  cursor: pointer;
+}
+
+.fc-calc .fc-calc__unit--active {
+  color: var(--fc-blue);
+  box-shadow: inset 0 0 0 2px var(--fc-blue);
+  background: var(--fc-bg-card);
+}
+
+.fc-calc .fc-calc__choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 16px;
+  color: var(--fc-text);
+}
+
+.fc-calc .fc-calc__choice input {
+  margin-top: 3px;
+  accent-color: var(--fc-blue);
+}
+
+.fc-calc .fc-calc__error {
+  font-size: 16px;
+  color: var(--fc-error);
+  min-height: 1.25em;
+}
+
+.fc-calc .fc-calc__btn {
+  display: block;
+  width: 100%;
+  padding: 14px 40px;
+  font-family: var(--fc-font-semibold);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #fff;
+  background: var(--fc-blue);
+  border: none;
+  border-radius: var(--fc-radius);
+  cursor: pointer;
+  text-align: center;
+}
+
+.fc-calc .fc-calc__btn:hover:not(:disabled) {
+  background: var(--fc-blue-hover);
+}
+
+.fc-calc .fc-calc__btn:disabled,
+.fc-calc .fc-calc__btn.fc-calc__btn--inactive {
+  opacity: 0.55;
+  background: var(--fc-bg-page);
+  color: var(--fc-text);
+  border: 1px solid var(--fc-border);
+  cursor: not-allowed;
+}
+
+.fc-calc .fc-calc__btn.fc-calc__btn--inactive:hover {
+  background: var(--fc-bg-input);
+  transform: none;
+}
+
+/* Вторичная (светлая) кнопка, например "Очистить" */
+.fc-calc .fc-calc__btn.fc-calc__btn--secondary {
+  font-family: var(--fc-font-sans);
+  font-weight: 400;
+  background: var(--fc-bg-page);
+  color: var(--fc-text);
+  border: 1px solid var(--fc-border);
+}
+
+.fc-calc .fc-calc__btn.fc-calc__btn--secondary:hover:not(:disabled) {
+  background: var(--fc-bg-input);
+}
+
+.fc-calc .fc-calc__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+  margin-top: 8px;
+}
+
+.fc-calc .fc-calc__table th,
+.fc-calc .fc-calc__table td {
+  border: 1px solid var(--fc-border-table);
+  padding: 8px;
+  text-align: left;
+}
+
+/* Календарь (для date-diff и других календарных калькуляторов) */
+.fc-calc .fc-calc__calendar {
+  margin-top: 12px;
+  background: var(--fc-bg-input);
+  border: 1px solid var(--fc-border);
+  border-radius: var(--fc-radius);
+  padding: 10px;
+}
+
+.fc-calc .fc-calc__calendar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.fc-calc .fc-calc__calendar-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--fc-border);
+  border-radius: var(--fc-radius);
+  background: #fff;
+  color: var(--fc-text);
+  cursor: pointer;
+  user-select: none;
+}
+
+.fc-calc .fc-calc__calendar-nav:hover {
+  border-color: var(--fc-blue);
+}
+
+.fc-calc .fc-calc__calendar-month {
+  font-family: var(--fc-font-semibold);
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--fc-text);
+  text-align: center;
+  flex: 1;
+}
+
+.fc-calc .fc-calc__calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.fc-calc .fc-calc__calendar-dow {
+  font-family: var(--fc-font-semibold);
+  font-weight: 600;
+  font-size: 16px;
+  color: #263048;
+  text-align: center;
+  padding: 6px 0;
+}
+
+.fc-calc .fc-calc__calendar-day {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: var(--fc-radius);
+  background: #fff;
+  color: var(--fc-text);
+  font-family: var(--fc-font-sans);
+  font-size: 16px;
+  line-height: 1;
+  height: 36px;
+  cursor: pointer;
+}
+
+.fc-calc .fc-calc__calendar-day:hover {
+  border-color: var(--fc-blue);
+}
+
+.fc-calc .fc-calc__calendar-day[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.fc-calc .fc-calc__calendar-day[aria-disabled="true"]:hover {
+  border-color: transparent;
+}
+
+.fc-calc .fc-calc__calendar-day--today {
+  box-shadow: inset 0 0 0 2px var(--fc-blue);
+}
+
+.fc-calc .fc-calc__calendar-day--in-range {
+  background: rgba(0, 94, 236, 0.12);
+}
+
+.fc-calc .fc-calc__calendar-day--selected {
+  background: var(--fc-blue);
+  color: #fff;
+}
+
+.fc-calc .fc-calc__date-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  border: 1px solid var(--fc-border);
+  border-radius: var(--fc-radius);
+  padding: 0 12px;
+  background: var(--fc-bg-input);
+  color: var(--fc-text);
+  font-size: 16px;
+  width: 100%;
+  user-select: none;
+  cursor: pointer;
+}
+
+.fc-calc .fc-calc__date-pill--active {
+  border-color: var(--fc-blue);
+  box-shadow: inset 0 0 0 2px var(--fc-blue);
+}
+
+/* Секции-панели формы (эталон: hydro-balance, pregnancy-dating) */
+.fc-calc .fc-calc__panel-section {
+  margin-bottom: 14px;
+}
+
+.fc-calc .fc-calc__panel {
+  background: var(--fc-bg-input);
+  border: 1px solid var(--fc-border);
+  border-radius: var(--fc-radius);
+  padding: 16px;
+}
+
+.fc-calc .fc-calc__panel-heading {
+  margin: 0 0 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--fc-border);
+  font-family: var(--fc-font-semibold);
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.3;
+  color: var(--fc-text);
+  text-align: left;
+}
+
+.fc-calc .fc-calc__panel .fc-calc__field {
+  margin-bottom: 14px;
+}
+
+.fc-calc .fc-calc__panel .fc-calc__field:last-child {
+  margin-bottom: 0;
+}
+
+.fc-calc .fc-calc__panel .fc-calc__field label {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+}
+
+.fc-calc .fc-calc__panel .fc-calc__field input,
+.fc-calc .fc-calc__panel .fc-calc__field select,
+.fc-calc .fc-calc__panel .fc-calc__field textarea {
+  height: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  background: var(--fc-bg-surface);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.fc-calc .fc-calc__panel .fc-calc__field textarea {
+  height: auto;
+  min-height: 88px;
+  padding: 10px 12px;
+}
+
+.fc-calc .fc-calc__panel .fc-calc__field input:focus,
+.fc-calc .fc-calc__panel .fc-calc__field select:focus,
+.fc-calc .fc-calc__panel .fc-calc__field textarea:focus {
+  box-shadow: 0 0 0 3px rgba(0, 94, 236, 0.12);
+}
+
+.fc-calc .fc-calc__panel .fc-calc__field-row select {
+  flex: 0 0 5.5rem;
+  width: 5.5rem;
+  font-size: 14px;
+}
+
+@media (max-width: 479px) {
+  .fc-calc .fc-calc__panel {
+    padding: 14px;
+  }
+}
+/* bicarbonate-astrup */
+.fc-calc[data-calculator="bicarbonate-astrup"] .fc-calc__formula,
+.fc-calc[data-calculator="bicarbonate-astrup"] .fc-calc__ba-formula-note {
+  max-width: 36rem;
+  margin-left: auto;
+  margin-right: auto;
+  border: 1px solid rgba(0, 94, 236, 0.22);
+  border-radius: var(--fc-radius);
+  background: rgba(0, 94, 236, 0.05);
+  text-align: left;
+}
+
+.fc-calc[data-calculator="bicarbonate-astrup"] .fc-calc__ba-formula-note {
+  margin-bottom: 14px;
+  padding: 12px 14px;
+}
+
+.fc-calc[data-calculator="bicarbonate-astrup"] .fc-calc__formula-eq {
+  margin: 0 0 8px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.fc-calc[data-calculator="bicarbonate-astrup"] .fc-calc__formula-legend {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--fc-text);
+}
+
+.fc-calc[data-calculator="bicarbonate-astrup"] .fc-calc__formula-legend li + li {
+  margin-top: 2px;
+}
+
+.fc-calc[data-calculator="bicarbonate-astrup"] .fc-calc__ba-field-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.fc-calc[data-calculator="bicarbonate-astrup"] .fc-calc__ba-field-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.fc-calc[data-calculator="bicarbonate-astrup"] .fc-calc__ba-unit {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 0 12px;
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--fc-text);
+  background: var(--fc-bg);
+  border: 1px solid var(--fc-border);
+  border-radius: var(--fc-radius);
+  white-space: nowrap;
+}
+
+.fc-calc[data-calculator="bicarbonate-astrup"] .fc-calc__ba-result {
+  padding: 18px 20px;
+  text-align: left;
+}
+
+.fc-calc[data-calculator="bicarbonate-astrup"] .fc-calc__ba-result-title {
+  margin: 0 0 12px;
+  font-family: var(--fc-font-semibold);
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.3;
+  color: var(--fc-text);
+}
+
+.fc-calc[data-calculator="bicarbonate-astrup"] .fc-calc__ba-result-summary {
+  display: grid;
+  gap: 8px;
+}
+
+.fc-calc[data-calculator="bicarbonate-astrup"] .fc-calc__ba-result-line {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--fc-text);
+}
+
+.fc-calc[data-calculator="bicarbonate-astrup"] .fc-calc__ba-result-line strong {
+  font-family: var(--fc-font-semibold);
+  font-weight: 600;
+  color: var(--fc-text);
+}
+
+.fc-calc[data-calculator="bicarbonate-astrup"] .fc-calc__ba-result-main {
+  margin: 0 0 4px;
+  font-size: 22px;
+  line-height: 1.3;
+  font-family: var(--fc-font-bold);
+  font-weight: 700;
+  color: var(--fc-blue);
+}
+
+.fc-calc[data-calculator="bicarbonate-astrup"] .fc-calc__ba-result-sub {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--fc-text);
+}
+  </style>
+
+  <div class="fc-calc__card">
+    <div class="fc-calc__layout">
+      <header class="fc-calc__head">
+        <h2 class="fc-calc__title">Расчет количества гидрокарбоната для коррекции метаболического ацидоза</h2>
+        <p class="fc-calc__hint">По формуле Мелленгаарда–Аструпа (Mellengaard–Astrup): количество NaHCO₃ и объёмы 4%, 4,2% и 8,4% растворов</p>
+      </header>
+
+      <div class="fc-calc__body">
+        <form class="fc-calc__form" id="fc-calc-bicarbonate-astrup-form" novalidate>
+          <div class="fc-calc__panel-section">
+            <div class="fc-calc__panel">
+              <h3 class="fc-calc__panel-heading">Ввод данных</h3>
+
+              <div class="fc-calc__field">
+                <label for="fc-calc-bicarbonate-astrup-weight">Масса тела</label>
+                <div class="fc-calc__ba-field-row">
+                  <input type="number" id="fc-calc-bicarbonate-astrup-weight" name="weight" inputmode="decimal" min="0" step="any" placeholder="кг" required />
+                  <span class="fc-calc__ba-unit">кг</span>
+                </div>
+                <span class="fc-calc__error" id="fc-calc-bicarbonate-astrup-weight-error" role="alert"></span>
+              </div>
+
+              <div class="fc-calc__field">
+                <label for="fc-calc-bicarbonate-astrup-be">Дефицит оснований (BE)</label>
+                <div class="fc-calc__ba-field-row">
+                  <input type="number" id="fc-calc-bicarbonate-astrup-be" name="be" inputmode="decimal" step="any" placeholder="например −2" required />
+                  <span class="fc-calc__ba-unit">ммоль/л</span>
+                </div>
+                <span class="fc-calc__error" id="fc-calc-bicarbonate-astrup-be-error" role="alert"></span>
+              </div>
+            </div>
+          </div>
+
+          <span class="fc-calc__error" id="fc-calc-bicarbonate-astrup-form-error" role="alert"></span>
+        </form>
+      </div>
+
+      <div class="fc-calc__actions">
+        <button type="submit" id="fc-calc-bicarbonate-astrup-btn" class="fc-calc__btn fc-calc__btn--inactive" form="fc-calc-bicarbonate-astrup-form" disabled>Рассчитать</button>
+      </div>
+
+      <div class="fc-calc__result-wrap fc-calc__result-wrap--hidden" id="fc-calc-bicarbonate-astrup-result" aria-live="polite">
+        <div class="fc-calc__ba-result">
+          <p class="fc-calc__ba-result-title">Результат</p>
+          <div class="fc-calc__ba-result-summary" id="fc-calc-bicarbonate-astrup-result-summary"></div>
+        </div>
+      </div>
+    </div>
+
+    <details class="fc-calc__notes">
+      <summary class="fc-calc__notes-summary">
+        <span class="fc-calc__notes-title">Примечание</span>
+        <span class="fc-calc__notes-chevron" aria-hidden="true"></span>
+      </summary>
+      <div class="fc-calc__notes-body">
+        <p>Расчёт необходимого количества гидрокарбоната для коррекции метаболического ацидоза по формуле Мелленгаарда–Аструпа (Mellengaard–Astrup).</p>
+        <div class="fc-calc__formula fc-calc__ba-formula-note">
+          <p class="fc-calc__formula-eq">Количество NaHCO₃, ммоль = <strong>|BE| × масса тела (кг) × 0,3</strong></p>
+          <ul class="fc-calc__formula-legend">
+            <li><strong>BE</strong> — дефицит оснований, ммоль/л (обычно отрицательный; в формуле берётся модуль)</li>
+            <li><strong>0,3</strong> — коэффициент объёма внеклеточной жидкости</li>
+          </ul>
+        </div>
+        <p><strong>Дополнительные сведения</strong></p>
+        <ul>
+          <li>1 мл 4%-го NaHCO₃ содержит 0,476 (~0,5) ммоль.</li>
+          <li>1 мл 4,2%-го NaHCO₃ содержит 0,4998 (~0,5) ммоль.</li>
+          <li>1 мл 8,4%-го NaHCO₃ содержит 0,9996 (~1) ммоль.</li>
+        </ul>
+        <p>Раствор гидрокарбоната натрия позволяет быстро корригировать ацидоз, но катионы натрия, содержащиеся в растворе, ещё больше повышают осмолярность внеклеточной жидкости, усугубляя тем самым клеточную дегидратацию. Также в щелочной среде нарушается процесс диссоциации хлорида кальция и внезапная гипокальциемия может привести к угнетению сократительной способности миокарда. Введение данного буферного раствора должно быть осторожным и сочетаться с введением солей кальция (глюконат кальция) и усиленным контролем за гемодинамикой.</p>
+        <p>Максимальная доза гидрокарбоната натрия для взрослых приблизительно равна <strong>315 мл</strong> 4%-го раствора в сутки.</p>
+        <p>Рекомендуемая скорость введения: <strong>60 кап/мин</strong>.</p>
+        <p><strong>Источники:</strong></p>
+        <ol>
+          <li>Adeva-Andany MM, Fernández-Fernández C, Mouriño-Bayolo D, Castro-Quintela E, Domínguez-Montero A. Sodium bicarbonate therapy in patients with metabolic acidosis. ScientificWorldJournal. 2014;2014:627673. doi: 10.1155/2014/627673. Epub 2014 Oct 21. PMID: 25405229; PMCID: PMC4227445.</li>
+          <li>Forsythe SM, Schmidt GA. Sodium bicarbonate for the treatment of lactic acidosis. Chest. 2000 Jan;117(1):260-7. doi: 10.1378/chest.117.1.260. PMID: 10631227.</li>
+          <li>Baer DM. Acid-base disorders. The clinical use of the Astrup method of determining pH, pCO2 and base excess. Calif Med. 1964 Dec;101(6):439-44. PMID: 14232162; PMCID: PMC1515859.</li>
+        </ol>
+      </div>
+    </details>
+  </div>
+
+  <footer class="fc-calc__foot">
+    <p class="fc-calc__disclaimer">
+      Справочно-информационный характер. Не заменяет консультацию врача и не служит основанием для самостоятельного назначения лечения.
+    </p>
+  </footer>
+
+  <script>
+(function () {
+  var root = document.querySelector('.fc-calc[data-calculator="bicarbonate-astrup"]');
+  if (!root) return;
+
+  var ECF = 0.3;
+  var MMOL_4 = 0.476;
+  var MMOL_42 = 0.4998;
+  var MMOL_84 = 0.9996;
+  var MAX_DAILY_4 = 315;
+  var RATE_DROPS = 60;
+
+  var form = root.querySelector('#fc-calc-bicarbonate-astrup-form');
+  var calcBtn = root.querySelector('#fc-calc-bicarbonate-astrup-btn');
+  var weightInput = root.querySelector('#fc-calc-bicarbonate-astrup-weight');
+  var beInput = root.querySelector('#fc-calc-bicarbonate-astrup-be');
+  var weightError = root.querySelector('#fc-calc-bicarbonate-astrup-weight-error');
+  var beError = root.querySelector('#fc-calc-bicarbonate-astrup-be-error');
+  var formError = root.querySelector('#fc-calc-bicarbonate-astrup-form-error');
+  var resultWrap = root.querySelector('#fc-calc-bicarbonate-astrup-result');
+  var resultSummary = root.querySelector('#fc-calc-bicarbonate-astrup-result-summary');
+
+  function roundHalfUp(value, decimals) {
+    var factor = Math.pow(10, decimals);
+    return Math.round(value * factor + Number.EPSILON) / factor;
+  }
+
+  function parsePositive(value) {
+    var s = String(value || '').trim().replace(',', '.');
+    if (!s || !/^\d+(\.\d+)?$/.test(s)) return null;
+    var n = Number(s);
+    return Number.isFinite(n) && n > 0 ? n : null;
+  }
+
+  function parseBe(value) {
+    var s = String(value || '').trim().replace(',', '.').replace('−', '-');
+    if (!s || !/^-?\d+(\.\d+)?$/.test(s)) return null;
+    var n = Number(s);
+    return Number.isFinite(n) ? n : null;
+  }
+
+  function formatNum(n) {
+    return String(n).replace('.', ',');
+  }
+
+  function hideResult() {
+    resultWrap.classList.add('fc-calc__result-wrap--hidden');
+    if (resultSummary) resultSummary.innerHTML = '';
+  }
+
+  function isReady() {
+    return parsePositive(weightInput.value) != null && parseBe(beInput.value) != null;
+  }
+
+  function updateButton() {
+    var ok = isReady();
+    calcBtn.disabled = !ok;
+    calcBtn.classList.toggle('fc-calc__btn--inactive', !ok);
+  }
+
+  function calculate() {
+    var weight = parsePositive(weightInput.value);
+    var be = parseBe(beInput.value);
+    if (weight == null || be == null) {
+      throw new Error('Заполните все поля');
+    }
+
+    var decimals = 1;
+
+    var beAbs = Math.abs(be);
+    var mmol = roundHalfUp(beAbs * weight * ECF, decimals);
+    var volume4 = roundHalfUp(mmol / MMOL_4, decimals);
+    var volume42 = roundHalfUp(mmol / MMOL_42, decimals);
+    var volume84 = roundHalfUp(mmol / MMOL_84, decimals);
+    var needsCorrection = be < 0 && mmol > 0;
+
+    var statusMessage;
+    if (be >= 0) {
+      statusMessage =
+        be === 0
+          ? 'Дефицит оснований не указан (BE = 0) — коррекция гидрокарбонатом не рассчитывается.'
+          : 'BE не отрицательный — метаболический ацидоз по дефициту оснований не предполагается, коррекция не рассчитывается.';
+    } else {
+      statusMessage = 'Рассчитано ориентировочное количество NaHCO₃ по формуле Мелленгаарда–Аструпа.';
+    }
+
+    return {
+      mmol: mmol,
+      volume4: volume4,
+      volume42: volume42,
+      volume84: volume84,
+      needsCorrection: needsCorrection,
+      statusMessage: statusMessage,
+    };
+  }
+
+  function renderResult(out) {
+    if (!resultSummary) return;
+
+    if (!out.needsCorrection) {
+      resultSummary.innerHTML =
+        '<p class="fc-calc__ba-result-line">' +
+        out.statusMessage +
+        '</p>' +
+        '<p class="fc-calc__ba-result-line">Максимальная доза для взрослых ≈ <strong>' +
+        formatNum(MAX_DAILY_4) +
+        ' мл</strong> 4%-го раствора в сутки. Скорость введения: <strong>' +
+        formatNum(RATE_DROPS) +
+        ' кап/мин</strong>.</p>';
+      return;
+    }
+
+    resultSummary.innerHTML =
+      '<p class="fc-calc__ba-result-main">' +
+      formatNum(out.mmol) +
+      ' ммоль NaHCO₃</p>' +
+      '<p class="fc-calc__ba-result-sub">4% NaHCO₃ — <strong>' +
+      formatNum(out.volume4) +
+      ' мл</strong></p>' +
+      '<p class="fc-calc__ba-result-sub">4,2% NaHCO₃ — <strong>' +
+      formatNum(out.volume42) +
+      ' мл</strong></p>' +
+      '<p class="fc-calc__ba-result-sub">8,4% NaHCO₃ — <strong>' +
+      formatNum(out.volume84) +
+      ' мл</strong></p>' +
+      '<p class="fc-calc__ba-result-line">Максимальная доза для взрослых ≈ <strong>' +
+      formatNum(MAX_DAILY_4) +
+      ' мл</strong> 4%-го раствора в сутки. Скорость введения: <strong>' +
+      formatNum(RATE_DROPS) +
+      ' кап/мин</strong>.</p>';
+  }
+
+  form.addEventListener('change', function () {
+    hideResult();
+    updateButton();
+  });
+
+  form.addEventListener('input', function () {
+    hideResult();
+    updateButton();
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    weightError.textContent = '';
+    beError.textContent = '';
+    formError.textContent = '';
+    hideResult();
+
+    if (!isReady()) {
+      if (parsePositive(weightInput.value) == null) {
+        weightError.textContent = 'Укажите массу тела, кг';
+      }
+      if (parseBe(beInput.value) == null) {
+        beError.textContent = 'Укажите дефицит оснований (BE), ммоль/л';
+      }
+      return;
+    }
+
+    try {
+      var out = calculate();
+      renderResult(out);
+      resultWrap.classList.remove('fc-calc__result-wrap--hidden');
+    } catch (err) {
+      formError.textContent = err.message || 'Ошибка расчёта';
+    }
+  });
+
+  updateButton();
+})();
+  </script>
+</div>

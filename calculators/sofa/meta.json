@@ -1,7 +1,7 @@
 {
   "slug": "sofa",
-  "title": "Динамическая оценка органной недостаточности SOFA / qSOFA",
+  "title": "Динамическая оценка органной недостаточности SOFA / SOFA-2 / qSOFA",
   "sitePath": "/calculator/sofa",
-  "source": "Vincent JL et al.; Singer M et al. Sepsis-3; MSD Manuals",
+  "source": "Vincent JL et al.; Seymour CW et al. SOFA-2 JAMA 2025; Singer M et al. Sepsis-3; MSD Manuals",
   "complexity": "B"
 }

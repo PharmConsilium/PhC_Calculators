@@ -1,0 +1,226 @@
+{
+  "slug": "audit",
+  "source": "RUS-AUDIT / RUS-AUDIT-S (ВОЗ, 2021–2022); psytests.org/diag/audit.html",
+  "cases": [
+    {
+      "name": "audit male zone I low risk",
+      "input": {
+        "mode": "audit",
+        "sex": "male",
+        "answers": {
+          "q1": 1,
+          "q2": 0,
+          "q3": 0,
+          "q4": 0,
+          "q5": 0,
+          "q6": 0,
+          "q7": 0,
+          "q8": 0,
+          "q9": 0,
+          "q10": 0
+        }
+      },
+      "expected": {
+        "status": "OK",
+        "total": 1,
+        "zone": "I"
+      }
+    },
+    {
+      "name": "audit male zone II",
+      "input": {
+        "mode": "audit",
+        "sex": "male",
+        "answers": {
+          "q1": 3,
+          "q2": 2,
+          "q3": 2,
+          "q4": 1,
+          "q5": 1,
+          "q6": 0,
+          "q7": 0,
+          "q8": 0,
+          "q9": 0,
+          "q10": 0
+        }
+      },
+      "expected": {
+        "status": "OK",
+        "total": 9,
+        "zone": "II"
+      }
+    },
+    {
+      "name": "audit female zone III exact 10",
+      "input": {
+        "mode": "audit",
+        "sex": "female",
+        "answers": {
+          "q1": 2,
+          "q2": 1,
+          "q3": 1,
+          "q4": 1,
+          "q5": 1,
+          "q6": 1,
+          "q7": 1,
+          "q8": 2,
+          "q9": 0,
+          "q10": 0
+        }
+      },
+      "expected": {
+        "status": "OK",
+        "total": 10,
+        "zone": "III"
+      }
+    },
+    {
+      "name": "audit female zone IV from 11",
+      "input": {
+        "mode": "audit",
+        "sex": "female",
+        "answers": {
+          "q1": 2,
+          "q2": 1,
+          "q3": 1,
+          "q4": 1,
+          "q5": 1,
+          "q6": 1,
+          "q7": 1,
+          "q8": 1,
+          "q9": 2,
+          "q10": 0
+        }
+      },
+      "expected": {
+        "status": "OK",
+        "total": 11,
+        "zone": "IV"
+      }
+    },
+    {
+      "name": "audit male zone IV",
+      "input": {
+        "mode": "audit",
+        "sex": "male",
+        "answers": {
+          "q1": 4,
+          "q2": 4,
+          "q3": 4,
+          "q4": 2,
+          "q5": 1,
+          "q6": 1,
+          "q7": 1,
+          "q8": 0,
+          "q9": 0,
+          "q10": 0
+        }
+      },
+      "expected": {
+        "status": "OK",
+        "total": 17,
+        "zone": "IV"
+      }
+    },
+    {
+      "name": "audit never drinks still asks injury/concern",
+      "input": {
+        "mode": "audit",
+        "sex": "female",
+        "answers": {
+          "q1": 0,
+          "q9": 4,
+          "q10": 4
+        }
+      },
+      "expected": {
+        "status": "OK",
+        "total": 8,
+        "zone": "II"
+      }
+    },
+    {
+      "name": "audit-s male zone I",
+      "input": {
+        "mode": "audit-s",
+        "sex": "male",
+        "answers": {
+          "s1": 1,
+          "s2": 0,
+          "s3": 0
+        }
+      },
+      "expected": {
+        "status": "OK",
+        "total": 1,
+        "zone": "I"
+      }
+    },
+    {
+      "name": "audit-s female zone II",
+      "input": {
+        "mode": "audit-s",
+        "sex": "female",
+        "answers": {
+          "s1": 2,
+          "s2": 0,
+          "s3": 0
+        }
+      },
+      "expected": {
+        "status": "OK",
+        "total": 2,
+        "zone": "II"
+      }
+    },
+    {
+      "name": "audit-s male zone III",
+      "input": {
+        "mode": "audit-s",
+        "sex": "male",
+        "answers": {
+          "s1": 3,
+          "s2": 2,
+          "s3": 2
+        }
+      },
+      "expected": {
+        "status": "OK",
+        "total": 7,
+        "zone": "III"
+      }
+    },
+    {
+      "name": "audit-s female zone IV",
+      "input": {
+        "mode": "audit-s",
+        "sex": "female",
+        "answers": {
+          "s1": 2,
+          "s2": 2,
+          "s3": 2
+        }
+      },
+      "expected": {
+        "status": "OK",
+        "total": 6,
+        "zone": "IV"
+      }
+    },
+    {
+      "name": "missing sex incomplete",
+      "input": {
+        "mode": "audit",
+        "sex": "",
+        "answers": {
+          "q1": 0,
+          "q9": 0,
+          "q10": 0
+        }
+      },
+      "expected": {
+        "status": "INCOMPLETE"
+      }
+    }
+  ]
+}

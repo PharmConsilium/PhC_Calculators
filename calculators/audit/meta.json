@@ -1,0 +1,7 @@
+{
+  "slug": "audit",
+  "title": "Тест употребления алкоголя AUDIT / AUDIT-S",
+  "sitePath": "/calculator/audit",
+  "description": "RUS-AUDIT (10 вопросов) и RUS-AUDIT-S (3 вопроса) — скрининг опасного и пагубного употребления алкоголя и риска зависимости (ВОЗ).",
+  "source": "ВОЗ; RUS-AUDIT 2021; RUS-AUDIT-S 2022"
+}

@@ -1,10 +1,11 @@
 {
   "slug": "cha2ds2-va",
-  "source": "Champse et al. Eur Heart J. 2024",
+  "source": "Champse et al. Eur Heart J. 2024; CHA2DS2-VASc Lip 2010",
   "cases": [
     {
-      "name": "score 0 no anticoagulation",
+      "name": "VA score 0 no anticoagulation",
       "input": {
+        "version": "va",
         "age": "lt65",
         "heartFailure": "no",
         "hypertension": "no",
@@ -20,8 +21,9 @@
       }
     },
     {
-      "name": "score 1 consider anticoagulation",
+      "name": "VA score 1 consider anticoagulation",
       "input": {
+        "version": "va",
         "age": "65_74",
         "heartFailure": "no",
         "hypertension": "no",
@@ -37,8 +39,9 @@
       }
     },
     {
-      "name": "score 4 recommend anticoagulation",
+      "name": "VA score 4 recommend anticoagulation",
       "input": {
+        "version": "va",
         "age": "ge75",
         "heartFailure": "no",
         "hypertension": "no",
@@ -54,8 +57,9 @@
       }
     },
     {
-      "name": "max clinical factors",
+      "name": "VA max clinical factors",
       "input": {
+        "version": "va",
         "age": "ge75",
         "heartFailure": "yes",
         "hypertension": "yes",
@@ -67,6 +71,78 @@
         "total": 8,
         "category": "recommended",
         "strokeRate": "19,5"
+      }
+    },
+    {
+      "name": "VASc female sex alone is low risk",
+      "input": {
+        "version": "vasc",
+        "age": "lt65",
+        "heartFailure": "no",
+        "hypertension": "no",
+        "diabetes": "no",
+        "stroke": "no",
+        "vascular": "no",
+        "sex": "female"
+      },
+      "expected": {
+        "total": 1,
+        "category": "none",
+        "strokeRate": "1,3"
+      }
+    },
+    {
+      "name": "VASc male age 65-74 consider",
+      "input": {
+        "version": "vasc",
+        "age": "65_74",
+        "heartFailure": "no",
+        "hypertension": "no",
+        "diabetes": "no",
+        "stroke": "no",
+        "vascular": "no",
+        "sex": "male"
+      },
+      "expected": {
+        "total": 1,
+        "category": "consider",
+        "strokeRate": "1,3"
+      }
+    },
+    {
+      "name": "VASc female age 65-74 consider (clinical 1)",
+      "input": {
+        "version": "vasc",
+        "age": "65_74",
+        "heartFailure": "no",
+        "hypertension": "no",
+        "diabetes": "no",
+        "stroke": "no",
+        "vascular": "no",
+        "sex": "female"
+      },
+      "expected": {
+        "total": 2,
+        "category": "consider",
+        "strokeRate": "2,2"
+      }
+    },
+    {
+      "name": "VASc max score 9",
+      "input": {
+        "version": "vasc",
+        "age": "ge75",
+        "heartFailure": "yes",
+        "hypertension": "yes",
+        "diabetes": "yes",
+        "stroke": "yes",
+        "vascular": "yes",
+        "sex": "female"
+      },
+      "expected": {
+        "total": 9,
+        "category": "recommended",
+        "strokeRate": "15,2"
       }
     }
   ]

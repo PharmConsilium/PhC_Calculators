@@ -60,6 +60,8 @@
       var martinOut = root.querySelector('#fc-calc-martin-ldl-martin');
       var sampsonOut = root.querySelector('#fc-calc-martin-ldl-sampson');
       var friedewaldOut = root.querySelector('#fc-calc-martin-ldl-friedewald');
+      var aipOut = root.querySelector('#fc-calc-martin-ldl-aip');
+      var aipRiskOut = root.querySelector('#fc-calc-martin-ldl-aip-risk');
       var warningOut = root.querySelector('#fc-calc-martin-ldl-warning');
 
       function parsePositive(value) {
@@ -114,6 +116,32 @@
         return tcMmol - hdlMmol - tgMmol / 2.2;
       }
 
+      function aipIndex(tgMmol, hdlMmol) {
+        return Math.log10(tgMmol / hdlMmol);
+      }
+
+      function aipRisk(aip) {
+        if (aip < 0.1) {
+          return {
+            category: 'low',
+            label: 'Низкий риск',
+            text: 'Низкий риск (AIP от −0,3 до 0,1): благоприятный липидный профиль.',
+          };
+        }
+        if (aip <= 0.24) {
+          return {
+            category: 'medium',
+            label: 'Средний риск',
+            text: 'Средний риск (AIP от 0,1 до 0,24): умеренный риск сердечно-сосудистых заболеваний.',
+          };
+        }
+        return {
+          category: 'high',
+          label: 'Высокий риск',
+          text: 'Высокий риск (AIP выше 0,24): повышенный риск атеросклероза и связанных осложнений.',
+        };
+      }
+
       function hideResult() {
         resultWrap.classList.add('fc-calc__result-wrap--hidden');
       }
@@ -152,10 +180,16 @@
           warnings.push('При триглицеридах > 9 ммоль/л формула Сэмпсона не применима');
         }
 
+        var aip = truncTo2(aipIndex(tgMmol, hdlMmol));
+        var risk = aipRisk(aip);
+
         return {
           martinLdl: truncTo2(martinLdlMmol(tcMmol, hdlMmol, tgMmol)),
           sampsonLdl: truncTo2(sampsonLdlMmol(tcMmol, hdlMmol, tgMmol)),
           friedewaldLdl: truncTo2(friedewaldLdlMmol(tcMmol, hdlMmol, tgMmol)),
+          aip: aip,
+          aipLabel: risk.label,
+          aipInterpretation: risk.text,
           warnings: warnings,
         };
       }
@@ -183,7 +217,7 @@
             totalError.textContent = 'Укажите холестерин';
           }
           if (!parsePositive(hdlInput.value)) {
-            hdlError.textContent = 'Укажите ХС ЛПВП';
+            hdlError.textContent = 'Укажите ХС ЛВП';
           }
           if (!parsePositive(tgInput.value)) {
             tgError.textContent = 'Укажите триглицериды';
@@ -196,6 +230,8 @@
           martinOut.textContent = formatNum(out.martinLdl);
           sampsonOut.textContent = formatNum(out.sampsonLdl);
           friedewaldOut.textContent = formatNum(out.friedewaldLdl);
+          if (aipOut) aipOut.textContent = formatNum(out.aip);
+          if (aipRiskOut) aipRiskOut.textContent = out.aipInterpretation;
           if (warningOut) {
             warningOut.textContent = out.warnings.join(' ');
           }
