@@ -313,6 +313,26 @@
   margin: 8px 0 0;
 }
 
+.fc-calc[data-calculator="bicarbonate-astrup"] .fc-calc__notes-body ul,
+.fc-calc[data-calculator="bicarbonate-astrup"] .fc-calc__notes-body ol {
+  margin: 0 0 10px;
+  padding-left: 1.25rem;
+}
+
+.fc-calc[data-calculator="bicarbonate-astrup"] .fc-calc__notes-body ol {
+  list-style: decimal;
+  list-style-position: outside;
+}
+
+.fc-calc[data-calculator="bicarbonate-astrup"] .fc-calc__notes-body ul {
+  list-style: disc;
+  list-style-position: outside;
+}
+
+.fc-calc[data-calculator="bicarbonate-astrup"] .fc-calc__notes-body li {
+  margin: 0 0 5px;
+}
+
 .fc-calc .fc-calc__foot {
   margin-top: 1rem;
   padding: 0 0.25rem;
@@ -895,7 +915,7 @@
           <li>1 мл 8,4%-го NaHCO₃ содержит 0,9996 (~1) ммоль.</li>
         </ul>
         <p>Раствор гидрокарбоната натрия позволяет быстро корригировать ацидоз, но катионы натрия, содержащиеся в растворе, ещё больше повышают осмолярность внеклеточной жидкости, усугубляя тем самым клеточную дегидратацию. Также в щелочной среде нарушается процесс диссоциации хлорида кальция и внезапная гипокальциемия может привести к угнетению сократительной способности миокарда. Введение данного буферного раствора должно быть осторожным и сочетаться с введением солей кальция (глюконат кальция) и усиленным контролем за гемодинамикой.</p>
-        <p>Высшая доза гидрокарбоната натрия для взрослых приблизительно равна <strong>315 мл</strong> 4%-го раствора в сутки.</p>
+        <p>Максимальная доза гидрокарбоната натрия для взрослых приблизительно равна <strong>315 мл</strong> 4%-го раствора в сутки.</p>
         <p>Рекомендуемая скорость введения: <strong>60 кап/мин</strong>.</p>
         <p><strong>Источники:</strong></p>
         <ol>
@@ -1017,7 +1037,7 @@
         '<p class="fc-calc__ba-result-line">' +
         out.statusMessage +
         '</p>' +
-        '<p class="fc-calc__ba-result-line">Высшая доза для взрослых ≈ <strong>' +
+        '<p class="fc-calc__ba-result-line">Максимальная доза для взрослых ≈ <strong>' +
         formatNum(MAX_DAILY_4) +
         ' мл</strong> 4%-го раствора в сутки. Скорость введения: <strong>' +
         formatNum(RATE_DROPS) +
@@ -1038,7 +1058,7 @@
       '<p class="fc-calc__ba-result-sub">8,4% NaHCO₃ — <strong>' +
       formatNum(out.volume84) +
       ' мл</strong></p>' +
-      '<p class="fc-calc__ba-result-line">Высшая доза для взрослых ≈ <strong>' +
+      '<p class="fc-calc__ba-result-line">Максимальная доза для взрослых ≈ <strong>' +
       formatNum(MAX_DAILY_4) +
       ' мл</strong> 4%-го раствора в сутки. Скорость введения: <strong>' +
       formatNum(RATE_DROPS) +

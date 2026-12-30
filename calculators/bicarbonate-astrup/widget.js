@@ -101,7 +101,7 @@
         '<p class="fc-calc__ba-result-line">' +
         out.statusMessage +
         '</p>' +
-        '<p class="fc-calc__ba-result-line">Высшая доза для взрослых ≈ <strong>' +
+        '<p class="fc-calc__ba-result-line">Максимальная доза для взрослых ≈ <strong>' +
         formatNum(MAX_DAILY_4) +
         ' мл</strong> 4%-го раствора в сутки. Скорость введения: <strong>' +
         formatNum(RATE_DROPS) +
@@ -122,7 +122,7 @@
       '<p class="fc-calc__ba-result-sub">8,4% NaHCO₃ — <strong>' +
       formatNum(out.volume84) +
       ' мл</strong></p>' +
-      '<p class="fc-calc__ba-result-line">Высшая доза для взрослых ≈ <strong>' +
+      '<p class="fc-calc__ba-result-line">Максимальная доза для взрослых ≈ <strong>' +
       formatNum(MAX_DAILY_4) +
       ' мл</strong> 4%-го раствора в сутки. Скорость введения: <strong>' +
       formatNum(RATE_DROPS) +
